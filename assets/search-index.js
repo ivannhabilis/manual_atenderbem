@@ -1857,6 +1857,10 @@ window.MANUAL_INDEX = [
     "a": "q8-a-fila-dona-do-carrinho-numa-ligacao-pode-mudar"
    },
    {
+    "h": "Q9. O atendente também perdeu o botão de fechar pedido. É esperado?",
+    "a": "q9-o-atendente-tambem-perdeu-o-botao-de-fechar-pedido-e-esperado"
+   },
+   {
     "h": "13. Glossário de códigos de tipo de fila",
     "a": "13-glossario-de-codigos-de-tipo-de-fila"
    },

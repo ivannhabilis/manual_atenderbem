@@ -206,6 +206,7 @@
       <li class="toc-h3"><a href="#q6-o-que-significa-cartlocked-1-numa-oportunidade">Q6. O que significa cartlocked=1 numa oportunidade?</a></li>
       <li class="toc-h3"><a href="#q7-por-que-o-desconto-sumiu-na-tela-do-atendente">Q7. Por que o desconto "sumiu" na tela do atendente?</a></li>
       <li class="toc-h3"><a href="#q8-a-fila-dona-do-carrinho-numa-ligacao-pode-mudar">Q8. A fila dona do carrinho numa ligação pode mudar?</a></li>
+      <li class="toc-h3"><a href="#q9-o-atendente-tambem-perdeu-o-botao-de-fechar-pedido-e-esperado">Q9. O atendente também perdeu o botão de fechar pedido. É esperado?</a></li>
       <li><a href="#13-glossario-de-codigos-de-tipo-de-fila">13. Glossário de códigos de tipo de fila</a></li>
       <li><a href="#14-novidades-relacionadas-v14-x">14. Novidades relacionadas (v14.x)</a></li>
       <li class="toc-h3"><a href="#14-1-carrinho-sincronizado-oportunidade-automatica-carrinho-externo-no-catalogo">14.1. Carrinho sincronizado: oportunidade automática + carrinho externo no catálogo</a></li>
@@ -399,8 +400,17 @@
         <td>0/1 · padrão 1</td>
         <td>O visitante pode fechar o pedido sozinho. Com <code>0</code>, o botão de enviar pedido some da tela do cliente e o servidor recusa a conversão vinda dele — o carrinho segue utilizável para montar itens, e agente, IA e automações continuam fechando. Sem efeito em telefonia.</td>
       </tr>
+      <tr>
+        <td><code>syncedcartconvertdisabled</code></td>
+        <td>0/1 · padrão 0</td>
+        <td>Desligar a conversão em pedido para <strong>todos</strong> — atendente, visitante, assistente de IA, extensão, API e MCP — quando o pedido é fechado no ERP. Vence as duas chaves anteriores: com <code>1</code> ninguém converte, embora o carrinho continue editável e a oportunidade possa ser movida de etapa.</td>
+      </tr>
     </tbody>
   </table>
+
+  <div class="callout info">
+    <strong>Quem fecha o pedido.</strong> As três chaves de conversão atuam em camadas diferentes e é fácil confundi-las. <code>syncedcartpanelconvert</code> esconde o botão do <em>painel do atendente</em>; <code>syncedcartclientconvert</code> esconde o do <em>visitante</em>. Nos dois casos a conversão continua possível pelo assistente de IA, pelas automações, pela API e pela extensão. Já <code>syncedcartconvertdisabled</code> é o desligamento geral: vale para todo perfil e para toda origem de chamada, por isso é a chave usada quando o pedido passa a ser fechado no ERP e o carrinho da plataforma não deve mais gerar pedido. As recusas vêm em códigos diferentes — <code>client_convert_disabled</code> quando só o visitante está bloqueado e <code>convert_disabled</code> quando o bloqueio é geral —, o que ajuda a saber em qual camada olhar. Mover a oportunidade de etapa à mão segue funcionando mesmo com a conversão desligada.
+  </div>
 
   <h3 id="5-3-painel-do-agente">5.3. Painel do agente</h3>
   <table class="doc">
@@ -683,6 +693,11 @@
   <div class="faq">
     <h3 id="q8-a-fila-dona-do-carrinho-numa-ligacao-pode-mudar">Q8. A fila dona do carrinho numa ligação pode mudar?</h3>
     <p>Não. Numa chamada que atravessa URA e depois fila convencional, a dona é a <strong>primeira</strong> por onde passou com a função ativa e configuração válida, e não é substituída. Editar os campos noutra fila não altera o carrinho de uma ligação em curso.</p>
+  </div>
+
+  <div class="faq">
+    <h3 id="q9-o-atendente-tambem-perdeu-o-botao-de-fechar-pedido-e-esperado">Q9. O atendente também perdeu o botão de fechar pedido. É esperado?</h3>
+    <p>Sim, se <code>syncedcartconvertdisabled=1</code>: a chave bloqueia a conversão para todos os perfis e a recusa acontece no servidor, então não é falta de permissão do usuário. Se a intenção era bloquear apenas o visitante, use <code>syncedcartclientconvert=0</code>; se era só tirar o botão do painel, use <code>syncedcartpanelconvert=0</code>. Para devolver a conversão a todos, volte <code>syncedcartconvertdisabled</code> para <code>0</code>.</p>
   </div>
 
   <hr>
