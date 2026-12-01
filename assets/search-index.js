@@ -5209,6 +5209,10 @@ window.MANUAL_INDEX = [
     "a": "mural-de-novidades"
    },
    {
+    "h": "Novidades das Versões 14.3 e 14.4",
+    "a": "novidades-das-versoes-14-3-e-14-4"
+   },
+   {
     "h": "Playbook de Suporte Operacional",
     "a": "playbook-de-suporte-operacional"
    },
@@ -5567,6 +5571,56 @@ window.MANUAL_INDEX = [
    {
     "h": "9. Método e incertezas",
     "a": "9-metodo-e-incertezas"
+   }
+  ]
+ },
+ {
+  "t": "Novidades das Versões 14.3 e 14.4",
+  "u": "novidades-14-4.html",
+  "s": [
+   {
+    "h": "1. Como saber a versão da instância",
+    "a": "1-como-saber-a-versao-da-instancia"
+   },
+   {
+    "h": "2. Webapps: autorar e instalar",
+    "a": "2-webapps-autorar-e-instalar"
+   },
+   {
+    "h": "3. Convidados no atendimento e mensagem a grupo",
+    "a": "3-convidados-e-mensagem-a-grupo"
+   },
+   {
+    "h": "4. Campos próprios do catálogo",
+    "a": "4-campos-proprios-do-catalogo"
+   },
+   {
+    "h": "5. Datastore: o banco da instância",
+    "a": "5-datastore-o-banco-da-instancia"
+   },
+   {
+    "h": "6. Tabelas de preço",
+    "a": "6-tabelas-de-preco"
+   },
+   {
+    "h": "7. Identidade do WebChat V2",
+    "a": "7-identidade-do-webchat-v2"
+   },
+   {
+    "h": "8. Grupos de WhatsApp e Telegram",
+    "a": "8-grupos-de-whatsapp-e-telegram"
+   },
+   {
+    "h": "9. Etapas por resposta do assistente",
+    "a": "9-etapas-por-resposta-do-assistente"
+   },
+   {
+    "h": "10. O que conferir depois de atualizar",
+    "a": "10-o-que-conferir-depois-de-atualizar"
+   },
+   {
+    "h": "11. O que esta página não cobre",
+    "a": "11-o-que-esta-pagina-nao-cobre"
    }
   ]
  },

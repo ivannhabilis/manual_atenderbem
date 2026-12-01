@@ -100,6 +100,7 @@ GROUPS = [
         ("backups.html", "Backups e Restauração"),
         ("mural-de-novidades.html", "Mural de Novidades (Comunicados)"),
         ("novidades-14-2.html", "Novidades da versão 14.2"),
+        ("novidades-14-4.html", "Novidades das versões 14.3 e 14.4"),
         ("links-compartilhamento.html", "Links de Compartilhamento"),
     ]),
     ("Base de Conhecimento", [

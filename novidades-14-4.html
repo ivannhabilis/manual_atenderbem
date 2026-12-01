@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Novidades das versões 14.3 e 14.4 do AtenderBem: instalação e editor de webapps, convidados no atendimento, campos adicionais de produto, Datastore, tabelas de preço, identidade do WebChat V2, grupos de WhatsApp e Telegram e etapas por resposta do assistente.">
+<title>Novidades das Versões 14.3 e 14.4 — Manual Omnichannel</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand"><span class="dot"></span><a href="index.html">Manual Omnichannel</a></div>
+  <nav class="navmenu" aria-label="Navegação principal">
+    <a class="navlink" href="index.html">Início</a>
+    <div class="navgroup">
+        <button class="navbtn" type="button" aria-haspopup="true" aria-expanded="false">Operação<span class="caret" aria-hidden="true">&#9660;</span></button>
+        <div class="navdropdown">
+          <a href="dashboard.html">Dashboard e Indicadores</a>
+          <a href="agentes.html">Agentes (Agent Dashboard)</a>
+          <a href="produtividade.html">Monitoramento de Produtividade</a>
+          <a href="tarefas.html">Tarefas (My tasks)</a>
+          <a href="chat-interno.html">Chat Interno</a>
+          <a href="contatos.html">Contatos e Empresas</a>
+        </div>
+      </div>
+    <div class="navgroup">
+        <button class="navbtn" type="button" aria-haspopup="true" aria-expanded="false">Vendas & CRM<span class="caret" aria-hidden="true">&#9660;</span></button>
+        <div class="navdropdown">
+          <a href="crm.html">CRM e Funil de Vendas</a>
+          <a href="carrinho-sincronizado.html">Carrinho Sincronizado com CRM</a>
+          <a href="tabelas-de-preco.html">Tabelas de Preço</a>
+          <a href="base/config/cataloglist/index.html">Catálogo de Produtos</a>
+          <a href="catalogo-campos-adicionais.html">Campos Adicionais de Produto</a>
+          <a href="documentos-a-partir-de-modelo.html">Documentos a partir de Modelo</a>
+        </div>
+      </div>
+    <div class="navgroup">
+        <button class="navbtn" type="button" aria-haspopup="true" aria-expanded="false">Canais & WhatsApp<span class="caret" aria-hidden="true">&#9660;</span></button>
+        <div class="navdropdown">
+          <a href="canais-whatsapp-meta.html">WhatsApp, Cloud API e Meta</a>
+          <a href="canais-whatsapp-uso-custos.html">Uso e Custos da Conta WhatsApp (Meta)</a>
+          <a href="campanhas.html">Campanhas de Disparo Ativo</a>
+          <a href="webchat-identidade.html">WebChat V2: Identidade do Visitante</a>
+        </div>
+      </div>
+    <div class="navgroup">
+        <button class="navbtn" type="button" aria-haspopup="true" aria-expanded="false">IA & Automação<span class="caret" aria-hidden="true">&#9660;</span></button>
+        <div class="navdropdown">
+          <a href="ia.html">IA Básica e IA Avançada</a>
+          <a href="ia-controle-remoto.html">Controle Remoto da Tela pelo Assistente</a>
+          <a href="ia-assistentes-desempenho-custos.html">Desempenho e Custos dos Assistentes</a>
+          <a href="integracoes.html">Integrações e Automações</a>
+          <a href="automacoes-elementos.html">Automações e URA — Catálogo de Elementos</a>
+          <a href="automacoes-variaveis.html">Automações: Variáveis e Expressões</a>
+          <a href="automacoes-exemplos.html">Automações: Exemplos Prontos</a>
+          <a href="automacoes-mensagens.html">Automações: Mensagens e Conteúdo</a>
+          <a href="automacoes-fluxo-logica.html">Automações: Fluxo, Lógica e Gatilhos</a>
+          <a href="automacoes-atendimento.html">Automações: Atendimento e Fila</a>
+          <a href="automacoes-contatos-dados.html">Automações: Contatos e Dados</a>
+          <a href="automacoes-crm-carrinho.html">Automações: CRM e Carrinho</a>
+          <a href="automacoes-catalogo-pedidos.html">Automações: Catálogo e Pedidos</a>
+          <a href="automacoes-tickets.html">Automações: Tickets</a>
+          <a href="automacoes-ia-assistentes.html">Automações: IA e Assistentes</a>
+          <a href="automacoes-telefonia.html">Automações: Telefonia (voz)</a>
+          <a href="automacoes-pesquisas-webchat.html">Automações: Pesquisas e WebChat</a>
+          <a href="automacoes-integracoes.html">Automações: Integrações e Webhooks</a>
+          <a href="automacoes-admin.html">Automações: Tarefas e Administração</a>
+        </div>
+      </div>
+    <div class="navgroup">
+        <button class="navbtn" type="button" aria-haspopup="true" aria-expanded="false">Suporte & Qualidade<span class="caret" aria-hidden="true">&#9660;</span></button>
+        <div class="navdropdown">
+          <a href="tickets.html">Tickets (Mesa de Ajuda)</a>
+          <a href="tickets-faq.html">FAQ — Tickets e Automações</a>
+          <a href="pesquisas.html">Pesquisas e Satisfação</a>
+          <a href="suporte-visual-remoto.html">Suporte Visual Remoto</a>
+          <a href="suporte-operacional.html">Playbook de Suporte</a>
+        </div>
+      </div>
+    <div class="navgroup">
+        <button class="navbtn" type="button" aria-haspopup="true" aria-expanded="false">Telefonia (PABX)<span class="caret" aria-hidden="true">&#9660;</span></button>
+        <div class="navdropdown">
+          <a href="pabx.html">PABX Fácil e Telefonia VoIP</a>
+          <a href="pabx-simplepbx.html">SimplePBX (Telefonia Simplificada)</a>
+          <a href="pabx-simplepbx-configuracao.html">SimplePBX — Guia de Configuração</a>
+          <a href="pabx-troncos.html">Troncos SIP</a>
+          <a href="pabx-rotas.html">Rotas de Entrada/Saída</a>
+          <a href="pabx-ramais.html">Ramais</a>
+          <a href="pabx-filas.html">Filas de Telefonia</a>
+          <a href="pabx-ura-audios.html">URAs e Áudios</a>
+          <a href="pabx-horarios.html">Horários de Funcionamento</a>
+          <a href="pabx-custom.html">Custom & ARI</a>
+          <a href="pabx-cdr-auditoria.html">CDR e Auditoria</a>
+          <a href="pabx-cli-troubleshooting.html">CLI e Troubleshooting</a>
+        </div>
+      </div>
+    <div class="navgroup">
+        <button class="navbtn" type="button" aria-haspopup="true" aria-expanded="false">Relatórios & Gestão<span class="caret" aria-hidden="true">&#9660;</span></button>
+        <div class="navdropdown">
+          <a href="relatorios.html">Relatórios</a>
+          <a href="relatorios-personalizados.html">Relatórios Personalizados</a>
+          <a href="datastore.html">Datastore (SQLite da instância)</a>
+        </div>
+      </div>
+    <div class="navgroup">
+        <button class="navbtn" type="button" aria-haspopup="true" aria-expanded="false">Configurações & Admin<span class="caret" aria-hidden="true">&#9660;</span></button>
+        <div class="navdropdown">
+          <a href="configuracoes.html">Configurações</a>
+          <a href="extensoes.html">Extensões (SDK)</a>
+          <a href="extensoes-criar-publicar-instalar.html">Extensões: Criar e Instalar</a>
+          <a href="extensoes-bastidores.html">Extensões: Bastidores do Projeto</a>
+          <a href="extensoes-tour-guiado.html">Extensões: Tour Guiado</a>
+          <a href="webapps.html">Webapps (editor e instalação)</a>
+          <a href="tour-guiado-planejamento.html">Tour Guiado no Sistema (Planejamento)</a>
+          <a href="backups.html">Backups e Restauração</a>
+          <a href="mural-de-novidades.html">Mural de Novidades (Comunicados)</a>
+          <a href="novidades-14-2.html">Novidades da versão 14.2</a>
+          <a class="active" href="novidades-14-4.html">Novidades das versões 14.3 e 14.4</a>
+          <a href="links-compartilhamento.html">Links de Compartilhamento</a>
+        </div>
+      </div>
+    <div class="navgroup">
+        <button class="navbtn" type="button" aria-haspopup="true" aria-expanded="false">Base de Conhecimento<span class="caret" aria-hidden="true">&#9660;</span></button>
+        <div class="navdropdown">
+          <a href="faq.html">Base de Conhecimento (FAQ)</a>
+          <a href="faq-canais-conexoes.html">FAQ — Canais e Conexões</a>
+          <a href="faq-whatsapp-business.html">FAQ — WhatsApp Business</a>
+          <a href="faq-ia-assistentes.html">FAQ — IA e Assistentes</a>
+          <a href="faq-automacao-fluxos.html">FAQ — Automação e URA</a>
+          <a href="faq-crm-contatos.html">FAQ — CRM e Contatos</a>
+          <a href="faq-catalogo-vendas.html">FAQ — Catálogo e Vendas</a>
+          <a href="faq-tickets.html">FAQ — Tickets e SLA</a>
+          <a href="faq-relatorios-metricas.html">FAQ — Relatórios e Métricas</a>
+          <a href="faq-telefonia-pabx.html">FAQ — Telefonia e PABX</a>
+          <a href="faq-admin-operacao.html">FAQ — Administração e Operação</a>
+        </div>
+      </div>
+  </nav>
+</header>
+
+<main class="container article">
+
+  <div class="breadcrumb"><a href="index.html">Início</a> › Novidades das Versões 14.3 e 14.4</div>
+
+  <h1>Novidades das Versões 14.3 e 14.4</h1>
+  <p class="subtitle">O que as linhas <strong>14.3</strong> e <strong>14.4</strong> acrescentaram ao produto: autorar e instalar webapps, convidados no atendimento, campos próprios do catálogo, o banco SQLite da instância, tabelas de preço, identidade do WebChat e o assistente dentro de grupos.</p>
+
+  <!-- AUTO-TOC -->
+  <nav class="toc" aria-label="Índice do capítulo">
+    <h3>Neste capítulo</h3>
+    <ol>
+      <li><a href="#1-como-saber-a-versao-da-instancia">1. Como saber a versão da instância</a></li>
+      <li><a href="#2-webapps-autorar-e-instalar">2. Webapps: autorar e instalar</a></li>
+      <li><a href="#3-convidados-e-mensagem-a-grupo">3. Convidados no atendimento e mensagem a grupo</a></li>
+      <li><a href="#4-campos-proprios-do-catalogo">4. Campos próprios do catálogo</a></li>
+      <li><a href="#5-datastore-o-banco-da-instancia">5. Datastore: o banco da instância</a></li>
+      <li><a href="#6-tabelas-de-preco">6. Tabelas de preço</a></li>
+      <li><a href="#7-identidade-do-webchat-v2">7. Identidade do WebChat V2</a></li>
+      <li><a href="#8-grupos-de-whatsapp-e-telegram">8. Grupos de WhatsApp e Telegram</a></li>
+      <li><a href="#9-etapas-por-resposta-do-assistente">9. Etapas por resposta do assistente</a></li>
+      <li><a href="#10-o-que-conferir-depois-de-atualizar">10. O que conferir depois de atualizar</a></li>
+      <li><a href="#11-o-que-esta-pagina-nao-cobre">11. O que esta página não cobre</a></li>
+    </ol>
+  </nav>
+  <!-- /AUTO-TOC -->
+
+  <h2 id="1-como-saber-a-versao-da-instancia">1. Como saber a versão da instância</h2>
+  <p>A versão aparece em dois lugares, os dois de leitura imediata:</p>
+  <ul>
+    <li><strong>Rodapé da tela de login</strong> — mostra a versão antes mesmo de autenticar.</li>
+    <li><strong>Configurações › Geral › Licenciamento</strong> — traz <em>Versão servidor</em> e <em>Versão visão</em> lado a lado, além da licença e da quantidade de agentes.</li>
+  </ul>
+  <div class="table-wrap">
+    <table class="doc">
+      <thead><tr><th>Versão</th><th>Build</th><th>O que entrou</th></tr></thead>
+      <tbody>
+        <tr><td><code>14.3.0</code></td><td><code>140300</code></td><td>Instalação de webapps pela API e o elemento de fluxo que entrega o link do webapp.</td></tr>
+        <tr><td><code>14.3.1</code></td><td><code>140301</code></td><td>Ajustes internos, sem recurso novo de tela ou de API.</td></tr>
+        <tr><td><code>14.3.2</code></td><td><code>140302</code></td><td>Convidados no atendimento e envio de mensagem a grupo do WhatsApp.</td></tr>
+        <tr><td><code>14.3.3</code></td><td><code>140303</code></td><td>Campos adicionais de produto e o elemento que gerencia o catálogo. Na mesma versão, o editor de webapps passou a existir na API.</td></tr>
+        <tr><td><code>14.4.1</code></td><td><code>140401</code></td><td>Datastore, tabelas de preço, identidade do WebChat V2, grupos de WhatsApp/Telegram e relatórios com fonte SQLite.</td></tr>
+        <tr><td><code>14.4.2</code></td><td><code>140402</code></td><td>Mesma superfície de API da 14.4.1; depois dela chegaram as etapas por resposta do assistente.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout info">
+    <strong>A versão exibida não é o único indicador de recurso disponível.</strong> Parte dos recursos é liberada no servidor sem trocar a build da tela — foi o caso do editor de webapps, que apareceu na API enquanto a instância continuava em 14.3.3. Ao conferir se um recurso existe, verifique a tela ou a ferramenta, não apenas o número da versão.
+  </div>
+
+  <h2 id="2-webapps-autorar-e-instalar">2. Webapps: autorar e instalar</h2>
+  <p>Webapp é a página do parceiro que o cliente abre por um botão dentro do atendimento. A linha 14.3 separou as duas pontas do ciclo:</p>
+  <ul>
+    <li><strong>Instalar</strong> (14.3.0): sondar o manifesto, instalar, habilitar e desabilitar, atualizar, revogar chaves e remover. Quem instala é a instância que vai usar o webapp.</li>
+    <li><strong>Autorar</strong> (14.3.3, liberado depois): criar o webapp, gravar arquivos, salvar e validar o manifesto, publicar versões e mover os ponteiros de produção e desenvolvimento.</li>
+  </ul>
+  <p>São permissões diferentes de propósito: a instância cliente escolhe o que instalar, mas não publica versão de webapp de terceiro. O cadastro do editor também depende de um recurso ligado na instância (<code>enableWebappsEditor</code>), separado do que libera o uso do webapp no atendimento.</p>
+
+  <figure class="figure">
+    <img src="assets/webapps/03-editor.png" alt="Editor de webapps com a lista de arquivos da versão, o editor de código e o painel de manifesto">
+    <figcaption>O editor de webapps: arquivos da versão à esquerda, código no centro e, no alto, as ações <em>Manifest</em>, <em>Verificar</em>, <em>Prévia</em>, <em>Documentação</em> e <em>Publicar</em>. Ao lado do nome ficam a versão e o estado do rascunho.</figcaption>
+  </figure>
+
+  <p>O caminho completo, do manifesto à instalação, está em <a href="webapps.html">Webapps (editor e instalação)</a>.</p>
+
+  <h2 id="3-convidados-e-mensagem-a-grupo">3. Convidados no atendimento e mensagem a grupo</h2>
+  <p>A 14.3.2 trouxe três elementos de fluxo que aparecem juntos com frequência: dois para colocar outras pessoas dentro de um atendimento e um para falar com um grupo inteiro.</p>
+  <div class="table-wrap">
+    <table class="doc">
+      <thead><tr><th>Elemento</th><th>Tipo</th><th>Para que serve</th><th>Regras que mais aparecem</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><a href="automacoes-atendimento.html#el-addChatGuests"><code>addChatGuests</code></a></td>
+          <td><code>153</code></td>
+          <td>Acrescenta convidados ao atendimento — um supervisor, um especialista, o vendedor da filial.</td>
+          <td>Exige atendente atribuído e atendimento fora de URA; só usuários do sistema; até 20 convidados; a lista volta nas variáveis <code>chat_guests_ids_list</code> e <code>chat_guests_count</code>.</td>
+        </tr>
+        <tr>
+          <td><a href="automacoes-atendimento.html#el-removeChatGuests"><code>removeChatGuests</code></a></td>
+          <td><code>154</code></td>
+          <td>Retira convidados, todos de uma vez ou por lista.</td>
+          <td>Ao devolver o atendimento para a fila ou para uma URA, os convidados saem automaticamente.</td>
+        </tr>
+        <tr>
+          <td><a href="automacoes-mensagens.html#el-sendWaGroupMessage"><code>sendWaGroupMessage</code></a></td>
+          <td><code>155</code></td>
+          <td>Envia texto e/ou arquivo a um grupo do WhatsApp em nome do sistema, sem depender de atendimento.</td>
+          <td>Fila WAMD 2 ou 3 conectada, fila participando do grupo e, se o grupo só aceita administradores, a fila precisa ser administradora. Limite de 1 mensagem por segundo por fila.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="4-campos-proprios-do-catalogo">4. Campos próprios do catálogo</h2>
+  <p>A 14.3.3 abriu o cadastro de produtos para campos que não existem de fábrica. O campo é criado uma vez, vale para todos os produtos da instância e circula por três caminhos: o formulário do painel, a coluna <code>extra_&lt;chave&gt;</code> da importação e o objeto <code>extradata</code> da API. O elemento <code>manageProducts</code> (<code>156</code>) grava esses valores em lote pelos fluxos.</p>
+  <p>Cada campo ainda decide o que o assistente de IA enxerga — aparecer na busca de produtos, aparecer na ficha ou só entrar na indexação semântica. São três chaves independentes, com tetos de 10 e 20 campos.</p>
+
+  <figure class="figure">
+    <img src="assets/catalogo/extra-campos-lista.png" alt="Tela Campos adicionais de produto com os contadores de campos, indexados e campos na busca do assistente">
+    <figcaption>Os contadores no topo da tela são o limite visível do recurso: 100 campos, 20 indexados e 10 na busca do assistente, por instância.</figcaption>
+  </figure>
+
+  <p>Os oito tipos, os formatos aceitos, os códigos de recusa e o que a IA lê de cada campo estão em <a href="catalogo-campos-adicionais.html">Campos Adicionais de Produto</a>.</p>
+
+  <h2 id="5-datastore-o-banco-da-instancia">5. Datastore: o banco da instância</h2>
+  <p>A 14.4.1 trouxe um banco SQLite exclusivo da instância, para guardar dado operacional que não cabe no cadastro: tabela de estoque por loja, fila de aprovação, histórico de consulta, parâmetro de cálculo.</p>
+  <ul>
+    <li><strong>Sete operações</strong>: estado do banco, listar tabelas, descrever tabela, consultar (somente leitura), executar (escrita e DDL), gerar URL de download e testar o SQL de um relatório.</li>
+    <li><strong>Dois elementos de fluxo</strong>: <code>datastoreQuery</code> (<code>158</code>) para uma instrução com resultado, e <code>datastoreScript</code> (<code>159</code>) para um script inteiro dentro de uma transação.</li>
+    <li><strong>Relatórios</strong>: um elemento de relatório personalizado pode usar o banco como fonte, com o SQL testado antes de publicar.</li>
+    <li><strong>Ciclo de vida</strong>: existe teto de tamanho, manutenção automática e uma lixeira — desligar o recurso deixa o banco recuperável por até 120 h; religar restaura.</li>
+  </ul>
+
+  <figure class="figure">
+    <img src="assets/datastore/painel.png" alt="Tela do Datastore com o estado do banco, tabelas e a área de consulta">
+    <figcaption>A tela do Datastore: tabelas à esquerda, editor de consulta à direita e o aviso de que o banco nasce no primeiro <code>CREATE TABLE</code>. É por aqui que se confere o consumo antes de guardar mais dado.</figcaption>
+  </figure>
+
+  <p>Modelagem, SQL aceito, transações, códigos de erro e o uso dentro do fluxo estão em <a href="datastore.html">Datastore (SQLite da instância)</a>.</p>
+
+  <h2 id="6-tabelas-de-preco">6. Tabelas de preço</h2>
+  <p>Antes da 14.4.1, preço diferente por canal exigia produto duplicado ou acordo fora do sistema. A tabela de preço resolve isso por produto: preço, preço promocional, disponibilidade, estoque e texto de oferta próprios, aplicados a um atendimento ou a uma oportunidade.</p>
+  <ul>
+    <li><strong>Cinco operações</strong> de cadastro (listar, obter, criar, editar, excluir), com teto de 200 tabelas por instância.</li>
+    <li><strong>Código imutável</strong> (<code>code</code>) que dá nome às colunas da importação: <code>price_&lt;code&gt;</code>, <code>sale_price_&lt;code&gt;</code>, <code>availability_&lt;code&gt;</code>, <code>qty_&lt;code&gt;</code> e <code>offer_text_&lt;code&gt;</code>.</li>
+    <li><strong>Política para produto sem linha</strong> na tabela: herdar o cadastro geral ou ficar indisponível — a escolha é o campo <code>missingpolicy</code> e evita preço “sumindo” sem explicação.</li>
+    <li><strong>Elemento <code>setPriceTable</code></strong> (<code>157</code>): aplica a tabela no meio do fluxo, inclusive a partir de uma variável.</li>
+  </ul>
+
+  <figure class="figure">
+    <img src="assets/pricetables/tabelas-lista.png" alt="Lista de tabelas de preço com código, nome, moeda e quantidade de produtos com valor">
+    <figcaption>A tela abre na aba <em>Catálogo</em>, com o contador de tabelas contra o teto de 200 por instância. Sem nenhuma tabela, vale o preço geral do produto — e o código da tabela, quando criada, é o contrato com a importação e com a API.</figcaption>
+  </figure>
+
+  <p>Cadastro, precedência e uso no carrinho estão em <a href="tabelas-de-preco.html">Tabelas de Preço</a>.</p>
+
+  <h2 id="7-identidade-do-webchat-v2">7. Identidade do WebChat V2</h2>
+  <p>No WebChat, o visitante é identificado por um código gerado pelo navegador. Quem conhece o código de outra pessoa poderia assumir o histórico dela. A 14.4.1 fechou essa brecha com duas provas de posse: o token de sessão entregue pelo widget e a assinatura do site, gerada com uma chave que nunca chega ao navegador.</p>
+  <div class="table-wrap">
+    <table class="doc">
+      <thead><tr><th>Operação</th><th>Para que serve</th></tr></thead>
+      <tbody>
+        <tr><td><code>webchat_identity_get</code></td><td>Mostra o modo da instância, o modo estrito da fila e o efetivo, se há chave atual e anterior, o campo do contato usado no ativo e os contadores de conexão desde o último reinício.</td></tr>
+        <tr><td><code>webchat_identity_set_strict</code></td><td>Liga ou desliga a exigência de prova na fila. Vale na hora, sem reiniciar.</td></tr>
+        <tr><td><code>webchat_identity_rotate_secret</code></td><td>Gera a chave nova, devolvida uma única vez, e mantém a anterior aceita até o descarte — só duas valem ao mesmo tempo.</td></tr>
+        <tr><td><code>webchat_identity_drop_previous_secret</code></td><td>Descarta a chave anterior quando a rotação terminou. Página que ainda assina com ela deixa de provar a identidade.</td></tr>
+        <tr><td><code>contacts_webchat_ids_list</code> / <code>_remove</code></td><td>Lista e desfaz os vínculos de visitante ligados a um contato — útil quando um navegador compartilhado junta históricos diferentes.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>O caminho recomendado é medir antes de apertar: os contadores dizem quantas conexões já se identificam corretamente e por quê. Ligar o modo estrito com a integração sem assinatura derruba sessões antigas uma vez, de propósito.</p>
+  <p>Chaves, assinatura em cada linguagem e o critério de decisão estão em <a href="webchat-identidade.html">WebChat V2: Identidade do Visitante</a>.</p>
+
+  <h2 id="8-grupos-de-whatsapp-e-telegram">8. Grupos de WhatsApp e Telegram</h2>
+  <p>A 14.4.1 levou os grupos para dentro da operação, com três operações por fila:</p>
+  <ul>
+    <li><strong>Listar</strong> os grupos de que a fila participa, com identificadores, número de participantes, se a fila é administradora, se o grupo só aceita mensagem de administradores, se ainda participa e se dá para enviar agora.</li>
+    <li><strong>Enviar mensagem</strong> ao grupo em nome do sistema, com texto e/ou arquivo. A mensagem chega às pessoas reais do grupo e também aparece no Chat interno de quem tem acesso.</li>
+    <li><strong>Associar um assistente de IA</strong> ao grupo, com um identificador de chamada. O assistente só responde quando é citado (<code>@identificador</code>) ou quando respondem a uma mensagem dele, e a resposta cita quem perguntou.</li>
+  </ul>
+  <p>Quem pode acionar o assistente é uma decisão separada: qualquer participante, só administradores do grupo e usuários do sistema, ou só usuários do sistema escrevendo pelo Chat interno. No nível mais aberto, todo participante passa a usar as ferramentas liberadas para aquele assistente — base de conhecimento, produtos, conectores e funções.</p>
+  <div class="callout warn">
+    Envio a grupo não pode ser desfeito. Vale conferir <em>pode enviar agora</em> antes de programar qualquer disparo, e lembrar do limite de uma mensagem por segundo por fila: sequência longa entra em espera e, com muita fila, é recusada por limite de taxa.
+  </div>
+  <p>Os cenários, os três níveis de acionamento e o que não vale dentro de grupo estão em <a href="ia.html#16-assistente-de-ia-em-grupos">IA Básica e IA Avançada — seção 16</a>.</p>
+
+  <h2 id="9-etapas-por-resposta-do-assistente">9. Etapas por resposta do assistente</h2>
+  <p>O assistente ganhou um ajuste que muda o comportamento em pedidos longos: quantas rodadas de ferramentas ele pode usar para preparar <em>uma</em> resposta. Cada rodada pode chamar várias ferramentas ao mesmo tempo, e a escrita da resposta também consome uma etapa.</p>
+  <ul>
+    <li>Valor <code>0</code> mantém o padrão do produto; valores explícitos vão de 5 a 40.</li>
+    <li>Ao chegar à última etapa sem ter escrito ao cliente, o assistente responde com o que apurou — ou transfere/encerra com motivo —, sem novas consultas.</li>
+    <li>Não vale para atendimento por voz, e o Controle remoto tem teto próprio.</li>
+    <li>Vale a partir do turno seguinte ao salvamento, sem reiniciar nada.</li>
+  </ul>
+  <p>O ajuste é útil quando o pedido exige várias consultas (lista com muitos itens, apuração em mais de um sistema). Cada etapa a mais pode custar mais e demorar mais — o capítulo de IA trata do equilíbrio em <a href="ia.html#10-1-etapas-por-resposta">10.1 Etapas por resposta</a>.</p>
+
+  <h2 id="10-o-que-conferir-depois-de-atualizar">10. O que conferir depois de atualizar</h2>
+  <ul>
+    <li><strong>Extensões instaladas</strong>: continuam apontando para o manifesto configurado; confira a versão que cada uma carregou.</li>
+    <li><strong>Webapps</strong>: os já instalados seguem na versão publicada no momento da instalação — versão nova exige atualizar o ponteiro e a instalação.</li>
+    <li><strong>Fluxos que usam elementos novos</strong>: um fluxo com convidados, grupo ou Datastore só roda em instância cuja versão tenha o elemento. Antes de importar um fluxo trazido de outra instância, confira se o destino já tem os elementos que ele usa.</li>
+    <li><strong>Campos adicionais</strong>: confira a cobertura (<code>usage</code>) depois de qualquer carga em lote; campo sem valor não aparece para o assistente.</li>
+    <li><strong>Tabelas de preço</strong>: confira a política para produto sem linha antes de aplicar a tabela a um atendimento real.</li>
+    <li><strong>Datastore</strong>: comece pelo estado do banco — consumo, última manutenção e existência de banco na lixeira.</li>
+    <li><strong>Assistentes</strong>: se aumentou as etapas por resposta, acompanhe custo e tempo no painel de desempenho.</li>
+  </ul>
+
+  <h2 id="11-o-que-esta-pagina-nao-cobre">11. O que esta página não cobre</h2>
+  <p>O produto não publica um histórico de versões dentro da instância: o módulo de novidades é o mural de comunicados da própria empresa, não um changelog do fornecedor. Por isso esta página reúne o que as telas e a API passaram a expor em cada versão.</p>
+  <ul>
+    <li>Correções internas que não mudam tela, campo ou ferramenta não aparecem aqui.</li>
+    <li>Recurso liberado por plano ou por licença pode existir na versão e não estar disponível na sua instância.</li>
+    <li>Se a instância estiver em versão anterior, a tela descrita pode não existir — confira a seção 1 antes de seguir o passo a passo de um capítulo.</li>
+  </ul>
+
+  <div class="pagenav">
+    <a href="novidades-14-2.html"><span>&larr; Anterior</span> Novidades da versão 14.2</a>
+    <a class="next" href="catalogo-campos-adicionais.html"><span>Próximo &rarr;</span> Campos Adicionais de Produto</a>
+  </div>
+</main>
+
+<footer class="footer">
+  <p>Manual Omnichannel — AtenderBem / Habilis. Uso interno e educativo.</p>
+</footer>
+<script src="assets/search-index.js" defer></script>
+<script src="assets/site.js" defer></script>
+</body>
+</html>

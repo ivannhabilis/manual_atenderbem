@@ -63,6 +63,7 @@ Páginas:
 - `ext/kit-extensao-exemplo/` — kit de exemplo para criar uma extensão (manifest + tela + guia)
 - `backups.html` — Backups e Restauração
 - `mural-de-novidades.html` — Mural de Novidades (comunicados internos e públicos, validade, público por perfil, popup no login e API de leitura)
+- `novidades-14-4.html` — Novidades das versões 14.3 e 14.4 (webapps, convidados, campos adicionais, Datastore, tabelas de preço, identidade do WebChat, grupos e etapas por resposta)
 - `faq.html` — Base de Conhecimento (FAQ): índice dos capítulos de perguntas frequentes
 - `faq-canais-conexoes.html` — FAQ: Canais e Conexões (WhatsApp, Instagram, Facebook, Telegram, Webchat, marketplaces)
 - `faq-whatsapp-business.html` — FAQ: WhatsApp Business (políticas, limites, cobrança e qualidade da Meta)
