@@ -1409,6 +1409,80 @@ window.MANUAL_INDEX = [
   ]
  },
  {
+  "t": "Campos Adicionais de Produto",
+  "u": "catalogo-campos-adicionais.html",
+  "s": [
+   {
+    "h": "1. Para que serve",
+    "a": "1-para-que-serve"
+   },
+   {
+    "h": "2. Onde fica na tela",
+    "a": "2-onde-fica-na-tela"
+   },
+   {
+    "h": "3. O diálogo de cadastro",
+    "a": "3-o-dialogo-de-cadastro"
+   },
+   {
+    "h": "4. Os oito tipos",
+    "a": "4-os-oito-tipos"
+   },
+   {
+    "h": "5. Preencher no cadastro e na importação",
+    "a": "5-preencher-no-cadastro-e-na-importacao"
+   },
+   {
+    "h": "6. Pela API e pelo MCP",
+    "a": "6-pela-api-e-pelo-mcp"
+   },
+   {
+    "h": "7. Nos fluxos de automação",
+    "a": "7-nos-fluxos-de-automacao"
+   },
+   {
+    "h": "8. O que o assistente de IA vê",
+    "a": "8-o-que-o-assistente-de-ia-ve"
+   },
+   {
+    "h": "9. Excluir um campo",
+    "a": "9-excluir-um-campo"
+   },
+   {
+    "h": "10. Exemplo completo ponta a ponta",
+    "a": "10-exemplo-completo-ponta-a-ponta"
+   },
+   {
+    "h": "11. Perguntas frequentes",
+    "a": "faq"
+   },
+   {
+    "h": "Posso mudar a chave ou o tipo de um campo já criado?",
+    "a": "faq-mudar-tipo"
+   },
+   {
+    "h": "O campo vale só para um grupo de produtos?",
+    "a": "faq-por-grupo"
+   },
+   {
+    "h": "O campo obrigatório trava a importação?",
+    "a": "faq-obrigatorio-importacao"
+   },
+   {
+    "h": "Quantos campos posso ter?",
+    "a": "faq-quantos"
+   },
+   {
+    "h": "Excluí um campo e não consigo criar outro com a mesma chave.",
+    "a": "faq-key-reservada"
+   },
+   {
+    "h": "O que eu cadastrar aqui pode chegar ao cliente?",
+    "a": "faq-ia-interno"
+   }
+  ]
+ },
+ {
   "t": "Canais e Conexões",
   "u": "faq-canais-conexoes.html",
   "s": [
@@ -5043,6 +5117,10 @@ window.MANUAL_INDEX = [
     "a": "catalogo-de-produtos"
    },
    {
+    "h": "Campos Adicionais de Produto",
+    "a": "campos-adicionais-de-produto"
+   },
+   {
     "h": "Documentos a partir de um Modelo",
     "a": "documentos-a-partir-de-um-modelo"
    },
@@ -8187,7 +8265,7 @@ window.MANUAL_INDEX = [
     "a": "var-opportunity"
    },
    {
-    "h": "Produto 23",
+    "h": "Produto 24",
     "a": "var-product"
    },
    {

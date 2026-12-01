@@ -20,6 +20,7 @@ Páginas:
 - `carrinho-sincronizado.html` — Carrinho Sincronizado com CRM
 - `tabelas-de-preco.html` — Tabelas de Preço (preço/promoção/estoque/oferta por loja, atacado ou contrato; elemento `setPriceTable` e variáveis `chat_pricetable_*`)
 - `base/config/cataloglist/index.html` — Catálogo de Produtos
+- `catalogo-campos-adicionais.html` — Campos Adicionais de Produto (campos próprios do catálogo, tipos, importação, API/fluxos e visibilidade para a IA)
 - `documentos-a-partir-de-modelo.html` — Documentos a partir de um Modelo (.docx com variáveis; geração por CRM, tarefa ou automação)
 - `canais-whatsapp-meta.html` — WhatsApp, Cloud API e Meta
 - `canais-whatsapp-uso-custos.html` — Uso e custos da conta WhatsApp por fila (mensagens pagas e gratuitas, custo por categoria, origem do tráfego, desempenho de templates, insights da Meta, valores de referência e rotas `/metausage/*`)

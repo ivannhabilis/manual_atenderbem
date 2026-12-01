@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Campos adicionais de produto no AtenderBem: como criar campos próprios do catálogo, os oito tipos disponíveis, o preenchimento no cadastro e na importação, o uso pela API e pelos fluxos e o que o assistente de IA enxerga de cada campo.">
+<title>Campos Adicionais de Produto — Manual Omnichannel</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand"><span class="dot"></span><a href="index.html">Manual Omnichannel</a></div>
+  <nav class="navmenu" aria-label="Navegação principal">
+    <a class="navlink" href="index.html">Início</a>
+    <div class="navgroup">
+        <button class="navbtn" type="button" aria-haspopup="true" aria-expanded="false">Operação<span class="caret" aria-hidden="true">&#9660;</span></button>
+        <div class="navdropdown">
+          <a href="dashboard.html">Dashboard e Indicadores</a>
+          <a href="agentes.html">Agentes (Agent Dashboard)</a>
+          <a href="produtividade.html">Monitoramento de Produtividade</a>
+          <a href="tarefas.html">Tarefas (My tasks)</a>
+          <a href="chat-interno.html">Chat Interno</a>
+          <a href="contatos.html">Contatos e Empresas</a>
+        </div>
+      </div>
+    <div class="navgroup">
+        <button class="navbtn" type="button" aria-haspopup="true" aria-expanded="false">Vendas & CRM<span class="caret" aria-hidden="true">&#9660;</span></button>
+        <div class="navdropdown">
+          <a href="crm.html">CRM e Funil de Vendas</a>
+          <a href="carrinho-sincronizado.html">Carrinho Sincronizado com CRM</a>
+          <a href="tabelas-de-preco.html">Tabelas de Preço</a>
+          <a href="base/config/cataloglist/index.html">Catálogo de Produtos</a>
+          <a class="active" href="catalogo-campos-adicionais.html">Campos Adicionais de Produto</a>
+          <a href="documentos-a-partir-de-modelo.html">Documentos a partir de Modelo</a>
+        </div>
+      </div>
+    <div class="navgroup">
+        <button class="navbtn" type="button" aria-haspopup="true" aria-expanded="false">Canais & WhatsApp<span class="caret" aria-hidden="true">&#9660;</span></button>
+        <div class="navdropdown">
+          <a href="canais-whatsapp-meta.html">WhatsApp, Cloud API e Meta</a>
+          <a href="canais-whatsapp-uso-custos.html">Uso e Custos da Conta WhatsApp (Meta)</a>
+          <a href="campanhas.html">Campanhas de Disparo Ativo</a>
+          <a href="webchat-identidade.html">WebChat V2: Identidade do Visitante</a>
+        </div>
+      </div>
+    <div class="navgroup">
+        <button class="navbtn" type="button" aria-haspopup="true" aria-expanded="false">IA & Automação<span class="caret" aria-hidden="true">&#9660;</span></button>
+        <div class="navdropdown">
+          <a href="ia.html">IA Básica e IA Avançada</a>
+          <a href="ia-controle-remoto.html">Controle Remoto da Tela pelo Assistente</a>
+          <a href="ia-assistentes-desempenho-custos.html">Desempenho e Custos dos Assistentes</a>
+          <a href="integracoes.html">Integrações e Automações</a>
+          <a href="automacoes-elementos.html">Automações e URA — Catálogo de Elementos</a>
+          <a href="automacoes-variaveis.html">Automações: Variáveis e Expressões</a>
+          <a href="automacoes-exemplos.html">Automações: Exemplos Prontos</a>
+          <a href="automacoes-mensagens.html">Automações: Mensagens e Conteúdo</a>
+          <a href="automacoes-fluxo-logica.html">Automações: Fluxo, Lógica e Gatilhos</a>
+          <a href="automacoes-atendimento.html">Automações: Atendimento e Fila</a>
+          <a href="automacoes-contatos-dados.html">Automações: Contatos e Dados</a>
+          <a href="automacoes-crm-carrinho.html">Automações: CRM e Carrinho</a>
+          <a href="automacoes-catalogo-pedidos.html">Automações: Catálogo e Pedidos</a>
+          <a href="automacoes-tickets.html">Automações: Tickets</a>
+          <a href="automacoes-ia-assistentes.html">Automações: IA e Assistentes</a>
+          <a href="automacoes-telefonia.html">Automações: Telefonia (voz)</a>
+          <a href="automacoes-pesquisas-webchat.html">Automações: Pesquisas e WebChat</a>
+          <a href="automacoes-integracoes.html">Automações: Integrações e Webhooks</a>
+          <a href="automacoes-admin.html">Automações: Tarefas e Administração</a>
+        </div>
+      </div>
+    <div class="navgroup">
+        <button class="navbtn" type="button" aria-haspopup="true" aria-expanded="false">Suporte & Qualidade<span class="caret" aria-hidden="true">&#9660;</span></button>
+        <div class="navdropdown">
+          <a href="tickets.html">Tickets (Mesa de Ajuda)</a>
+          <a href="tickets-faq.html">FAQ — Tickets e Automações</a>
+          <a href="pesquisas.html">Pesquisas e Satisfação</a>
+          <a href="suporte-visual-remoto.html">Suporte Visual Remoto</a>
+          <a href="suporte-operacional.html">Playbook de Suporte</a>
+        </div>
+      </div>
+    <div class="navgroup">
+        <button class="navbtn" type="button" aria-haspopup="true" aria-expanded="false">Telefonia (PABX)<span class="caret" aria-hidden="true">&#9660;</span></button>
+        <div class="navdropdown">
+          <a href="pabx.html">PABX Fácil e Telefonia VoIP</a>
+          <a href="pabx-simplepbx.html">SimplePBX (Telefonia Simplificada)</a>
+          <a href="pabx-simplepbx-configuracao.html">SimplePBX — Guia de Configuração</a>
+          <a href="pabx-troncos.html">Troncos SIP</a>
+          <a href="pabx-rotas.html">Rotas de Entrada/Saída</a>
+          <a href="pabx-ramais.html">Ramais</a>
+          <a href="pabx-filas.html">Filas de Telefonia</a>
+          <a href="pabx-ura-audios.html">URAs e Áudios</a>
+          <a href="pabx-horarios.html">Horários de Funcionamento</a>
+          <a href="pabx-custom.html">Custom & ARI</a>
+          <a href="pabx-cdr-auditoria.html">CDR e Auditoria</a>
+          <a href="pabx-cli-troubleshooting.html">CLI e Troubleshooting</a>
+        </div>
+      </div>
+    <div class="navgroup">
+        <button class="navbtn" type="button" aria-haspopup="true" aria-expanded="false">Relatórios & Gestão<span class="caret" aria-hidden="true">&#9660;</span></button>
+        <div class="navdropdown">
+          <a href="relatorios.html">Relatórios</a>
+          <a href="relatorios-personalizados.html">Relatórios Personalizados</a>
+          <a href="datastore.html">Datastore (SQLite da instância)</a>
+        </div>
+      </div>
+    <div class="navgroup">
+        <button class="navbtn" type="button" aria-haspopup="true" aria-expanded="false">Configurações & Admin<span class="caret" aria-hidden="true">&#9660;</span></button>
+        <div class="navdropdown">
+          <a href="configuracoes.html">Configurações</a>
+          <a href="extensoes.html">Extensões (SDK)</a>
+          <a href="extensoes-criar-publicar-instalar.html">Extensões: Criar e Instalar</a>
+          <a href="extensoes-bastidores.html">Extensões: Bastidores do Projeto</a>
+          <a href="extensoes-tour-guiado.html">Extensões: Tour Guiado</a>
+          <a href="webapps.html">Webapps (editor e instalação)</a>
+          <a href="tour-guiado-planejamento.html">Tour Guiado no Sistema (Planejamento)</a>
+          <a href="backups.html">Backups e Restauração</a>
+          <a href="mural-de-novidades.html">Mural de Novidades (Comunicados)</a>
+          <a href="novidades-14-2.html">Novidades da versão 14.2</a>
+          <a href="links-compartilhamento.html">Links de Compartilhamento</a>
+        </div>
+      </div>
+    <div class="navgroup">
+        <button class="navbtn" type="button" aria-haspopup="true" aria-expanded="false">Base de Conhecimento<span class="caret" aria-hidden="true">&#9660;</span></button>
+        <div class="navdropdown">
+          <a href="faq.html">Base de Conhecimento (FAQ)</a>
+          <a href="faq-canais-conexoes.html">FAQ — Canais e Conexões</a>
+          <a href="faq-whatsapp-business.html">FAQ — WhatsApp Business</a>
+          <a href="faq-ia-assistentes.html">FAQ — IA e Assistentes</a>
+          <a href="faq-automacao-fluxos.html">FAQ — Automação e URA</a>
+          <a href="faq-crm-contatos.html">FAQ — CRM e Contatos</a>
+          <a href="faq-catalogo-vendas.html">FAQ — Catálogo e Vendas</a>
+          <a href="faq-tickets.html">FAQ — Tickets e SLA</a>
+          <a href="faq-relatorios-metricas.html">FAQ — Relatórios e Métricas</a>
+          <a href="faq-telefonia-pabx.html">FAQ — Telefonia e PABX</a>
+          <a href="faq-admin-operacao.html">FAQ — Administração e Operação</a>
+        </div>
+      </div>
+  </nav>
+</header>
+
+<main class="container article">
+
+  <div class="breadcrumb"><a href="index.html">Início</a> &rsaquo; <a href="base/config/cataloglist/index.html">Catálogo</a> &rsaquo; Campos adicionais de produto</div>
+
+  <h1>Campos Adicionais de Produto</h1>
+  <p class="subtitle">O cadastro de produto traz os campos de fábrica. Quando a operação precisa de mais — voltagem, garantia, composição, aplicação, apelido usado pelo cliente — o dado passa a existir aqui, e daqui chega ao formulário do painel, à planilha de importação, aos fluxos e à busca do assistente.</p>
+
+  <!-- AUTO-TOC -->
+  <nav class="toc" aria-label="Índice do capítulo">
+    <h3>Neste capítulo</h3>
+    <ol>
+      <li><a href="#1-para-que-serve">1. Para que serve</a></li>
+      <li><a href="#2-onde-fica-na-tela">2. Onde fica na tela</a></li>
+      <li><a href="#3-o-dialogo-de-cadastro">3. O diálogo de cadastro</a></li>
+      <li><a href="#4-os-oito-tipos">4. Os oito tipos</a></li>
+      <li><a href="#5-preencher-no-cadastro-e-na-importacao">5. Preencher no cadastro e na importação</a></li>
+      <li><a href="#6-pela-api-e-pelo-mcp">6. Pela API e pelo MCP</a></li>
+      <li><a href="#7-nos-fluxos-de-automacao">7. Nos fluxos de automação</a></li>
+      <li><a href="#8-o-que-o-assistente-de-ia-ve">8. O que o assistente de IA vê</a></li>
+      <li><a href="#9-excluir-um-campo">9. Excluir um campo</a></li>
+      <li><a href="#10-exemplo-completo-ponta-a-ponta">10. Exemplo completo ponta a ponta</a></li>
+      <li><a href="#faq">11. Perguntas frequentes</a></li>
+      <li class="toc-h3"><a href="#faq-mudar-tipo">Posso mudar a chave ou o tipo de um campo já criado?</a></li>
+      <li class="toc-h3"><a href="#faq-por-grupo">O campo vale só para um grupo de produtos?</a></li>
+      <li class="toc-h3"><a href="#faq-obrigatorio-importacao">O campo obrigatório trava a importação?</a></li>
+      <li class="toc-h3"><a href="#faq-quantos">Quantos campos posso ter?</a></li>
+      <li class="toc-h3"><a href="#faq-key-reservada">Excluí um campo e não consigo criar outro com a mesma chave.</a></li>
+      <li class="toc-h3"><a href="#faq-ia-interno">O que eu cadastrar aqui pode chegar ao cliente?</a></li>
+    </ol>
+  </nav>
+  <!-- /AUTO-TOC -->
+
+  <div class="callout info">
+    <strong>Escopo:</strong> o campo adicional é criado no <em>cadastro de produtos da instância</em>, não por grupo de produtos nem por catálogo. Depois de criado, ele existe para todos os produtos: cada produto pode ter ou não valor nele.
+  </div>
+
+  <h2 id="1-para-que-serve">1. Para que serve</h2>
+  <p>Três problemas concretos levam a criar um campo adicional:</p>
+  <div class="table-wrap">
+    <table class="doc">
+      <thead><tr><th>Situação</th><th>O que o campo resolve</th><th>Como costuma ser configurado</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>O produto tem especificação que o atendente precisa ver na hora de responder (voltagem, bitola, tamanho da embalagem).</td>
+          <td>O dado fica no cadastro, ao lado dos demais campos, e aparece no formulário do produto.</td>
+          <td>Tipo Texto ou Seleção única, com <em>Mostrar na busca de produtos do assistente</em> ligado.</td>
+        </tr>
+        <tr>
+          <td>O cliente procura por um termo que não está no nome do produto (“capa de chuva para moto”, “pilha palito”).</td>
+          <td>O termo passa a fazer parte do texto indexado da busca, e o produto é encontrado por sinônimo ou aplicação.</td>
+          <td>Tipo Texto, com <em>Indexar para a busca semântica</em> ligado.</td>
+        </tr>
+        <tr>
+          <td>O dado é complementar e o assistente deve poder ler, mas não precisa poluir a lista de resultados (modo de uso, garantia, composição).</td>
+          <td>O valor aparece só na ficha completa do produto e na pergunta direta ao produto.</td>
+          <td>Ligar <em>Mostrar na ficha do produto para o assistente</em> e deixar a busca desligada.</td>
+        </tr>
+        <tr>
+          <td>O ERP manda o produto sem uma informação que o time comercial digitou à mão.</td>
+          <td>A informação entra por uma coluna própria na planilha, sem mexer no cadastro padrão e sem ser sobrescrita pela carga do feed.</td>
+          <td>Coluna <code>extra_&lt;chave&gt;</code> na importação.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout tip">
+    <strong>Regra prática para começar:</strong> crie um campo por informação que será preenchida e usada. Campo criado e nunca preenchido só ocupa espaço no formulário e não ajuda o assistente — o valor vazio simplesmente não aparece para ele.
+  </div>
+
+  <h2 id="2-onde-fica-na-tela">2. Onde fica na tela</h2>
+  <p>A tela fica junto do catálogo: em <strong>Configurações › Catálogo</strong> há o atalho para <strong>Campos adicionais de produto</strong>, e o botão <em>Catálogo</em> no alto da página devolve para o cadastro. No topo, três contadores dizem o quanto do limite já foi usado:</p>
+  <ul>
+    <li><strong>campos</strong> — quantos já existem (teto de 100);</li>
+    <li><strong>indexados</strong> — quantos entram na busca semântica (teto de 20);</li>
+    <li><strong>na busca do assistente</strong> — quantos aparecem na lista de resultados da busca (teto de 10).</li>
+  </ul>
+
+  <figure class="figure">
+    <img src="assets/catalogo/extra-campos-lista.png" alt="Tela Campos adicionais de produto com os botões Catálogo e Adicionar, os três contadores de uso e o aviso de que nenhum campo está cadastrado">
+    <figcaption>A tela de cadastro: os contadores no topo (campos, indexados, na busca do assistente) são o jeito mais rápido de saber se ainda há espaço antes de planejar um campo novo.</figcaption>
+  </figure>
+
+  <p>Na lista, os campos aparecem na ordem de exibição definida em cada um. A ordem também pode ser ajustada depois, sem afetar os valores já gravados.</p>
+
+  <h2 id="3-o-dialogo-de-cadastro">3. O diálogo de cadastro</h2>
+  <p>O diálogo <strong>Novo campo adicional</strong> avisa de saída: <em>“A chave e o tipo não podem ser alterados depois de criados.”</em> Vale levar isso a sério — mudar de ideia sobre o tipo significa criar outro campo e preencher de novo.</p>
+
+  <figure class="figure">
+    <img src="assets/catalogo/extra-campos-dialogo.png" alt="Diálogo Novo campo adicional com os campos Nome, Chave, Tipo, Descrição, a opção Obrigatório no cadastro do produto e o bloco Assistente de IA com três opções">
+    <figcaption>O diálogo completo. O bloco <em>Assistente de IA</em> fica dentro do próprio cadastro do campo: quem decide o que a IA vê não precisa de outra tela.</figcaption>
+  </figure>
+
+  <div class="table-wrap">
+    <table class="doc">
+      <thead><tr><th>Campo</th><th>O que preencher</th><th>Efeito</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Nome</strong></td>
+          <td>Rótulo exibido, de 1 a 60 caracteres, sem dois-pontos e sem quebra de linha.</td>
+          <td>É o texto que aparece no formulário do produto e também o nome com que o campo é apresentado à IA.</td>
+        </tr>
+        <tr>
+          <td><strong>Chave</strong></td>
+          <td>Letras minúsculas sem acento, números e sublinhado, começando por letra, até 40 caracteres (ex.: <code>voltagem</code>).</td>
+          <td>Vira a coluna <code>extra_&lt;chave&gt;</code> da importação e a chave do objeto <code>extradata</code> na API. Imutável.</td>
+        </tr>
+        <tr>
+          <td><strong>Tipo</strong></td>
+          <td>Um dos oito tipos da seção 4.</td>
+          <td>Define o que é aceito e como o valor volta. Imutável.</td>
+        </tr>
+        <tr>
+          <td><strong>Descrição</strong></td>
+          <td>Texto de ajuda, até 255 caracteres.</td>
+          <td>Aparece como dica abaixo do campo no cadastro do produto.</td>
+        </tr>
+        <tr>
+          <td><strong>Obrigatório no cadastro do produto</strong></td>
+          <td>Liga ou desliga.</td>
+          <td>Vale <strong>só</strong> para o formulário do painel: importação, fluxos e integrações não exigem o campo.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout warn">
+    <strong>Aviso que a própria tela mostra:</strong> “O valor deste campo fica visível a todos os agentes do painel que consultam o produto.” Não use campo adicional para dado que não deve circular entre atendentes — custo de compra, margem, nome do fornecedor.
+  </div>
+
+  <h2 id="4-os-oito-tipos">4. Os oito tipos</h2>
+  <p>Cada tipo tem um código usado pela API e um conjunto próprio de valores aceitos:</p>
+  <div class="table-wrap">
+    <table class="doc">
+      <thead><tr><th>Código</th><th>Tipo</th><th>O que aceita</th><th>Formato gravado</th></tr></thead>
+      <tbody>
+        <tr><td><code>1</code></td><td>Texto</td><td>Até 500 caracteres.</td><td>Texto.</td></tr>
+        <tr><td><code>2</code></td><td>Texto longo</td><td>Até 4.000 caracteres — composição, modo de uso, observações.</td><td>Texto.</td></tr>
+        <tr><td><code>3</code></td><td>Inteiro</td><td>Número sem casas decimais.</td><td>Número inteiro.</td></tr>
+        <tr><td><code>4</code></td><td>Decimal</td><td>Número comum, <strong>não</strong> em centavos e sem semântica de moeda — diferente de <code>value</code>/<code>saleprice</code> do produto.</td><td>Número decimal.</td></tr>
+        <tr><td><code>7</code></td><td>Data</td><td><code>AAAA-MM-DD</code> ou <code>DD/MM/AAAA</code>.</td><td>Data em <code>AAAA-MM-DD</code>.</td></tr>
+        <tr><td><code>10</code></td><td>Seleção única</td><td>Um texto entre as opções cadastradas. Maiúsculas e acentos são ignorados na comparação.</td><td>O texto na forma em que a opção foi cadastrada.</td></tr>
+        <tr><td><code>11</code></td><td>Seleção múltipla</td><td>Até 50 itens entre as opções; também aceita um texto com os itens separados por <code>|</code>.</td><td>Lista de textos.</td></tr>
+        <tr><td><code>12</code></td><td>Sim/Não</td><td><code>true</code>/<code>false</code>, e também <code>sim</code>/<code>não</code>, <code>s</code>/<code>n</code>, <code>1</code>/<code>0</code> e <code>yes</code>/<code>no</code>.</td><td>Verdadeiro ou falso.</td></tr>
+        <tr><td><code>14</code></td><td>URL</td><td><code>http</code>/<code>https</code>, até 2.048 caracteres, <strong>sem</strong> usuário e senha na URL e sem parâmetros <code>#omni-</code>.</td><td>Texto da URL.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Os tipos 10 e 11 exigem a lista de opções: de 1 a 200 opções distintas, de até 100 caracteres cada, sem o caractere <code>|</code>. Trocar a lista depois não migra valor nenhum — o valor antigo fica como está, mesmo que não esteja mais entre as opções.</p>
+  <div class="callout info">
+    Não existe tipo “moeda”. Preço continua sendo preço do produto (<code>value</code>, <code>saleprice</code>) e, quando muda por canal, assunto de <a href="tabelas-de-preco.html">tabela de preço</a> — não de campo adicional.
+  </div>
+
+  <h2 id="5-preencher-no-cadastro-e-na-importacao">5. Preencher no cadastro e na importação</h2>
+  <p><strong>No painel</strong>, o campo passa a aparecer no formulário do produto, na ordem definida. Se estiver marcado como obrigatório, o formulário não salva sem ele; a descrição aparece como dica embaixo do campo.</p>
+  <p><strong>Na planilha de importação</strong>, cada campo tem a sua coluna, nomeada <code>extra_</code> mais a chave. O cabeçalho de uma planilha com dois campos fica assim:</p>
+  <pre><code>internalcode;name;value;extra_voltagem;extra_garantia_meses
+MOT-220;Motor 220 V;1290,00;220;12
+MOT-110;Motor 110 V;1190,00;110;12</code></pre>
+  <ul>
+    <li>A coluna existe com o nome exato da chave. Chave <code>voltagem</code> → coluna <code>extra_voltagem</code>.</li>
+    <li>A marcação de obrigatório <strong>não</strong> vale na importação: linha sem o valor entra normalmente, com o campo vazio.</li>
+    <li>Os formatos são os do tipo: data em <code>AAAA-MM-DD</code> ou <code>DD/MM/AAAA</code>, multisseleção separada por <code>|</code>, sim/não com as formas aceitas.</li>
+    <li>Valor fora das opções de uma seleção é recusado para aquele item — como as demais validações de produto, o item falha e o restante do lote segue conforme o modo de operação.</li>
+  </ul>
+
+  <h2 id="6-pela-api-e-pelo-mcp">6. Pela API e pelo MCP</h2>
+  <p>No produto, os valores viajam no objeto <code>extradata</code>, com a chave do campo como nome da propriedade:</p>
+  <pre><code>POST /products
+{
+  "internalcode": "MOT-220",
+  "name": "Motor 220 V",
+  "value": 1290.00,
+  "extradata": {
+    "voltagem": "220 V",
+    "garantia_meses": 12,
+    "aplicacao": ["portao social", "portao de garagem"]
+  }
+}</code></pre>
+  <p>As mesmas chaves aparecem em <code>products_get</code> e são aceitas em <code>products_update</code>. O cadastro dos campos propriamente dito tem cinco operações:</p>
+  <div class="table-wrap">
+    <table class="doc">
+      <thead><tr><th>Operação</th><th>Para que serve</th></tr></thead>
+      <tbody>
+        <tr><td><code>product_extra_fields_list</code></td><td>Lista os campos na ordem de exibição, com tipo, opções, marcação de obrigatório, as três chaves de IA e <code>usage</code> (quantos produtos já têm valor).</td></tr>
+        <tr><td><code>product_extra_fields_get</code></td><td>Um campo, por id ou pela chave.</td></tr>
+        <tr><td><code>product_extra_fields_create</code></td><td>Cria o campo. Exige chave, rótulo e tipo; opções apenas nos tipos 10 e 11.</td></tr>
+        <tr><td><code>product_extra_fields_update</code></td><td>Altera rótulo, descrição, opções, obrigatoriedade, ordem e as chaves de IA. Chave e tipo não mudam.</td></tr>
+        <tr><td><code>product_extra_fields_delete</code></td><td>Exclui o campo e remove os valores (seção 9).</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Recusas de cadastro vêm com código próprio, o que evita adivinhar o motivo:</p>
+  <div class="table-wrap">
+    <table class="doc">
+      <thead><tr><th>Código</th><th>Motivo</th></tr></thead>
+      <tbody>
+        <tr><td><code>PEF_001</code></td><td>Chave inválida (formato ou tamanho).</td></tr>
+        <tr><td><code>PEF_002</code></td><td>Chave em uso — inclusive por um campo excluído cuja limpeza ainda não terminou.</td></tr>
+        <tr><td><code>PEF_003</code></td><td>Tipo inválido.</td></tr>
+        <tr><td><code>PEF_004</code></td><td>Opções inválidas (quantidade, tamanho ou caractere <code>|</code>).</td></tr>
+        <tr><td><code>PEF_005</code></td><td>Teto atingido — 100 campos, 20 indexados ou 10 na busca do assistente.</td></tr>
+        <tr><td><code>PEF_006</code></td><td>Tentativa de alterar chave ou tipo de um campo existente.</td></tr>
+        <tr><td><code>PEF_007</code></td><td>Rótulo inválido (tamanho, dois-pontos ou quebra de linha).</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout tip">
+    <strong>Planeje a chave antes de criar.</strong> Ela é o contrato com a planilha, com a API e com os fluxos. Renomear rótulo é barato; trocar chave obriga a criar outro campo, copiar os valores e aposentar o antigo.
+  </div>
+
+  <h2 id="7-nos-fluxos-de-automacao">7. Nos fluxos de automação</h2>
+  <p>Nos fluxos, todos os campos aparecem na variável <code>product_extradata</code>, independentemente das chaves de IA. Campo sem valor não aparece no objeto — por isso a condição de teste é “diferente de vazio”, e não “igual a vazio”.</p>
+  <pre><code>tem_voltagem: varCondition value="{{product_details.product_extradata.voltagem}}" conditionOperator="not null"</code></pre>
+  <p>Para <em>gravar</em> valor em lote, o elemento <strong>Gerenciar produtos do catálogo</strong> (<code>manageProducts</code>, tipo 156) aceita os campos adicionais em <code>extraFields</code>, pela chave:</p>
+  <pre><code>carga: manageProducts operation="upsert" matchBy="internalcode" inputMode="json" itemsJson="{{api_produtos}}"</code></pre>
+  <pre><code>{
+  "items": [
+    { "internalcode": "MOT-220", "extra": { "voltagem": "220 V", "garantia_meses": 12 } }
+  ]
+}</code></pre>
+  <ul>
+    <li>Chave ausente não mexe no valor; <code>null</code> limpa onde limpar é permitido.</li>
+    <li>Campo adicional desconhecido ou valor inválido faz <strong>o item</strong> falhar (cada item é atômico), com <code>UNKNOWN_EXTRA_FIELD</code> ou <code>INVALID_EXTRA_VALUE</code> na lista de erros.</li>
+    <li>A lista de chaves válidas vem de <code>automations_get_system_data</code>, na entrada <code>product_extra_fields</code>.</li>
+  </ul>
+
+  <h2 id="8-o-que-o-assistente-de-ia-ve">8. O que o assistente de IA vê</h2>
+  <p>São três decisões independentes, todas desligadas ao criar o campo:</p>
+  <div class="table-wrap">
+    <table class="doc">
+      <thead><tr><th>Opção na tela</th><th>O que faz</th><th>Teto</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>Mostrar na busca de produtos do assistente</td>
+          <td>O valor aparece em cada produto da lista de resultados, para o assistente comparar e escolher sem abrir a ficha. Indicado para dado curto e decisivo, como voltagem ou tamanho; valores longos são encurtados.</td>
+          <td>10 campos</td>
+        </tr>
+        <tr>
+          <td>Mostrar na ficha do produto para o assistente</td>
+          <td>O valor aparece quando o assistente abre a ficha completa — por exemplo, para responder a uma pergunta sobre o produto. Indicado para informação complementar.</td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td>Indexar para a busca semântica</td>
+          <td>O valor passa a contar na busca: o produto é encontrado quando o cliente usa termos que constam no campo (sinônimos, apelidos, aplicações). Indexar não mostra o valor ao assistente.</td>
+          <td>20 campos</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>As opções se combinam em três estados práticos: <strong>completo</strong> (aparece na busca e na ficha), <strong>só ficha</strong> e <strong>oculto</strong>. A indexação é independente — um campo oculto e indexado serve para recuperação por sinônimo sem nunca ser lido em voz alta pelo assistente. Ligar <em>busca</em> liga a <em>ficha</em>; desligar a <em>ficha</em> desliga a <em>busca</em>.</p>
+  <div class="callout warn">
+    <strong>O que estiver na busca ou na ficha pode ser repetido ao cliente.</strong> Não marque campo com dado interno. Números, preços, estoques e datas mudam com frequência e não são semânticos: indexá-los só cria resultado errado.
+  </div>
+  <p>Mudar a indexação — ou o rótulo de um campo indexado — dispara a reindexação em segundo plano dos produtos que têm valor. As demais alterações valem na consulta seguinte do assistente.</p>
+
+  <h2 id="9-excluir-um-campo">9. Excluir um campo</h2>
+  <p>A exclusão não é um botão inofensivo: os valores do campo são removidos de <strong>todos</strong> os produtos, em segundo plano e sem desfazer. Enquanto a limpeza roda, a chave fica reservada — criar outro campo com o mesmo nome devolve <code>PEF_002</code>.</p>
+  <ul>
+    <li>Quando algum produto tem valor no campo, a exclusão exige confirmação explícita (a mensagem informa quantos produtos serão afetados).</li>
+    <li>Se o campo era indexado, os produtos afetados são reindexados ao fim da limpeza.</li>
+    <li>A operação devolve quantos produtos tinham valor, o que serve de registro do impacto.</li>
+  </ul>
+
+  <h2 id="10-exemplo-completo-ponta-a-ponta">10. Exemplo completo ponta a ponta</h2>
+  <p>Uma loja de automação para portões vende motores de 110 V e 220 V. O cliente pergunta “tem motor para portão basculante?” e o time responde com a garantia. O cadastro padrão não tem nada disso.</p>
+  <ol class="steps">
+    <li><strong>Crie três campos</strong> em <em>Campos adicionais de produto</em>: <code>voltagem</code> (Seleção única, opções <code>110 V</code> e <code>220 V</code>, busca do assistente ligada), <code>garantia_meses</code> (Inteiro, só ficha do assistente) e <code>aplicacao</code> (Texto, indexado para a busca semântica).</li>
+    <li><strong>Confira os contadores</strong>: 3/100 campos, 1/20 indexados, 1/10 na busca. Se o planejamento prevê mais campos indexados do que isso, reveja antes de continuar — o teto é da instância inteira.</li>
+    <li><strong>Preencha pelo cadastro</strong> de dois ou três produtos, para verificar como o formulário se comporta antes de automatizar: o campo obrigatório bloqueia o salvamento, a descrição aparece como dica.</li>
+    <li><strong>Leve para a planilha</strong>: acrescente as colunas <code>extra_voltagem</code>, <code>extra_garantia_meses</code> e <code>extra_aplicacao</code> à importação e rode com um lote pequeno.</li>
+    <li><strong>Confira a cobertura</strong> com <code>product_extra_fields_list</code>: o campo <code>usage</code> mostra quantos produtos ficaram com valor — é o teste mais rápido de que o cabeçalho da coluna está certo.</li>
+    <li><strong>Use no fluxo</strong>: quando o cliente informar a voltagem, compare com <code>{{product_details.product_extradata.voltagem}}</code> e responda com a garantia de <code>{{product_details.product_extradata.garantia_meses}}</code>.</li>
+    <li><strong>Valide a busca</strong>: pergunte ao assistente pelo termo que só existe em <code>aplicacao</code> (“portão basculante”). Se o produto aparecer, a indexação está ativa; se aparecer mas a resposta não citar a aplicação, é porque a indexação não é leitura — para ler, é preciso ligar busca ou ficha.</li>
+    <li><strong>Revise o que é exposto</strong>: confira na lista quais campos estão em busca/ficha. Qualquer informação que não deva ser dita ao cliente precisa ficar oculta.</li>
+  </ol>
+
+  <h2 id="faq">11. Perguntas frequentes</h2>
+  <div class="faq">
+    <h3 id="faq-mudar-tipo">Posso mudar a chave ou o tipo de um campo já criado?</h3>
+    <p>Não. Os dois são imutáveis: a alteração é recusada com <code>PEF_006</code>. O caminho é criar outro campo com a chave e o tipo corretos, copiar os valores e excluir o antigo — por isso vale planejar a chave antes.</p>
+
+    <h3 id="faq-por-grupo">O campo vale só para um grupo de produtos?</h3>
+    <p>Não. O campo é do cadastro de produtos da instância: depois de criado, aparece para todos os produtos. Quem separa o que é de cada linha é o preenchimento — produto sem valor simplesmente não tem o dado.</p>
+
+    <h3 id="faq-obrigatorio-importacao">O campo obrigatório trava a importação?</h3>
+    <p>Não. A marcação vale só para o formulário do painel. Importação, fluxos e integrações não exigem o campo, e a linha entra com o valor vazio.</p>
+
+    <h3 id="faq-quantos">Quantos campos posso ter?</h3>
+    <p>Cem campos no total, dos quais no máximo 20 indexados para a busca semântica e 10 na busca de produtos do assistente. Os três contadores no topo da tela mostram o consumo.</p>
+
+    <h3 id="faq-key-reservada">Excluí um campo e não consigo criar outro com a mesma chave.</h3>
+    <p>A exclusão remove os valores de todos os produtos em segundo plano. Até a limpeza terminar, a chave fica reservada e a criação devolve <code>PEF_002</code>. Aguarde a conclusão e repita.</p>
+
+    <h3 id="faq-ia-interno">O que eu cadastrar aqui pode chegar ao cliente?</h3>
+    <p>Sim, se o campo estiver na busca ou na ficha do assistente — o assistente pode repetir o valor ao conversar. Para dado interno (custo, margem, fornecedor), deixe as três opções desligadas: o valor continua disponível ao painel e às automações, mas não é oferecido à IA.</p>
+  </div>
+
+  <div class="pagenav">
+    <a href="base/config/cataloglist/index.html"><span>&larr; Anterior</span> Catálogo de Produtos</a>
+    <a class="next" href="documentos-a-partir-de-modelo.html"><span>Próximo &rarr;</span> Documentos a partir de Modelo</a>
+  </div>
+</main>
+
+<footer class="footer">
+  <p>Manual Omnichannel — AtenderBem / Habilis. Uso interno e educativo.</p>
+</footer>
+<script src="assets/search-index.js" defer></script>
+<script src="assets/site.js" defer></script>
+</body>
+</html>

@@ -33,6 +33,7 @@ GROUPS = [
         ("carrinho-sincronizado.html", "Carrinho Sincronizado com CRM"),
         ("tabelas-de-preco.html", "Tabelas de Preço"),
         ("base/config/cataloglist/index.html", "Catálogo de Produtos"),
+        ("catalogo-campos-adicionais.html", "Campos Adicionais de Produto"),
         ("documentos-a-partir-de-modelo.html", "Documentos a partir de Modelo"),
     ]),
     ("Canais & WhatsApp", [
