@@ -51,6 +51,7 @@ Páginas:
 - `entrega/tutorial-modelo-documento.html` — tutorial avulso: gerar documento a partir de um modelo (imagens embutidas)
 - `relatorios.html` — Relatórios (menu principal)
 - `relatorios-personalizados.html` — Relatórios Personalizados (Custom Reports)
+- `relatorios-cubos.html` — Relatórios: Cubos, Medidas e Dimensões (catálogo completo das fontes de dados; gerado por `enriquecer_dados/relatorios/build_cubos_page.py`)
 - `datastore.html` — Datastore: banco SQLite da instância (elementos `datastoreQuery`/`datastoreScript`, API `datastore_*`, relatórios com fonte SQLite, ferramenta do assistente e concessão para extensões)
 - `configuracoes.html` — Configurações (Filas, Usuários, Pausas, Ajuda)
 - `extensoes.html` — Extensões (micro-frontends / SDK)

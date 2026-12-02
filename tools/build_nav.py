@@ -87,6 +87,7 @@ GROUPS = [
     ("Relatórios & Gestão", [
         ("relatorios.html", "Relatórios"),
         ("relatorios-personalizados.html", "Relatórios Personalizados"),
+        ("relatorios-cubos.html", "Relatórios: Cubos e Medidas"),
         ("datastore.html", "Datastore (SQLite da instância)"),
     ]),
     ("Configurações & Admin", [

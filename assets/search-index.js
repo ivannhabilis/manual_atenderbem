@@ -3295,6 +3295,328 @@ window.MANUAL_INDEX = [
   ]
  },
  {
+  "t": "Cubos, Medidas e Dimensões dos Relatórios",
+  "u": "relatorios-cubos.html",
+  "s": [
+   {
+    "h": "1. O que é um cubo",
+    "a": "1-o-que-e-um-cubo"
+   },
+   {
+    "h": "1.1 As quatro peças",
+    "a": "1-1-as-quatro-pecas"
+   },
+   {
+    "h": "1.2 Como ler os nomes",
+    "a": "1-2-como-ler-os-nomes"
+   },
+   {
+    "h": "1.3 Onde cada peça entra no componente",
+    "a": "1-3-onde-cada-peca-entra-no-componente"
+   },
+   {
+    "h": "2. Índice dos cubos",
+    "a": "2-indice-dos-cubos"
+   },
+   {
+    "h": "3. Catálogo detalhado",
+    "a": "3-catalogo-detalhado"
+   },
+   {
+    "h": "AgentQueues",
+    "a": "cubo-agentqueues"
+   },
+   {
+    "h": "Agentstmastats",
+    "a": "cubo-agentstmastats"
+   },
+   {
+    "h": "Agentstmprstats",
+    "a": "cubo-agentstmprstats"
+   },
+   {
+    "h": "Agentstmraistats",
+    "a": "cubo-agentstmraistats"
+   },
+   {
+    "h": "Agentstmrstats",
+    "a": "cubo-agentstmrstats"
+   },
+   {
+    "h": "Assistantchathistory",
+    "a": "cubo-assistantchathistory"
+   },
+   {
+    "h": "Assistantnoanswer",
+    "a": "cubo-assistantnoanswer"
+   },
+   {
+    "h": "Assistants",
+    "a": "cubo-assistants"
+   },
+   {
+    "h": "Autosend",
+    "a": "cubo-autosend"
+   },
+   {
+    "h": "CallAnsweredByAgent",
+    "a": "cubo-callansweredbyagent"
+   },
+   {
+    "h": "Callhistory",
+    "a": "cubo-callhistory"
+   },
+   {
+    "h": "Callopportunities",
+    "a": "cubo-callopportunities"
+   },
+   {
+    "h": "Callqueues",
+    "a": "cubo-callqueues"
+   },
+   {
+    "h": "Callusers",
+    "a": "cubo-callusers"
+   },
+   {
+    "h": "Campaigns",
+    "a": "cubo-campaigns"
+   },
+   {
+    "h": "ChatClosedByAgent",
+    "a": "cubo-chatclosedbyagent"
+   },
+   {
+    "h": "ChatFirstRespondent",
+    "a": "cubo-chatfirstrespondent"
+   },
+   {
+    "h": "Chathistory",
+    "a": "cubo-chathistory"
+   },
+   {
+    "h": "ChatInitiator",
+    "a": "cubo-chatinitiator"
+   },
+   {
+    "h": "Chatsopportunities",
+    "a": "cubo-chatsopportunities"
+   },
+   {
+    "h": "Chattags",
+    "a": "cubo-chattags"
+   },
+   {
+    "h": "Companys",
+    "a": "cubo-companys"
+   },
+   {
+    "h": "ContactPreferredAgent",
+    "a": "cubo-contactpreferredagent"
+   },
+   {
+    "h": "Contacts",
+    "a": "cubo-contacts"
+   },
+   {
+    "h": "Contactsgroups",
+    "a": "cubo-contactsgroups"
+   },
+   {
+    "h": "Contactstags",
+    "a": "cubo-contactstags"
+   },
+   {
+    "h": "FaqAuthor",
+    "a": "cubo-faqauthor"
+   },
+   {
+    "h": "Faqs",
+    "a": "cubo-faqs"
+   },
+   {
+    "h": "Faqsqueues",
+    "a": "cubo-faqsqueues"
+   },
+   {
+    "h": "Faqstags",
+    "a": "cubo-faqstags"
+   },
+   {
+    "h": "Files",
+    "a": "cubo-files"
+   },
+   {
+    "h": "History",
+    "a": "cubo-history"
+   },
+   {
+    "h": "Opportunities",
+    "a": "cubo-opportunities"
+   },
+   {
+    "h": "Opportunitiescontacts",
+    "a": "cubo-opportunitiescontacts"
+   },
+   {
+    "h": "Opportunitiesdeltas",
+    "a": "cubo-opportunitiesdeltas"
+   },
+   {
+    "h": "Opportunitiesfiles",
+    "a": "cubo-opportunitiesfiles"
+   },
+   {
+    "h": "Opportunitieshistory",
+    "a": "cubo-opportunitieshistory"
+   },
+   {
+    "h": "Opportunitiesproducts",
+    "a": "cubo-opportunitiesproducts"
+   },
+   {
+    "h": "Opportunitiestags",
+    "a": "cubo-opportunitiestags"
+   },
+   {
+    "h": "Opportunitiestimes",
+    "a": "cubo-opportunitiestimes"
+   },
+   {
+    "h": "OpportunityDeltaActor",
+    "a": "cubo-opportunitydeltaactor"
+   },
+   {
+    "h": "OpportunityDeltaFromStage",
+    "a": "cubo-opportunitydeltafromstage"
+   },
+   {
+    "h": "OpportunityDeltaToStage",
+    "a": "cubo-opportunitydeltatostage"
+   },
+   {
+    "h": "OpportunityFileProduct",
+    "a": "cubo-opportunityfileproduct"
+   },
+   {
+    "h": "OpportunityResponsible",
+    "a": "cubo-opportunityresponsible"
+   },
+   {
+    "h": "OpportunityStageOrigin",
+    "a": "cubo-opportunitystageorigin"
+   },
+   {
+    "h": "OpportunityTimePipeline",
+    "a": "cubo-opportunitytimepipeline"
+   },
+   {
+    "h": "OpportunityTimeStage",
+    "a": "cubo-opportunitytimestage"
+   },
+   {
+    "h": "Origins",
+    "a": "cubo-origins"
+   },
+   {
+    "h": "Persistentstore",
+    "a": "cubo-persistentstore"
+   },
+   {
+    "h": "Pipelines",
+    "a": "cubo-pipelines"
+   },
+   {
+    "h": "Pipestages",
+    "a": "cubo-pipestages"
+   },
+   {
+    "h": "Products",
+    "a": "cubo-products"
+   },
+   {
+    "h": "Productsqueues",
+    "a": "cubo-productsqueues"
+   },
+   {
+    "h": "Queues",
+    "a": "cubo-queues"
+   },
+   {
+    "h": "Reasons",
+    "a": "cubo-reasons"
+   },
+   {
+    "h": "Reasonsqueues",
+    "a": "cubo-reasonsqueues"
+   },
+   {
+    "h": "RecordCloser",
+    "a": "cubo-recordcloser"
+   },
+   {
+    "h": "RecordCreator",
+    "a": "cubo-recordcreator"
+   },
+   {
+    "h": "Remotesupportsessions",
+    "a": "cubo-remotesupportsessions"
+   },
+   {
+    "h": "SupervisorQueues",
+    "a": "cubo-supervisorqueues"
+   },
+   {
+    "h": "Surveys",
+    "a": "cubo-surveys"
+   },
+   {
+    "h": "Tags",
+    "a": "cubo-tags"
+   },
+   {
+    "h": "TaskOwner",
+    "a": "cubo-taskowner"
+   },
+   {
+    "h": "TaskResponsibles",
+    "a": "cubo-taskresponsibles"
+   },
+   {
+    "h": "Tasks",
+    "a": "cubo-tasks"
+   },
+   {
+    "h": "Taskscontacts",
+    "a": "cubo-taskscontacts"
+   },
+   {
+    "h": "Tasksfiles",
+    "a": "cubo-tasksfiles"
+   },
+   {
+    "h": "Taskstags",
+    "a": "cubo-taskstags"
+   },
+   {
+    "h": "Taskstimes",
+    "a": "cubo-taskstimes"
+   },
+   {
+    "h": "Tasksusers",
+    "a": "cubo-tasksusers"
+   },
+   {
+    "h": "Users",
+    "a": "cubo-users"
+   },
+   {
+    "h": "Visualgroup",
+    "a": "cubo-visualgroup"
+   }
+  ]
+ },
+ {
   "t": "Custom Destinations e ARI Bridge",
   "u": "pabx-custom.html",
   "s": [
@@ -5103,6 +5425,10 @@ window.MANUAL_INDEX = [
    {
     "h": "Relatórios Personalizados",
     "a": "relatorios-personalizados"
+   },
+   {
+    "h": "Relatórios: Cubos e Medidas",
+    "a": "relatorios-cubos-e-medidas"
    },
    {
     "h": "Datastore (SQLite da instância)",
