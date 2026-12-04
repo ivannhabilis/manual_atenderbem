@@ -490,7 +490,7 @@
       <tbody>
         <tr>
           <td><strong>Aparência</strong></td>
-          <td>Inicialização automática (On/Off); enviar eventos de navegação; exibir balão de abertura; iniciar atendimento na abertura; título do cabeçalho e subtítulo; temas e cores (cor primária e fundo do chat).</td>
+          <td>Inicialização automática (On/Off); enviar eventos de navegação; exibir balão de abertura; iniciar atendimento na abertura; título do cabeçalho e subtítulo; temas e cores (cor primária e fundo do chat); imagem de fundo opcional.</td>
           <td>Define a identidade visual da janela de conversa. <strong>Atenção:</strong> se for injetar dados personalizados do cliente via JavaScript, mantenha a Inicialização automática <em>desativada</em>.</td>
         </tr>
         <tr>
@@ -511,6 +511,16 @@
       </tbody>
     </table>
   </div>
+
+  <h4>Imagem de fundo do chat</h4>
+  <p>Na aba <strong>Aparência</strong> é possível trocar a cor lisa do fundo da conversa por uma imagem, no mesmo espírito do papel de parede do WhatsApp e do Telegram. A imagem aparece atrás das mensagens; enquanto ela não existe, segue valendo a cor definida em <strong>Fundo do chat</strong>.</p>
+  <ul>
+    <li><strong>Formatos e limite:</strong> PNG, JPG, WEBP ou GIF, até 5&nbsp;MB. Imagens com mais de 1920&nbsp;px de largura são reduzidas no envio.</li>
+    <li><strong>Modo de exibição:</strong> em <em>Cobrir a área</em>, a imagem ocupa todo o fundo e é recortada nas bordas quando a proporção da tela é diferente da da imagem; em <em>Repetir em mosaico</em>, ela é repetida no tamanho original, indicada para padrões e texturas.</li>
+    <li><strong>Suavizar a imagem:</strong> cobre a foto com a cor <strong>Fundo do chat</strong> na intensidade escolhida, para o texto das mensagens continuar legível sobre a imagem.</li>
+  </ul>
+  <p>O envio mostra a barra de progresso e libera os botões para <strong>trocar</strong> ou <strong>remover</strong> a imagem; sem nenhuma enviada, o bloco indica <em>Sem imagem</em>. A troca só passa a valer para os visitantes depois de <strong>salvar a fila</strong>.</p>
+  <p class="callout tip"><strong>Boa prática:</strong> use imagens com contraste baixo (texturas leves, gradientes suaves) e mantenha <strong>Suavizar a imagem</strong> acima de zero. Fundos com muita informação ou cores saturadas competem com os balões e prejudicam a leitura das mensagens.</p>
 
   <h3 id="integracao-via-sdk">Integração via SDK</h3>
   <p>Na aba <strong>Integração (SDK)</strong> fica a biblioteca JavaScript para inserir no site e controlar o chat programaticamente. O script básico vai antes do fechamento da tag <code>&lt;/body&gt;</code>:</p>
