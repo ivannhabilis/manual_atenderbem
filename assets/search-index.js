@@ -5407,6 +5407,10 @@ window.MANUAL_INDEX = [
     "a": "simplepbx-guia-de-configuracao"
    },
    {
+    "h": "SimplePBX — API de Telefonia (PABX)",
+    "a": "simplepbx-api-de-telefonia-pabx"
+   },
+   {
     "h": "Chat Interno",
     "a": "chat-interno"
    },
@@ -6757,6 +6761,96 @@ window.MANUAL_INDEX = [
    {
     "h": "5. DDR e o Roteamento por DID nas Rotas de Entrada",
     "a": "5-ddr-e-o-roteamento-por-did-nas-rotas-de-entrada"
+   }
+  ]
+ },
+ {
+  "t": "SimplePBX",
+  "u": "pabx-simplepbx-api.html",
+  "s": [
+   {
+    "h": "O que é e quando usar",
+    "a": "o-que-e"
+   },
+   {
+    "h": "Antes de começar: status, versão e recursos",
+    "a": "antes-de-comecar"
+   },
+   {
+    "h": "Mapa das entidades e identificadores",
+    "a": "mapa"
+   },
+   {
+    "h": "Ramais",
+    "a": "ramais"
+   },
+   {
+    "h": "Troncos SIP",
+    "a": "troncos"
+   },
+   {
+    "h": "Rotas de entrada e de saída",
+    "a": "rotas"
+   },
+   {
+    "h": "Rotas de entrada",
+    "a": "rota-entrada"
+   },
+   {
+    "h": "Rotas de saída",
+    "a": "rota-saida"
+   },
+   {
+    "h": "Grupos de toque",
+    "a": "grupos"
+   },
+   {
+    "h": "Filas de telefonia e URAs",
+    "a": "filas-uras"
+   },
+   {
+    "h": "Filas de telefonia (type 0)",
+    "a": "filas"
+   },
+   {
+    "h": "URAs de telefonia (type 22)",
+    "a": "uras"
+   },
+   {
+    "h": "Gravação, histórico e transcrição",
+    "a": "gravacao"
+   },
+   {
+    "h": "Diagnósticos por medição",
+    "a": "diagnostico"
+   },
+   {
+    "h": "Receita completa: colocar uma operadora para funcionar",
+    "a": "receita"
+   },
+   {
+    "h": "Chamadas originadas por fluxo e assistente de voz",
+    "a": "startcall"
+   },
+   {
+    "h": "Elemento startCall (type 142)",
+    "a": "el-startcall"
+   },
+   {
+    "h": "Assistente de IA que atende ligações",
+    "a": "assistente-voz-realtime"
+   },
+   {
+    "h": "O que não é alcançável pela API",
+    "a": "limites"
+   },
+   {
+    "h": "Erros comuns e o que fazer",
+    "a": "erros"
+   },
+   {
+    "h": "Boas práticas",
+    "a": "boas-praticas"
    }
   ]
  },
