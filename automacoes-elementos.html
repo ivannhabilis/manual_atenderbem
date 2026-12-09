@@ -152,7 +152,7 @@
       <li><a href="#1-como-ler-as-fichas-de-elemento">1. Como ler as fichas de elemento</a></li>
       <li><a href="#2-os-tres-tipos-de-fluxo">2. Os três tipos de fluxo</a></li>
       <li><a href="#3-a-linguagem-do-fluxo">3. A linguagem do fluxo</a></li>
-      <li><a href="#4-indice-dos-elementos">4. Índice dos 153 elementos</a></li>
+      <li><a href="#4-indice-dos-elementos">4. Índice dos 154 elementos</a></li>
       <li><a href="#5-como-testar-antes-de-publicar">5. Como testar antes de publicar</a></li>
       <li><a href="#6-do-texto-ao-arquivo-ivr">6. Do texto ao arquivo .ivr</a></li>
     </ol>
@@ -163,9 +163,9 @@
     <strong>O que este capítulo cobre.</strong> Os <strong>153 elementos</strong> do catálogo de Fluxo de
     Automação e URA, com o que fazem, em que tipo de fluxo funcionam, os campos de configuração, as saídas e ramos,
     e exemplos de uso encadeado. Cobre também as <strong>variáveis e expressões</strong> que se escrevem entre
-    <code>{{ }}</code> e a <strong>linguagem de fluxo</strong> usada para montar tudo isso. Dois elementos que
-    existem no editor mas não constam do catálogo da API — <code>sentDTMF</code> e <code>startCall</code> — aparecem
-    nos respectivos grupos com a ressalva técnica de cada um.
+    <code>{{ }}</code> e a <strong>linguagem de fluxo</strong> usada para montar tudo isso. O <code>startCall</code>, que origina uma chamada de saída, integra o catálogo dos três tipos de fluxo. Um
+    elemento ainda existe só no editor e não consta do catálogo da API — o <code>sentDTMF</code> — e aparece no
+    grupo da telefonia com a ressalva técnica dele.
   </div>
 
   <figure class="figure">
@@ -206,7 +206,7 @@
   </ol>
   <div class="callout tip"><strong>Por que isso importa:</strong> com o texto em mãos, dá para versionar, comparar e restaurar fluxos — e para reaproveitar um exemplo deste capítulo importando-o direto no seu ambiente.</div>
 
-  <h2 id="4-indice-dos-elementos">4. Índice dos 153 elementos</h2>
+  <h2 id="4-indice-dos-elementos">4. Índice dos 154 elementos</h2>
   <div class="table-wrap"><table class="doc"><thead><tr><th>Elemento</th><th>O que faz</th><th>Grupo</th></tr></thead><tbody>
 <tr><td><a href="automacoes-mensagens.html#el-message">message</a></td><td>Envia uma mensagem para o cliente. Não aguarda resposta e segue para o próximo elemento imediatamente.</td><td><a href="automacoes-mensagens.html">Mensagens e conteúdo</a></td></tr>
 <tr><td><a href="automacoes-mensagens.html#el-question">question</a></td><td>Enviar uma mensagem com uma pergunta para o cliente. Interrompe o fluxo de execução da URA até que o cliente envie uma nova mensagem.</td><td><a href="automacoes-mensagens.html">Mensagens e conteúdo</a></td></tr>
@@ -335,6 +335,7 @@
 <tr><td><a href="automacoes-mensagens.html#el-changeMessageVisualGroup">changeMessageVisualGroup</a></td><td>Altera o grupo de visualização (fk_visualgroup) de uma mensagem do chat atual, restringindo quem pode vê-la. Somente mensagens do próprio atendimen...</td><td><a href="automacoes-mensagens.html">Mensagens e conteúdo</a></td></tr>
 <tr><td><a href="automacoes-fluxo-logica.html#el-scheduleAutomation">scheduleAutomation</a></td><td>Agenda a execução de uma automação sobre o atendimento atualmente associado ao fluxo, após o número de segundos informado. O id do agendamento gera...</td><td><a href="automacoes-fluxo-logica.html">Fluxo, lógica e gatilhos</a></td></tr>
 <tr><td><a href="automacoes-fluxo-logica.html#el-cancelSchedule">cancelSchedule</a></td><td>Cancela um agendamento de execução de automação previamente criado (pelo elemento "Agendar execução de automação"), a partir do id do agendamento. ...</td><td><a href="automacoes-fluxo-logica.html">Fluxo, lógica e gatilhos</a></td></tr>
+<tr><td><a href="automacoes-fluxo-logica.html#el-startCall">startCall</a></td><td>Faz o PABX ligar para um número e, quando a pessoa atende, entrega a chamada num destino — ramal, fila de chamadas, URA telefônica ou grupo de toque. Dispara e segue, sem aguardar o atendimento.</td><td><a href="automacoes-fluxo-logica.html">Fluxo, lógica e gatilhos</a></td></tr>
 <tr><td><a href="automacoes-pesquisas-webchat.html#el-sendForm">sendForm</a></td><td>Envia um formulário personalizado (pré cadastrado no sistema) para o visitante do WebChat (V2).</td><td><a href="automacoes-pesquisas-webchat.html">Pesquisas, formulários e WebChat</a></td></tr>
 <tr><td><a href="automacoes-pesquisas-webchat.html#el-sendFormFlow">sendFormFlow</a></td><td>Envia um fluxo de formulários (multi-etapas, pré cadastrado no sistema) para o visitante do WebChat (V2).</td><td><a href="automacoes-pesquisas-webchat.html">Pesquisas, formulários e WebChat</a></td></tr>
 <tr><td><a href="automacoes-pesquisas-webchat.html#el-sendInformationCard">sendInformationCard</a></td><td>Envia uma MENSAGEM de cartão de informação para o visitante do WebChat V2 (type 26). A própria mensagem é o cartão, renderizado no design do client...</td><td><a href="automacoes-pesquisas-webchat.html">Pesquisas, formulários e WebChat</a></td></tr>
