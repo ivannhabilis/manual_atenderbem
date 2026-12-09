@@ -1,0 +1,181 @@
+flow "URA — Clínica Sorriso (demo)" {
+  type="phoneivr"
+  timeout=900
+  timeoutaction=0
+  allowagentstart=0
+  executionwithoutconfirmation=0
+  allowcontactexecution=0
+  allowopportunityfileexecution=0
+  allowtaskfileexecution=0
+  allowmsgexecution=0
+  waitmsgaiprocess=0
+  audiomsg=0
+  videomsg=0
+  locationmsg=0
+  textmsg=0
+  pdfmsg=0
+  informationmsg=0
+  imagemsg=0
+  allmsgs=0
+  allowopportunity=0
+  allowtaskexecution=0
+  requestdataform=0
+}
+start -> protocolo
+timeout -> t_timeout
+
+protocolo: protocol type=0
+  -> horario
+
+horario: businesshoursCheck configId="1" {
+  closed -> f_tts
+}
+
+f_tts: aiTts provider="openai" model="tts-1" voice="alloy" text="Olá! O atendimento da Clínica Sorriso funciona de segunda a sexta, das 8 às 18 horas. Seu protocolo é {{call_protocol}}. Se quiser que a recepção retorne a sua ligação, digite 1. Para encerrar, digite 2." resultVariableName="tts_fora"
+  -> f_play
+
+f_play: callPlayAudio fileId="{{tts_fora}}" stopOnUserInput=true
+  -> f_wait
+
+f_wait: callWaitClientReply timeout=8
+  -> f_cond
+
+f_cond: varCondition value="{{call_digits}}" {
+  case f_ret conditionValue="1" conditionOperator="=" {
+    f_js: jscode code="""
+      const digitos = String(vars.call_digits || '').split('').filter(c => c >= '0' && c <= '9').join('');
+      vars.opcao_fora = digitos ? digitos.charAt(digitos.length - 1) : '';
+    """
+      -> f_ticket
+    f_ticket: addTicket reasonId="9" resultVariableName="ticket_retorno" ticket.subject.content="Retorno de ligação — URA ({{call_protocol}})" ticket.description.content="Cliente ligou fora do horário de atendimento e pediu retorno. Protocolo: {{call_protocol}}. Origem: {{call_src}}."
+      -> f_tts_ok
+    f_tts_ok: aiTts provider="openai" model="tts-1" voice="alloy" text="Pedido registrado. Guarde o seu protocolo: {{call_protocol}}. A recepção retorna no próximo dia útil. Até logo!" resultVariableName="tts_retorno"
+      -> f_play_ok
+    f_play_ok: callPlayAudio fileId="{{tts_retorno}}"
+      -> f_fim
+    f_fim: callTerminate reason="Retorno registrado fora do horário"
+  }
+  else {
+    f_tchau: aiTts provider="openai" model="tts-1" voice="alloy" text="Obrigado por ligar para a Clínica Sorriso. Tenha um bom dia." resultVariableName="tts_tchau"
+      -> f_play_tchau
+    f_play_tchau: callPlayAudio fileId="{{tts_tchau}}"
+      -> f_fim2
+    f_fim2: callTerminate reason="Fora do horário — encerrado"
+  }
+}
+
+a_tts_bv: aiTts provider="openai" model="tts-1" voice="alloy" text="Clínica Sorriso, seja bem-vindo! Seu protocolo de atendimento é {{call_protocol}}." resultVariableName="tts_boas"
+  -> a_play_bv
+
+a_play_bv: callPlayAudio fileId="{{tts_boas}}"
+  -> a_js_ddd
+
+a_js_ddd: jscode code="""
+  const so = String(vars.call_src || '').split('').filter(c => c >= '0' && c <= '9').join('');
+  let ddd = '';
+  if (so.length >= 12 && so.slice(0, 2) === '55') { ddd = so.slice(2, 4); }
+  else if (so.length >= 10) { ddd = so.slice(0, 2); }
+  vars.ddd = ddd;
+"""
+  -> a_req
+
+a_req: request varPrefix="req_ddd" dataType="json" method="get" url="https://brasilapi.com.br/api/ddd/v1/{{ddd}}" timeout=8000
+  -> a_js_regiao
+
+a_js_regiao: jscode code="""
+  const p = (vars.req_ddd_parsedBody && typeof vars.req_ddd_parsedBody === 'object') ? vars.req_ddd_parsedBody : null;
+  const cidades = (p && p.cities && p.cities.length) ? p.cities : [];
+  vars.uf = (p && p.state) ? p.state : '';
+  vars.cidade = cidades.length ? cidades[0] : '';
+  vars.regiao = vars.cidade ? (vars.cidade + ', ' + vars.uf) : 'sua região';
+"""
+  -> a_tts_regiao
+
+a_tts_regiao: aiTts provider="openai" model="tts-1" voice="alloy" text="Identificamos que a sua ligação vem de {{regiao}}." resultVariableName="tts_regiao"
+  -> a_play_regiao
+
+a_play_regiao: callPlayAudio fileId="{{tts_regiao}}"
+  -> a_loop
+
+a_loop: loop mode="repeat" count="2" itemVar="tentativa" indexVar="indice" {
+  body {
+    a_tts_menu: aiTts provider="openai" model="tts-1" voice="alloy" text="Escolha uma opção. Digite 1 para agendar uma consulta. 2 para remarcar ou cancelar. 3 para convênios e valores. 4 para urgência, em caso de dor. 5 para falar com a recepção." resultVariableName="tts_menu"
+      -> a_play_menu
+    a_play_menu: callPlayAudio fileId="{{tts_menu}}" stopOnUserInput=true
+      -> a_wait
+    a_wait: callWaitClientReply timeout=8
+      -> a_js_opcao
+    a_js_opcao: jscode code="""
+      const d = String(vars.call_digits || '').split('').filter(c => c >= '0' && c <= '9').join('');
+      vars.opcao = d ? d.charAt(d.length - 1) : '';
+    """
+      -> a_cond
+    a_cond: varCondition value="{{opcao}}" {
+      case a1 conditionValue="1" conditionOperator="=" {
+        a1_opp: addOpportunity pipelineId=61 stageId=131 resultVariableName="opp_agenda" opportunity.title.enabled=1 opportunity.title.content="Agendamento por telefone — {{call_protocol}}" opportunity.mainphone.enabled=1 opportunity.mainphone.content="{{call_src}}" opportunity.description.enabled=1 opportunity.description.content="Cliente pediu agendamento pela URA telefônica. Protocolo {{call_protocol}}." opportunity.associateToCurrentContact.enabled=1 opportunity.associateToCurrentContact.content=true
+          -> a1_ia
+        a1_ia: aiAssistant assistantId="7" {
+          transfer -> a1_transf
+        }
+        a1_fim: callTerminate reason="IA encerrou o atendimento"
+        a1_transf: callTransfer destinationNumber="5500"
+      }
+      case a2 conditionValue="2" conditionOperator="=" {
+        a2_opp: addOpportunity pipelineId=61 stageId=132 resultVariableName="opp_ret" opportunity.title.enabled=1 opportunity.title.content="Remarcação ou cancelamento — {{call_protocol}}" opportunity.mainphone.enabled=1 opportunity.mainphone.content="{{call_src}}" opportunity.associateToCurrentContact.enabled=1 opportunity.associateToCurrentContact.content=true
+          -> a2_alert
+        a2_alert: sendAlert usersIds=["500"] text="Retenção: cliente pediu remarcação ou cancelamento pela URA. Protocolo {{call_protocol}}. Origem {{call_src}}."
+          -> a2_task
+        a2_task: createTask action=1 dueDate=1 selectionMode=0 responsibleId="500" opportunityId="{{opp_ret_id}}" title="Retornar ligação — remarcação ({{call_protocol}})" description="Tarefa criada pela URA telefônica. Cliente {{call_src}}, protocolo {{call_protocol}}."
+          -> a2_notify
+        a2_notify: sendNotification selectionMode=0 userId="500" type=2 text="URA: remarcação/cancelamento aguardando retorno. Protocolo {{call_protocol}}."
+          -> a2_tts
+        a2_tts: aiTts provider="openai" model="tts-1" voice="alloy" text="Registramos o seu pedido. A recepção vai retornar a sua ligação. Seu protocolo é {{call_protocol}}." resultVariableName="tts_ret"
+          -> a2_play
+        a2_play: callPlayAudio fileId="{{tts_ret}}"
+          -> a2_fim
+        a2_fim: callTerminate reason="Remarcação registrada"
+      }
+      case a3 conditionValue="3" conditionOperator="=" {
+        a3_tts: aiTts provider="openai" model="tts-1" voice="alloy" text="Trabalhamos com os principais convênios odontológicos e também com atendimento particular. Os valores e as formas de pagamento são informados pela nossa equipe. Vou transferir você." resultVariableName="tts_convenio"
+          -> a3_play
+        a3_play: callPlayAudio fileId="{{tts_convenio}}"
+          -> a3_transf
+        a3_transf: callTransfer destinationNumber="5599"
+      }
+      case a4 conditionValue="4" conditionOperator="=" {
+        a4_tts: aiTts provider="openai" model="tts-1" voice="alloy" text="Entendi que é uma urgência. Vou transferir você para o nosso plantão. Aguarde um instante." resultVariableName="tts_urgencia"
+          -> a4_play
+        a4_play: callPlayAudio fileId="{{tts_urgencia}}"
+          -> a4_transf
+        a4_transf: callTransfer destinationNumber="5501"
+      }
+      case a5 conditionValue="5" conditionOperator="=" {
+        a5_tts: aiTts provider="openai" model="tts-1" voice="alloy" text="Vou transferir você para a nossa recepção." resultVariableName="tts_recepcao"
+          -> a5_play
+        a5_play: callPlayAudio fileId="{{tts_recepcao}}"
+          -> a5_transf
+        a5_transf: callTransfer destinationNumber="5500"
+      }
+      else {
+        a_volta: newVar variableName="ultima_opcao" value="{{opcao}}"
+          -> a_loop
+      }
+    }
+  }
+}
+
+a_sem: aiTts provider="openai" model="tts-1" voice="alloy" text="Não consegui identificar a sua opção. Vou transferir você para a recepção." resultVariableName="tts_sem"
+  -> a_sem_play
+
+a_sem_play: callPlayAudio fileId="{{tts_sem}}"
+  -> a_sem_transf
+
+a_sem_transf: callTransfer destinationNumber="5500"
+
+t_timeout: aiTts provider="openai" model="tts-1" voice="alloy" text="O tempo de espera terminou. Por favor, ligue novamente. Até logo." resultVariableName="tts_timeout"
+  -> t_play
+
+t_play: callPlayAudio fileId="{{tts_timeout}}"
+  -> t_fim
+
+t_fim: callTerminate reason="Timeout da URA"

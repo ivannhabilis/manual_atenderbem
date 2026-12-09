@@ -5403,6 +5403,10 @@ window.MANUAL_INDEX = [
     "a": "simplepbx-telefonia-simplificada"
    },
    {
+    "h": "URA telefônica: estudo de caso (clínica)",
+    "a": "ura-telefonica-estudo-de-caso"
+   },
+   {
     "h": "Chat Interno",
     "a": "chat-interno"
    },
@@ -8235,6 +8239,132 @@ window.MANUAL_INDEX = [
    {
     "h": "7. NAT e Obtenção do IP Externo do PABX",
     "a": "7-nat-e-obtencao-do-ip-externo-do-pabx"
+   }
+  ]
+ },
+ {
+  "t": "URA telefônica: estudo de caso",
+  "u": "pabx-ura-exemplo-clinica.html",
+  "s": [
+   {
+    "h": "Por que uma clínica (e não uma pizzaria)",
+    "a": "por-que-clinica"
+   },
+   {
+    "h": "O desenho da URA",
+    "a": "desenho"
+   },
+   {
+    "h": "A árvore de teclas",
+    "a": "arvore"
+   },
+   {
+    "h": "O que precisa existir antes",
+    "a": "preparar"
+   },
+   {
+    "h": "A trilha, bloco por bloco",
+    "a": "trilha"
+   },
+   {
+    "h": "1. Entrada: protocolo e horário",
+    "a": "entrada"
+   },
+   {
+    "h": "2. Fora do horário: aviso, retorno e encerramento",
+    "a": "fora"
+   },
+   {
+    "h": "3. Abertura: boas-vindas com protocolo",
+    "a": "abertura"
+   },
+   {
+    "h": "4. Consulta externa: de onde vem a ligação",
+    "a": "api"
+   },
+   {
+    "h": "5. Menu em laço",
+    "a": "menu"
+   },
+   {
+    "h": "6. Os cinco ramos",
+    "a": "ramos"
+   },
+   {
+    "h": "7. Saídas: transferência, encerramento e tempo esgotado",
+    "a": "saidas"
+   },
+   {
+    "h": "As variáveis que o fluxo cria e usa",
+    "a": "variaveis"
+   },
+   {
+    "h": "Como testar de ponta a ponta",
+    "a": "teste"
+   },
+   {
+    "h": "Como adaptar para outro negócio",
+    "a": "adaptar"
+   },
+   {
+    "h": "Limites e cuidados",
+    "a": "limites"
+   },
+   {
+    "h": "Perguntas frequentes",
+    "a": "faq"
+   },
+   {
+    "h": "Preciso de um número novo para a URA?",
+    "a": "preciso-de-um-numero-novo-para-a-ura"
+   },
+   {
+    "h": "Por que o protocolo é gerado antes do horário de funcionamento?",
+    "a": "por-que-o-protocolo-e-gerado-antes-do-horario-de-funcionamento"
+   },
+   {
+    "h": "A URA fala sempre com a mesma voz?",
+    "a": "a-ura-fala-sempre-com-a-mesma-voz"
+   },
+   {
+    "h": "O cliente pode digitar antes de o menu terminar?",
+    "a": "o-cliente-pode-digitar-antes-de-o-menu-terminar"
+   },
+   {
+    "h": "Por que comparar só o último dígito em vez de {{call_digits}}?",
+    "a": "por-que-comparar-so-o-ultimo-digito-em-vez-de-call-digits"
+   },
+   {
+    "h": "A consulta externa pode usar POST com token?",
+    "a": "a-consulta-externa-pode-usar-post-com-token"
+   },
+   {
+    "h": "O que acontece se a API externa estiver fora do ar?",
+    "a": "o-que-acontece-se-a-api-externa-estiver-fora-do-ar"
+   },
+   {
+    "h": "Por que a oportunidade é criada antes da transferência?",
+    "a": "por-que-a-oportunidade-e-criada-antes-da-transferencia"
+   },
+   {
+    "h": "A tarefa de retorno precisa de oportunidade?",
+    "a": "a-tarefa-de-retorno-precisa-de-oportunidade"
+   },
+   {
+    "h": "O ticket do fora do horário vai para qual fila?",
+    "a": "o-ticket-do-fora-do-horario-vai-para-qual-fila"
+   },
+   {
+    "h": "Por que a URA não transfere para o celular do dentista?",
+    "a": "por-que-a-ura-nao-transfere-para-o-celular-do-dentista"
+   },
+   {
+    "h": "Como reproduzo esse fluxo na minha instância?",
+    "a": "como-reproduzo-esse-fluxo-na-minha-instancia"
+   },
+   {
+    "h": "Como faço o oposto: uma URA só para fora do horário?",
+    "a": "como-faco-o-oposto-uma-ura-so-para-fora-do-horario"
    }
   ]
  },

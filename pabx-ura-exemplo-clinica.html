@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>URA telefônica: estudo de caso — Manual Omnichannel</title>
+<meta name="description" content="Estudo de caso de uma URA telefônica completa: horário de funcionamento, protocolo, assistente de IA, menu DTMF, consulta a API externa, CRM, tarefa, ticket, notificação e transferência — com fluxograma, fluxo importável e FAQ.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand"><span class="dot"></span><a href="index.html">Manual Omnichannel</a></div>
+  <nav class="navmenu" aria-label="Navegação principal">
+    <a class="navlink" href="index.html">Início</a>
+    <div class="navgroup">
+        <button class="navbtn" type="button" aria-haspopup="true" aria-expanded="false">Operação<span class="caret" aria-hidden="true">&#9660;</span></button>
+        <div class="navdropdown">
+          <a href="dashboard.html">Dashboard e Indicadores</a>
+          <a href="agentes.html">Agentes (Agent Dashboard)</a>
+          <a href="produtividade.html">Monitoramento de Produtividade</a>
+          <a href="tarefas.html">Tarefas (My tasks)</a>
+          <a href="chat-interno.html">Chat Interno</a>
+          <a href="contatos.html">Contatos e Empresas</a>
+        </div>
+      </div>
+    <div class="navgroup">
+        <button class="navbtn" type="button" aria-haspopup="true" aria-expanded="false">Vendas & CRM<span class="caret" aria-hidden="true">&#9660;</span></button>
+        <div class="navdropdown">
+          <a href="crm.html">CRM e Funil de Vendas</a>
+          <a href="carrinho-sincronizado.html">Carrinho Sincronizado com CRM</a>
+          <a href="tabelas-de-preco.html">Tabelas de Preço</a>
+          <a href="base/config/cataloglist/index.html">Catálogo de Produtos</a>
+          <a href="catalogo-campos-adicionais.html">Campos Adicionais de Produto</a>
+          <a href="documentos-a-partir-de-modelo.html">Documentos a partir de Modelo</a>
+        </div>
+      </div>
+    <div class="navgroup">
+        <button class="navbtn" type="button" aria-haspopup="true" aria-expanded="false">Canais & WhatsApp<span class="caret" aria-hidden="true">&#9660;</span></button>
+        <div class="navdropdown">
+          <a href="canais-whatsapp-meta.html">WhatsApp, Cloud API e Meta</a>
+          <a href="canais-whatsapp-uso-custos.html">Uso e Custos da Conta WhatsApp (Meta)</a>
+          <a href="campanhas.html">Campanhas de Disparo Ativo</a>
+          <a href="webchat-identidade.html">WebChat V2: Identidade do Visitante</a>
+        </div>
+      </div>
+    <div class="navgroup">
+        <button class="navbtn" type="button" aria-haspopup="true" aria-expanded="false">IA & Automação<span class="caret" aria-hidden="true">&#9660;</span></button>
+        <div class="navdropdown">
+          <a href="ia.html">IA Básica e IA Avançada</a>
+          <a href="ia-controle-remoto.html">Controle Remoto da Tela pelo Assistente</a>
+          <a href="ia-assistentes-desempenho-custos.html">Desempenho e Custos dos Assistentes</a>
+          <a href="integracoes.html">Integrações e Automações</a>
+          <a href="automacoes-elementos.html">Automações e URA — Catálogo de Elementos</a>
+          <a href="automacoes-variaveis.html">Automações: Variáveis e Expressões</a>
+          <a href="automacoes-exemplos.html">Automações: Exemplos Prontos</a>
+          <a href="automacoes-mensagens.html">Automações: Mensagens e Conteúdo</a>
+          <a href="automacoes-fluxo-logica.html">Automações: Fluxo, Lógica e Gatilhos</a>
+          <a href="automacoes-atendimento.html">Automações: Atendimento e Fila</a>
+          <a href="automacoes-contatos-dados.html">Automações: Contatos e Dados</a>
+          <a href="automacoes-crm-carrinho.html">Automações: CRM e Carrinho</a>
+          <a href="automacoes-catalogo-pedidos.html">Automações: Catálogo e Pedidos</a>
+          <a href="automacoes-tickets.html">Automações: Tickets</a>
+          <a href="automacoes-ia-assistentes.html">Automações: IA e Assistentes</a>
+          <a href="automacoes-telefonia.html">Automações: Telefonia (voz)</a>
+          <a href="automacoes-pesquisas-webchat.html">Automações: Pesquisas e WebChat</a>
+          <a href="automacoes-integracoes.html">Automações: Integrações e Webhooks</a>
+          <a href="automacoes-admin.html">Automações: Tarefas e Administração</a>
+        </div>
+      </div>
+    <div class="navgroup">
+        <button class="navbtn" type="button" aria-haspopup="true" aria-expanded="false">Suporte & Qualidade<span class="caret" aria-hidden="true">&#9660;</span></button>
+        <div class="navdropdown">
+          <a href="tickets.html">Tickets (Mesa de Ajuda)</a>
+          <a href="tickets-faq.html">FAQ — Tickets e Automações</a>
+          <a href="pesquisas.html">Pesquisas e Satisfação</a>
+          <a href="suporte-visual-remoto.html">Suporte Visual Remoto</a>
+          <a href="suporte-operacional.html">Playbook de Suporte</a>
+        </div>
+      </div>
+    <div class="navgroup">
+        <button class="navbtn" type="button" aria-haspopup="true" aria-expanded="false">Telefonia (PABX)<span class="caret" aria-hidden="true">&#9660;</span></button>
+        <div class="navdropdown">
+          <a href="pabx.html">PABX Fácil e Telefonia VoIP</a>
+          <a href="pabx-simplepbx.html">SimplePBX (Telefonia Simplificada)</a>
+          <a class="active" href="pabx-ura-exemplo-clinica.html">URA telefônica: estudo de caso (clínica)</a>
+          <a href="pabx-troncos.html">Troncos SIP</a>
+          <a href="pabx-rotas.html">Rotas de Entrada/Saída</a>
+          <a href="pabx-ramais.html">Ramais</a>
+          <a href="pabx-filas.html">Filas de Telefonia</a>
+          <a href="pabx-ura-audios.html">URAs e Áudios</a>
+          <a href="pabx-horarios.html">Horários de Funcionamento</a>
+          <a href="pabx-custom.html">Custom & ARI</a>
+          <a href="pabx-cdr-auditoria.html">CDR e Auditoria</a>
+          <a href="pabx-cli-troubleshooting.html">CLI e Troubleshooting</a>
+        </div>
+      </div>
+    <div class="navgroup">
+        <button class="navbtn" type="button" aria-haspopup="true" aria-expanded="false">Relatórios & Gestão<span class="caret" aria-hidden="true">&#9660;</span></button>
+        <div class="navdropdown">
+          <a href="relatorios.html">Relatórios</a>
+          <a href="relatorios-personalizados.html">Relatórios Personalizados</a>
+          <a href="relatorios-cubos.html">Relatórios: Cubos e Medidas</a>
+          <a href="datastore.html">Datastore (SQLite da instância)</a>
+        </div>
+      </div>
+    <div class="navgroup">
+        <button class="navbtn" type="button" aria-haspopup="true" aria-expanded="false">Configurações & Admin<span class="caret" aria-hidden="true">&#9660;</span></button>
+        <div class="navdropdown">
+          <a href="configuracoes.html">Configurações</a>
+          <a href="extensoes.html">Extensões (SDK)</a>
+          <a href="extensoes-criar-publicar-instalar.html">Extensões: Criar e Instalar</a>
+          <a href="extensoes-bastidores.html">Extensões: Bastidores do Projeto</a>
+          <a href="extensoes-tour-guiado.html">Extensões: Tour Guiado</a>
+          <a href="webapps.html">Webapps (editor e instalação)</a>
+          <a href="tour-guiado-planejamento.html">Tour Guiado no Sistema (Planejamento)</a>
+          <a href="backups.html">Backups e Restauração</a>
+          <a href="mural-de-novidades.html">Mural de Novidades (Comunicados)</a>
+          <a href="novidades-14-2.html">Novidades da versão 14.2</a>
+          <a href="novidades-14-4.html">Novidades das versões 14.3 e 14.4</a>
+          <a href="links-compartilhamento.html">Links de Compartilhamento</a>
+        </div>
+      </div>
+    <div class="navgroup">
+        <button class="navbtn" type="button" aria-haspopup="true" aria-expanded="false">Base de Conhecimento<span class="caret" aria-hidden="true">&#9660;</span></button>
+        <div class="navdropdown">
+          <a href="faq.html">Base de Conhecimento (FAQ)</a>
+          <a href="faq-canais-conexoes.html">FAQ — Canais e Conexões</a>
+          <a href="faq-whatsapp-business.html">FAQ — WhatsApp Business</a>
+          <a href="faq-ia-assistentes.html">FAQ — IA e Assistentes</a>
+          <a href="faq-automacao-fluxos.html">FAQ — Automação e URA</a>
+          <a href="faq-crm-contatos.html">FAQ — CRM e Contatos</a>
+          <a href="faq-catalogo-vendas.html">FAQ — Catálogo e Vendas</a>
+          <a href="faq-tickets.html">FAQ — Tickets e SLA</a>
+          <a href="faq-relatorios-metricas.html">FAQ — Relatórios e Métricas</a>
+          <a href="faq-telefonia-pabx.html">FAQ — Telefonia e PABX</a>
+          <a href="faq-admin-operacao.html">FAQ — Administração e Operação</a>
+        </div>
+      </div>
+  </nav>
+</header>
+
+<main class="container article">
+  <div class="breadcrumb"><a href="index.html">Início</a> &rsaquo; <a href="pabx.html">Telefonia (PABX)</a> &rsaquo; URA telefônica: estudo de caso</div>
+
+  <h1>URA telefônica: estudo de caso completo</h1>
+  <p class="subtitle">Uma URA que atende de verdade: confere o horário, gera protocolo, consulta uma API externa, oferece menu por teclado, chama o assistente de IA, cria oportunidade no CRM, tarefa, ticket e notificação — e só então transfere a ligação. O fluxo inteiro está explicado e disponível para importar.</p>
+
+  <!-- AUTO-TOC -->
+  <nav class="toc" aria-label="Índice do capítulo">
+    <h3>Neste capítulo</h3>
+    <ol>
+      <li><a href="#por-que-clinica">Por que uma clínica (e não uma pizzaria)</a></li>
+      <li><a href="#desenho">O desenho da URA</a></li>
+      <li class="toc-h3"><a href="#arvore">A árvore de teclas</a></li>
+      <li><a href="#preparar">O que precisa existir antes</a></li>
+      <li><a href="#trilha">A trilha, bloco por bloco</a></li>
+      <li class="toc-h3"><a href="#entrada">1. Entrada: protocolo e horário</a></li>
+      <li class="toc-h3"><a href="#fora">2. Fora do horário: aviso, retorno e encerramento</a></li>
+      <li class="toc-h3"><a href="#abertura">3. Abertura: boas-vindas com protocolo</a></li>
+      <li class="toc-h3"><a href="#api">4. Consulta externa: de onde vem a ligação</a></li>
+      <li class="toc-h3"><a href="#menu">5. Menu em laço</a></li>
+      <li class="toc-h3"><a href="#ramos">6. Os cinco ramos</a></li>
+      <li class="toc-h3"><a href="#saidas">7. Saídas: transferência, encerramento e tempo esgotado</a></li>
+      <li><a href="#variaveis">As variáveis que o fluxo cria e usa</a></li>
+      <li><a href="#teste">Como testar de ponta a ponta</a></li>
+      <li><a href="#adaptar">Como adaptar para outro negócio</a></li>
+      <li><a href="#limites">Limites e cuidados</a></li>
+      <li><a href="#faq">Perguntas frequentes</a></li>
+      <li class="toc-h3"><a href="#preciso-de-um-numero-novo-para-a-ura">Preciso de um número novo para a URA?</a></li>
+      <li class="toc-h3"><a href="#por-que-o-protocolo-e-gerado-antes-do-horario-de-funcionamento">Por que o protocolo é gerado antes do horário de funcionamento?</a></li>
+      <li class="toc-h3"><a href="#a-ura-fala-sempre-com-a-mesma-voz">A URA fala sempre com a mesma voz?</a></li>
+      <li class="toc-h3"><a href="#o-cliente-pode-digitar-antes-de-o-menu-terminar">O cliente pode digitar antes de o menu terminar?</a></li>
+      <li class="toc-h3"><a href="#por-que-comparar-so-o-ultimo-digito-em-vez-de-call-digits">Por que comparar só o último dígito em vez de {{call_digits}}?</a></li>
+      <li class="toc-h3"><a href="#a-consulta-externa-pode-usar-post-com-token">A consulta externa pode usar POST com token?</a></li>
+      <li class="toc-h3"><a href="#o-que-acontece-se-a-api-externa-estiver-fora-do-ar">O que acontece se a API externa estiver fora do ar?</a></li>
+      <li class="toc-h3"><a href="#por-que-a-oportunidade-e-criada-antes-da-transferencia">Por que a oportunidade é criada antes da transferência?</a></li>
+      <li class="toc-h3"><a href="#a-tarefa-de-retorno-precisa-de-oportunidade">A tarefa de retorno precisa de oportunidade?</a></li>
+      <li class="toc-h3"><a href="#o-ticket-do-fora-do-horario-vai-para-qual-fila">O ticket do fora do horário vai para qual fila?</a></li>
+      <li class="toc-h3"><a href="#por-que-a-ura-nao-transfere-para-o-celular-do-dentista">Por que a URA não transfere para o celular do dentista?</a></li>
+      <li class="toc-h3"><a href="#como-reproduzo-esse-fluxo-na-minha-instancia">Como reproduzo esse fluxo na minha instância?</a></li>
+      <li class="toc-h3"><a href="#como-faco-o-oposto-uma-ura-so-para-fora-do-horario">Como faço o oposto: uma URA só para fora do horário?</a></li>
+    </ol>
+  </nav>
+  <!-- /AUTO-TOC -->
+
+  <div class="callout info">
+    <strong>Para que serve este capítulo.</strong> A trilha de configuração do SimplePBX ensina a montar cada peça. Aqui a peça é o <em>atendimento</em>: um fluxo de URA telefônica que usa o máximo de recursos do sistema e serve de modelo para qualquer segmento. O exemplo é uma clínica odontológica fictícia; a última seção mostra como trocar o roteiro para pizzaria ou provedor de internet sem refazer a estrutura.
+  </div>
+
+  <div class="callout tip">
+    <strong>Dois arquivos, duas formas de usar.</strong> O fluxo completo está em <a href="automacoes/ura-clinica-sorriso.ivr"><code>automacoes/ura-clinica-sorriso.ivr</code></a> (importar pelo botão <em>Importar</em> da tela de fluxo) e em <a href="automacoes/ura-clinica-sorriso.txt"><code>automacoes/ura-clinica-sorriso.txt</code></a> (a mesma trilha em linguagem de fluxo, para ler e para criar por API).
+  </div>
+
+  <h2 id="por-que-clinica">Por que uma clínica (e não uma pizzaria)</h2>
+  <p>A escolha do cenário decide quais recursos o exemplo consegue demonstrar sem forçar a barra. Uma clínica tem cinco motivos naturais de ligação, todos diferentes entre si, e cada um pede um recurso distinto do sistema:</p>
+  <div class="table-wrap"><table class="doc">
+    <thead><tr><th>Cenário</th><th>O que exercita bem</th><th>O que fica sobrando</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Clínica odontológica</strong></td><td>Horário comercial x urgência, agendamento, remarcação, convênios, protocolo por atendimento, consulta de unidade por região, CRM de oportunidade, tarefa de retorno e ticket fora do horário.</td><td>Catálogo e pagamento — telefonía não cobra, então produto e carrinho ficam para o webapp.</td></tr>
+      <tr><td>Pizzaria</td><td>Cardápio por teclado, endereço de entrega, status do pedido.</td><td>Quase todo o resto: protocolo e CRM viram enfeite, a IA não tem o que triar e o horário é trivial (só abre à noite).</td></tr>
+      <tr><td>Provedor de internet</td><td>Todo o conjunto da clínica, mais consulta de contrato e triagem técnica — é o cenário mais rico em API externa.</td><td>Exige um cliente mais técnico para acompanhar a demonstração.</td></tr>
+    </tbody>
+  </table></div>
+  <p>A clínica ganha por ser universal — qualquer parceiro reconhece o roteiro — e ainda assim permite demonstrar <strong>todos</strong> os recursos de telefonia do sistema. O provedor é o segundo melhor: quando o público do treinamento for técnico, troque o roteiro mantendo a estrutura (a seção de adaptação traz o mapa).</p>
+
+  <h2 id="desenho">O desenho da URA</h2>
+  <p>A chamada entra pelo tronco, a rota de entrada a entrega na fila de URA e o fluxo assume. O caminho da esquerda é o fora do horário; o da direita é o atendimento normal, com o menu em laço de duas voltas.</p>
+
+  <figure class="figure">
+    <svg viewBox="0 0 960 780" role="img" aria-labelledby="uraTitle uraDesc" style="width:100%;height:auto;display:block;padding:10px;">
+      <title id="uraTitle">Fluxograma da URA telefônica da clínica</title>
+      <desc id="uraDesc">A ligação chega pelo tronco e é entregue ao fluxo. O horário de funcionamento separa o atendimento: fora do horário, o cliente ouve o aviso, pode digitar 1 para abrir um ticket de retorno ou 2 para encerrar. Dentro do horário, o fluxo gera o protocolo, toca as boas-vindas, consulta uma API externa pelo DDD, apresenta o menu, e cada dígito leva a um destino diferente: agendamento com CRM e assistente de IA, remarcação com CRM, tarefa e notificação, convênios para o grupo de toque, urgência para o ramal do plantão e recepção para a fila.</desc>
+      <defs>
+        <marker id="seta" markerWidth="10" markerHeight="10" refX="8.5" refY="3" orient="auto" markerUnits="strokeWidth">
+          <path d="M0,0 L8.5,3 L0,6 z" fill="#6b7280"/>
+        </marker>
+        <style>
+          .bx{fill:#ffffff;stroke:#6c3fb5;stroke-width:1.6}
+          .bx-plataforma{fill:#f1ebfa;stroke:#6c3fb5;stroke-width:1.8}
+          .bx-excecao{fill:#f3f4f6;stroke:#9ca3af;stroke-width:1.6}
+          .bx-ok{fill:#eefaf3;stroke:#06a05a;stroke-width:1.6}
+          .t{fill:#1f2430;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:13.5px;font-weight:700;text-anchor:middle}
+          .s{fill:#6b7280;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:11px;text-anchor:middle}
+          .lb{fill:#4a2a82;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:10.5px;font-weight:700;text-anchor:middle}
+          .ar{fill:none;stroke:#6b7280;stroke-width:1.6;marker-end:url(#seta)}
+          .ar-tracejado{fill:none;stroke:#9ca3af;stroke-width:1.4;stroke-dasharray:5 4;marker-end:url(#seta)}
+        </style>
+      </defs>
+
+      <rect class="bx" x="330" y="8" width="300" height="46" rx="8"/>
+      <text class="t" x="480" y="28">CLIENTE DISCA</text>
+      <text class="s" x="480" y="45">WhatsApp com voz ou operadora</text>
+
+      <rect class="bx" x="330" y="76" width="300" height="46" rx="8"/>
+      <text class="t" x="480" y="96">TRONCO + ROTA DE ENTRADA</text>
+      <text class="s" x="480" y="113">o DID entrega a chamada à fila de URA</text>
+
+      <rect class="bx-plataforma" x="330" y="144" width="300" height="52" rx="8"/>
+      <text class="t" x="480" y="165">HORÁRIO DE FUNCIONAMENTO</text>
+      <text class="s" x="480" y="183">businesshoursCheck · seg. a sex., 8h às 18h</text>
+
+      <rect class="bx-excecao" x="10" y="144" width="252" height="52" rx="8"/>
+      <text class="t" x="136" y="165">FORA DO HORÁRIO</text>
+      <text class="s" x="136" y="183">aviso em voz + menu 1/2</text>
+
+      <rect class="bx" x="10" y="228" width="252" height="116" rx="8"/>
+      <text class="t" x="136" y="248">1 · RETORNO</text>
+      <text class="s" x="136" y="266">addTicket + protocolo</text>
+      <text class="s" x="136" y="282">a recepção liga no dia útil</text>
+      <line x1="26" y1="298" x2="246" y2="298" stroke="#d1d5db" stroke-width="1"/>
+      <text class="t" x="136" y="318">2 · ENCERRA</text>
+      <text class="s" x="136" y="335">callTerminate</text>
+
+      <rect class="bx-plataforma" x="330" y="232" width="300" height="48" rx="8"/>
+      <text class="t" x="480" y="251">PROTOCOLO</text>
+      <text class="s" x="480" y="268">protocol · {{call_protocol}}</text>
+
+      <rect class="bx-plataforma" x="330" y="306" width="300" height="48" rx="8"/>
+      <text class="t" x="480" y="325">BOAS-VINDAS EM VOZ</text>
+      <text class="s" x="480" y="342">aiTts → callPlayAudio</text>
+
+      <rect class="bx-plataforma" x="300" y="380" width="360" height="58" rx="8"/>
+      <text class="t" x="480" y="400">CONSULTA EXTERNA (API)</text>
+      <text class="s" x="480" y="417">jscode extrai o DDD → request na API</text>
+      <text class="s" x="480" y="432">→ devolve cidade e UF para a saudação</text>
+
+      <rect class="bx-plataforma" x="330" y="464" width="300" height="52" rx="8"/>
+      <text class="t" x="480" y="485">MENU DTMF · laço de 2 voltas</text>
+      <text class="s" x="480" y="503">callWaitClientReply · timeout de 8 s</text>
+
+      <rect class="bx-ok" x="8" y="560" width="176" height="92" rx="8"/>
+      <text class="t" x="96" y="581">1 · AGENDAR</text>
+      <text class="s" x="96" y="598">CRM (oportunidade)</text>
+      <text class="s" x="96" y="613">assistente de IA</text>
+      <text class="s" x="96" y="630">→ fila 5500</text>
+
+      <rect class="bx-ok" x="197" y="560" width="176" height="92" rx="8"/>
+      <text class="t" x="285" y="581">2 · REMARCAR</text>
+      <text class="s" x="285" y="598">CRM + tarefa</text>
+      <text class="s" x="285" y="613">alerta + notificação</text>
+      <text class="s" x="285" y="630">→ encerra com protocolo</text>
+
+      <rect class="bx-ok" x="386" y="560" width="176" height="92" rx="8"/>
+      <text class="t" x="474" y="581">3 · CONVÊNIOS</text>
+      <text class="s" x="474" y="598">resposta em voz</text>
+      <text class="s" x="474" y="630">→ grupo de toque 5599</text>
+
+      <rect class="bx-ok" x="575" y="560" width="176" height="92" rx="8"/>
+      <text class="t" x="663" y="581">4 · URGÊNCIA</text>
+      <text class="s" x="663" y="598">resposta em voz</text>
+      <text class="s" x="663" y="630">→ ramal 5501 (plantão)</text>
+
+      <rect class="bx-ok" x="764" y="560" width="176" height="92" rx="8"/>
+      <text class="t" x="852" y="581">5 · RECEPÇÃO</text>
+      <text class="s" x="852" y="598">resposta em voz</text>
+      <text class="s" x="852" y="630">→ fila 5500</text>
+
+      <rect class="bx-excecao" x="330" y="700" width="300" height="46" rx="8"/>
+      <text class="t" x="480" y="719">SEM OPÇÃO APÓS 2 VOLTAS</text>
+      <text class="s" x="480" y="736">transferência para a fila 5500</text>
+
+      <path class="ar" d="M480,54 L480,76"/>
+      <path class="ar" d="M480,122 L480,144"/>
+      <path class="ar-tracejado" d="M330,170 L262,170"/>
+      <text class="lb" x="296" y="163">fechado</text>
+      <path class="ar" d="M136,196 L136,228"/>
+      <path class="ar" d="M480,196 L480,232"/>
+      <path class="ar" d="M480,280 L480,306"/>
+      <path class="ar" d="M480,354 L480,380"/>
+      <path class="ar" d="M480,438 L480,464"/>
+      <path class="ar" d="M420,516 L96,560"/>
+      <path class="ar" d="M450,516 L285,560"/>
+      <path class="ar" d="M474,516 L474,560"/>
+      <path class="ar" d="M510,516 L663,560"/>
+      <path class="ar" d="M540,516 L852,560"/>
+      <path class="ar-tracejado" d="M632,500 L952,500 L952,723 L634,723"/>
+      <text class="lb" x="806" y="492">sem dígito</text>
+    </svg>
+    <figcaption>Do tronco ao destino, com o fora do horário à esquerda e o atendimento normal à direita. O laço do menu dá duas voltas; quem não digita nada cai na fila da recepção em vez de ser desligado.</figcaption>
+  </figure>
+
+  <h3 id="arvore">A árvore de teclas</h3>
+  <div class="table-wrap"><table class="doc">
+    <thead><tr><th>Tecla</th><th>O cliente pede</th><th>O que o fluxo faz</th><th>Recursos usados</th></tr></thead>
+    <tbody>
+      <tr><td><code>1</code></td><td>Agendar consulta</td><td>Cria a oportunidade na etapa <em>Agendamento</em> e entrega a conversa ao assistente de IA; se ele transferir, a chamada vai para a fila da recepção.</td><td>addOpportunity, aiAssistant, callTransfer</td></tr>
+      <tr><td><code>2</code></td><td>Remarcar ou cancelar</td><td>Cria a oportunidade na etapa <em>Retenção</em>, deixa um alerta na tela do atendente, abre uma tarefa de retorno, notifica o responsável e encerra informando o protocolo.</td><td>addOpportunity, sendAlert, createTask, sendNotification, callTerminate</td></tr>
+      <tr><td><code>3</code></td><td>Convênios e valores</td><td>Responde em voz e transfere para o grupo de toque da equipe.</td><td>aiTts, callPlayAudio, callTransfer</td></tr>
+      <tr><td><code>4</code></td><td>Urgência, com dor</td><td>Avisa que vai transferir para o plantão e chama o ramal do consultório.</td><td>aiTts, callPlayAudio, callTransfer</td></tr>
+      <tr><td><code>5</code></td><td>Falar com a recepção</td><td>Transfere direto para a fila.</td><td>aiTts, callPlayAudio, callTransfer</td></tr>
+      <tr><td>nenhuma</td><td>—</td><td>Repete o menu uma vez; na segunda volta sem dígito, cai na recepção.</td><td>loop, callWaitClientReply, newVar</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="preparar">O que precisa existir antes</h2>
+  <p>A URA só aponta para o que já existe. Neste exemplo usamos os objetos abaixo — no seu cliente, os equivalentes dele.</p>
+  <div class="table-wrap"><table class="doc">
+    <thead><tr><th>Peça</th><th>Neste exemplo</th><th>Para que a URA usa</th></tr></thead>
+    <tbody>
+      <tr><td>Horário de funcionamento</td><td><em>Comercial</em> — segunda a sexta, 8h às 18h</td><td>Decidir entre o roteiro de fora do horário e o atendimento normal.</td></tr>
+      <tr><td>Fila de telefonia</td><td>5500 — recepção</td><td>Destino dos ramos 1 e 5, e da queda por falta de opção.</td></tr>
+      <tr><td>Ramal</td><td>5501 — consultório de plantão</td><td>Destino do ramo de urgência.</td></tr>
+      <tr><td>Grupo de toque</td><td>5599 — equipe</td><td>Destino do ramo de convênios.</td></tr>
+      <tr><td>Assistente de IA</td><td>assistente de voz (modelo realtime)</td><td>Conduzir a conversa do ramo de agendamento até a transferência.</td></tr>
+      <tr><td>Funil do CRM</td><td>funil de demonstração com as etapas <em>Agendamento</em> e <em>Retenção</em></td><td>Registrar a intenção do cliente antes de transferir ou encerrar.</td></tr>
+      <tr><td>Motivo de ticket</td><td><em>URA — Retorno de ligação</em></td><td>Abrir o ticket do fora do horário na fila certa.</td></tr>
+      <tr><td>Usuário responsável</td><td>o atendente que recebe tarefa e notificação</td><td>Responsável pela tarefa de retorno e destinatário do alerta.</td></tr>
+      <tr><td>Chave de IA</td><td>OpenAI, em Configurações &rsaquo; Geral &rsaquo; aba IA</td><td>Gerar as vozes (<code>aiTts</code>) e alimentar o assistente.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout warn">
+    <strong>Horário: confira antes de culpar o fluxo.</strong> Se a URA cair sempre no aviso de fora do horário, o teste está sendo feito fora da janela configurada — não é defeito. Use <code>businesshours_check</code> informando a data e a hora para simular o gate sem esperar o relógio.
+  </div>
+
+  <h2 id="trilha">A trilha, bloco por bloco</h2>
+  <p>São 54 elementos. A leitura abaixo segue a ordem de execução; cada bloco traz o que o elemento faz, a configuração usada e a armadilha correspondente.</p>
+
+  <h3 id="entrada">1. Entrada: protocolo e horário</h3>
+  <ol class="steps">
+    <li><strong><code>protocol</code> com <code>type=0</code>.</strong> Gera o protocolo do atendimento na primeira posição do fluxo — antes de qualquer decisão. Assim, mesmo a ligação que cai no aviso de fora do horário tem número para o cliente citar. O valor fica em <code>{{call_protocol}}</code> e é reutilizado na voz, no ticket, na oportunidade, na tarefa e no alerta.</li>
+    <li><strong><code>businesshoursCheck</code> com <code>configId</code> do horário.</strong> Elemento de duas saídas: a seta normal segue quando está aberto; o bloco <code>{ closed -&gt; destino }</code> segue quando está fechado. Ele também publica <code>bh_is_open</code>, <code>bh_reason</code>, <code>bh_next_open_date</code> e <code>bh_minutes_to_close</code>, que podem ser usados nas mensagens.</li>
+  </ol>
+  <div class="callout tip">
+    <strong>Ordem importa.</strong> Se o protocolo viesse depois do horário, o ramo fechado não teria protocolo para oferecer. Regra prática: tudo o que os dois caminhos usam fica antes da primeira bifurcação.
+  </div>
+
+  <h3 id="fora">2. Fora do horário: aviso, retorno e encerramento</h3>
+  <ol class="steps">
+    <li><strong><code>aiTts</code> → <code>callPlayAudio</code>.</strong> O texto é convertido em áudio e o áudio é tocado na chamada. O <code>aiTts</code> devolve o identificador do arquivo em uma variável (<code>resultVariableName</code>), e o <code>callPlayAudio</code> consome essa variável em <code>fileId</code>. É o par que dá voz ao fluxo sem gravar áudio nenhum.</li>
+    <li><strong><code>callWaitClientReply</code> com <code>timeout=8</code>.</strong> Aguarda o dígito. Os dígitos recebidos ficam em <code>{{call_digits}}</code>.</li>
+    <li><strong><code>varCondition</code> em <code>{{call_digits}}</code>.</strong> Um ramo para <code>1</code>; o <code>else</code> encerra com uma despedida.</li>
+    <li><strong>Ramo <code>1</code>: <code>addTicket</code>.</strong> Cria o ticket com assunto e descrição que citam o protocolo e o número de origem. O motivo escolhido define a fila de destino do ticket — motivo sem fila válida não cria nada, e o erro aparece na depuração.</li>
+  </ol>
+
+  <h3 id="abertura">3. Abertura: boas-vindas com protocolo</h3>
+  <p>Três elementos em sequência: <code>aiTts</code> com o texto de boas-vindas citando <code>{{call_protocol}}</code>, <code>callPlayAudio</code> e a primeira interação. O tempo do TTS depende do provedor; textos de até duas frases mantêm a ligação fluida.</p>
+
+  <h3 id="api">4. Consulta externa: de onde vem a ligação</h3>
+  <p>Este é o bloco que ensina a integrar. São três elementos:</p>
+  <ol class="steps">
+    <li><strong><code>jscode</code> — preparar o dado.</strong> Pega o número de origem (<code>{{call_src}}</code>), remove o que não é dígito, descarta o código do país quando presente e guarda os dois primeiros dígitos em <code>vars.ddd</code>. Sem regex, para não depender de escape dentro da linguagem de fluxo.</li>
+    <li><strong><code>request</code> — chamar a API.</strong> <code>method="get"</code>, <code>dataType="json"</code>, <code>timeout=8000</code> e a URL com a variável no caminho. O elemento cria três variáveis com o prefixo escolhido: <code>req_ddd_httpStatus</code>, <code>req_ddd_rawBody</code> e <code>req_ddd_parsedBody</code>.</li>
+    <li><strong><code>jscode</code> — ler o retorno com segurança.</strong> Confere se o corpo virou objeto, pega a primeira cidade e a UF e monta <code>vars.regiao</code>. Se a API falhar, cai no texto neutro &ldquo;sua região&rdquo; e a ligação continua.</li>
+  </ol>
+  <pre><code>// URL usada no exemplo (pública, sem chave)
+https://brasilapi.com.br/api/ddd/v1/{{ddd}}
+
+// retorno (resumido)
+{ "state": "SP", "cities": ["São Paulo", "Osasco", "..."] }</code></pre>
+  <p>Para apontar para a sua API (a &ldquo;fooAPI&rdquo;), troque a URL e, se precisar de POST, use <code>dataType="json"</code> com <code>data</code>:</p>
+  <pre><code>a_req: request varPrefix="req_api" dataType="json" method="post" timeout=8000
+  url="https://api.suaempresa.com.br/v1/cobertura"
+  data={"telefone": "{{call_src}}", "protocolo": "{{call_protocol}}"}
+  headers={"Authorization": "Bearer {{api_token}}", "X-Origem": "ura"}</code></pre>
+  <div class="callout warn">
+    <strong>Nunca deixe o fluxo depender da API.</strong> Toda chamada externa pode falhar ou demorar: informe <code>timeout</code>, trate o caso de <code>httpStatus</code> diferente de 200 e siga o atendimento. Uma URA que para porque o terceiro caiu é pior do que uma URA que responde &ldquo;não consegui consultar agora&rdquo;. Segredos (token, chave) vão em variável global da fila e são lidos por <code>globalVars</code>, nunca no código do elemento.
+  </div>
+
+  <h3 id="menu">5. Menu em laço</h3>
+  <ol class="steps">
+    <li><strong><code>loop</code> com <code>mode="repeat"</code> e <code>count="2"</code>.</strong> O corpo do laço começa na saudação do menu e termina voltando ao próprio laço. Se o cliente escolher um ramo, a ligação sai do laço pela transferência ou pelo encerramento; se não digitar nada, a volta seguinte repete o menu.</li>
+    <li><strong><code>callPlayAudio</code> com <code>stopOnUserInput=true</code>.</strong> O cliente pode digitar antes de o áudio terminar — quem atende é a tecla, não o fim da gravação.</li>
+    <li><strong><code>callWaitClientReply</code> com <code>timeout=8</code> seguido de <code>jscode</code>.</strong> O código guarda <em>o último dígito</em> em <code>vars.opcao</code>. Esse detalhe evita o defeito mais comum de URA: se <code>call_digits</code> acumular dígitos de menus anteriores, comparar o valor inteiro nunca casa. Trabalhar com o último dígito torna o menu previsível em qualquer versão.</li>
+    <li><strong><code>varCondition</code> com cinco ramos e um <code>else</code>.</strong> O <code>else</code> devolve o fluxo ao laço, sem encerrar a ligação.</li>
+  </ol>
+
+  <h3 id="ramos">6. Os cinco ramos</h3>
+  <div class="table-wrap"><table class="doc">
+    <thead><tr><th>Ramo</th><th>Configuração que faz diferença</th><th>Armadilha</th></tr></thead>
+    <tbody>
+      <tr><td><strong>1 · Agendar</strong></td><td><code>addOpportunity</code> com <code>pipelineId</code> e <code>stageId</code> numéricos (não aceitam variável), título citando o protocolo e telefone vindo de <code>{{call_src}}</code>; depois <code>aiAssistant</code> com a porta <code>transfer</code> apontando para a transferência.</td><td>O assistente só existe dentro da URA: sem a porta de transferência, a conversa termina no <code>nextElementId</code> e o cliente fica sem destino.</td></tr>
+      <tr><td><strong>2 · Remarcar</strong></td><td><code>addOpportunity</code> na etapa de retenção, <code>sendAlert</code> para o atendente, <code>createTask</code> com <code>action=1</code> (ligação), <code>dueDate=1</code> (amanhã) e <code>opportunityId="{{opp_ret_id}}"</code>, e <code>sendNotification</code> com <code>type=2</code> (alerta).</td><td><code>responsiblesIds</code> não aceita variável; quando o responsável vem de variável, use <code>selectionMode=0</code> com <code>responsibleId</code>.</td></tr>
+      <tr><td><strong>3 · Convênios</strong></td><td>Resposta em voz e <code>callTransfer</code> para o grupo de toque.</td><td>Grupo precisa de pelo menos um membro; sem membro, a chamada não toca em lugar nenhum.</td></tr>
+      <tr><td><strong>4 · Urgência</strong></td><td>Resposta em voz e <code>callTransfer</code> para o ramal do plantão.</td><td>Ramal interno tem quatro dígitos; a transferência para número externo é recusada pelo PABX por segurança.</td></tr>
+      <tr><td><strong>5 · Recepção</strong></td><td>Resposta curta e <code>callTransfer</code> para a fila.</td><td>Fila sem atendente logado não atende; a chamada aparece no CDR e não completa.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 id="saidas">7. Saídas: transferência, encerramento e tempo esgotado</h3>
+  <ul>
+    <li><strong><code>callTransfer</code></strong> recebe o número interno discável — ramal, fila, grupo ou URA. É o ponto final de todo ramo que entrega a ligação a uma pessoa.</li>
+    <li><strong><code>callTerminate</code></strong> encerra com um motivo, que aparece na depuração e ajuda a separar &ldquo;cliente desligou&rdquo; de &ldquo;fluxo encerrou&rdquo;. Use motivos distintos por ramo.</li>
+    <li><strong>Saída <code>timeout</code> do cabeçalho</strong> (900 s, neste exemplo) é o teto da chamada dentro da URA: quando estoura, o fluxo cai no elemento apontado por <code>timeout -&gt;</code>, que toca uma despedida e encerra. Sem essa saída, a chamada fica presa até o limite do PABX.</li>
+  </ul>
+
+  <h2 id="variaveis">As variáveis que o fluxo cria e usa</h2>
+  <div class="table-wrap"><table class="doc">
+    <thead><tr><th>Variável</th><th>Origem</th><th>Uso no exemplo</th></tr></thead>
+    <tbody>
+      <tr><td><code>call_protocol</code></td><td><code>protocol</code></td><td>Protocolo na voz, no ticket, na oportunidade, na tarefa e no alerta.</td></tr>
+      <tr><td><code>call_src</code></td><td>Sistema</td><td>Número de origem; base do DDD e do telefone da oportunidade.</td></tr>
+      <tr><td><code>call_digits</code></td><td><code>callWaitClientReply</code></td><td>Dígitos recebidos no último aguardo.</td></tr>
+      <tr><td><code>ddd</code></td><td><code>jscode</code></td><td>Dois primeiros dígitos do número, sem DDI.</td></tr>
+      <tr><td><code>req_ddd_httpStatus</code><br><code>req_ddd_parsedBody</code></td><td><code>request</code></td><td>Status da consulta e corpo já convertido em objeto.</td></tr>
+      <tr><td><code>cidade</code>, <code>uf</code>, <code>regiao</code></td><td><code>jscode</code></td><td>Texto da saudação com a região identificada (ou &ldquo;sua região&rdquo;).</td></tr>
+      <tr><td><code>opcao</code></td><td><code>jscode</code></td><td>Último dígito digitado — o valor que o menu compara.</td></tr>
+      <tr><td><code>tentativa</code>, <code>indice</code></td><td><code>loop</code></td><td>Volta atual e índice do laço do menu.</td></tr>
+      <tr><td><code>opp_agenda</code>, <code>opp_ret</code></td><td><code>addOpportunity</code></td><td>Objeto da oportunidade criada; <code>opp_ret_id</code> alimenta a tarefa.</td></tr>
+      <tr><td><code>ticket_retorno</code></td><td><code>addTicket</code></td><td>Dados do ticket aberto no fora do horário.</td></tr>
+      <tr><td><code>bh_is_open</code>, <code>bh_reason</code>, <code>bh_next_open_date</code></td><td><code>businesshoursCheck</code></td><td>Resultado do gate de horário e próximos horários.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="teste">Como testar de ponta a ponta</h2>
+  <p>Para ouvir a URA sem mudar a rota do número, disque o número interno da URA (no exemplo, <code>5590</code>) a partir de um ramal com webphone aberto. Quando quiser que ela atenda as ligações externas, aponte a rota de entrada do DID para esse número.</p>
+  <ol class="steps">
+    <li><strong>Dentro do horário.</strong> Ligue e confirme a voz de boas-vindas com o protocolo e a região identificada pela API.</li>
+    <li><strong>Tecla 1.</strong> A oportunidade aparece na etapa <em>Agendamento</em> do funil; o assistente assume a conversa; ao transferir, a chamada entra na fila 5500.</li>
+    <li><strong>Tecla 2.</strong> Oportunidade na etapa <em>Retenção</em>, alerta na tela do atendente, tarefa para o dia seguinte e notificação; a ligação encerra com o protocolo na voz.</li>
+    <li><strong>Tecla 3.</strong> O grupo 5599 toca; se ninguém atender, vale o destino &ldquo;se ninguém atender&rdquo; configurado no grupo.</li>
+    <li><strong>Tecla 4.</strong> O ramal 5501 toca.</li>
+    <li><strong>Tecla 5.</strong> A chamada entra na fila 5500 — com atendente logado, toca; sem atendente, o CDR registra a entrada e a chamada não completa.</li>
+    <li><strong>Sem digitar nada.</strong> O menu repete uma vez e, na segunda volta, cai na fila 5500.</li>
+    <li><strong>Fora do horário.</strong> Use a simulação de horário com uma data à noite ou no fim de semana: a URA deve oferecer o retorno, criar o ticket no motivo configurado e encerrar.</li>
+  </ol>
+  <div class="callout tip">
+    <strong>Onde olhar quando algo não acontece.</strong> A depuração do fluxo mostra o caminho elemento por elemento, com as variáveis de cada passo. No PABX, <a href="pabx-simplepbx.html#cdr">CDR</a> e <a href="pabx-simplepbx.html#etapa-gravacoes">Debug SIP</a> dizem se a chamada entrou. Fluxo que não executa nada costuma ser cabeçalho com permissão desligada ou destino sem atendente — não é o menu.
+  </div>
+
+  <h2 id="adaptar">Como adaptar para outro negócio</h2>
+  <p>A estrutura não muda: o que muda é o texto, o número de ramos e o destino. O mapa abaixo mostra o que trocar.</p>
+  <div class="table-wrap"><table class="doc">
+    <thead><tr><th>Peça do fluxo</th><th>Clínica</th><th>Pizzaria</th><th>Provedor de internet</th></tr></thead>
+    <tbody>
+      <tr><td>Menu</td><td>Agendar, remarcar, convênios, urgência, recepção</td><td>Pedido, cardápio, status do pedido, endereço</td><td>Suporte, financeiro, vendas, cancelamento, atendente</td></tr>
+      <tr><td>Consulta externa</td><td>DDD → unidade/região</td><td>DDD → área de entrega e taxa</td><td>DDD → cobertura; CPF → contrato e faturas</td></tr>
+      <tr><td>CRM</td><td>Oportunidade de agendamento e de retenção</td><td>Oportunidade de pedido</td><td>Oportunidade de venda/upgrade e de retenção</td></tr>
+      <tr><td>Tarefa e notificação</td><td>Retorno de remarcação</td><td>Confirmação de pedido</td><td>Retorno de cancelamento e visita técnica</td></tr>
+      <tr><td>Ticket</td><td>Retorno fora do horário</td><td>Pedido fora do horário</td><td>Chamado de suporte fora do horário</td></tr>
+      <tr><td>IA</td><td>Triagem e agendamento</td><td>Anotação do pedido</td><td>Diagnóstico guiado de conexão</td></tr>
+    </tbody>
+  </table></div>
+  <p>Para a pizzaria, corte os ramos que não fazem sentido e mantenha horário, protocolo, menu, API e transferência. Para o provedor, acrescente um segundo nível de menu (suporte &rsaquo; sem conexão / lentidão / troca de senha) antes da transferência — o mesmo desenho de laço, repetido um nível abaixo.</p>
+
+  <h2 id="limites">Limites e cuidados</h2>
+  <ul>
+    <li><strong>Voz sintetizada custa por uso.</strong> Cada <code>aiTts</code> gera um áudio novo. Em produção, considere áudio fixo na galeria para as mensagens que nunca mudam (abertura, menu, despedida) e TTS só onde há variável — protocolo, região, nome.</li>
+    <li><strong>Transferência é sempre interna.</strong> O PABX recusa transferir chamada de cliente para número externo, mesmo com zero na frente. Para devolver a ligação ao cliente existe o elemento <code>startCall</code>, que exige tronco de saída — no WhatsApp com voz não há saída, é mão única.</li>
+    <li><strong>Assistente de IA em voz depende de chave válida</strong> e de modelo realtime. Sem chave, ele atende mudo; a aba <em>Testar</em> é texto e não valida a voz.</li>
+    <li><strong>Sem CPF na URA.</strong> Dado pessoal digitado no teclado é frágil e desnecessário para triagem. Identifique por número de origem e deixe a confirmação de dados para o atendente.</li>
+    <li><strong>Laço tem teto.</strong> O <code>maxIterations</code> do laço é a proteção contra loop infinito; deixe o <code>else</code> sempre apontando para uma saída humana, não para o início do fluxo.</li>
+    <li><strong>Código no <code>jscode</code> roda em sandbox</strong>, sem rede e sem disco, com 1,5 s de execução. Não coloque segredo no código: use variável global da fila.</li>
+  </ul>
+
+  <h2 id="faq">Perguntas frequentes</h2>
+
+  <div class="faq">
+    <h3 id="preciso-de-um-numero-novo-para-a-ura">Preciso de um número novo para a URA?</h3>
+    <p>Não. A URA é uma fila de telefonia do tipo URA, com número discável de 3 a 8 dígitos, e recebe chamadas por uma rota de entrada. O mesmo DID que aponta para a recepção pode apontar para a URA — nesse caso o menu é a primeira coisa que o cliente ouve.</p>
+  </div>
+
+  <div class="faq">
+    <h3 id="por-que-o-protocolo-e-gerado-antes-do-horario-de-funcionamento">Por que o protocolo é gerado antes do horário de funcionamento?</h3>
+    <p>Porque os dois caminhos usam o número: o atendimento normal cita o protocolo na saudação e o ramo de fora do horário usa o mesmo protocolo no ticket de retorno. Gerar depois da bifurcação deixaria um dos caminhos sem protocolo.</p>
+  </div>
+
+  <div class="faq">
+    <h3 id="a-ura-fala-sempre-com-a-mesma-voz">A URA fala sempre com a mesma voz?</h3>
+    <p>A voz é escolhida em cada elemento <code>aiTts</code> (provedor, modelo e voz). Mantenha a mesma combinação em todos os elementos do fluxo — trocar a voz no meio do atendimento soa como outra empresa. A abertura, o menu e as despedidas podem usar áudio fixo da galeria, o que também reduz custo.</p>
+  </div>
+
+  <div class="faq">
+    <h3 id="o-cliente-pode-digitar-antes-de-o-menu-terminar">O cliente pode digitar antes de o menu terminar?</h3>
+    <p>Sim, quando o <code>callPlayAudio</code> está com <code>stopOnUserInput=true</code>. É o ajuste que evita a reclamação mais comum de URA: cliente que já sabe a tecla e é obrigado a ouvir o menu inteiro.</p>
+  </div>
+
+  <div class="faq">
+    <h3 id="por-que-comparar-so-o-ultimo-digito-em-vez-de-call-digits">Por que comparar só o último dígito em vez de <code>{{call_digits}}</code>?</h3>
+    <p>Porque o conteúdo de <code>call_digits</code> pode carregar mais de um dígito, dependendo do que foi digitado antes. Comparar o último dígito normaliza o menu e evita o defeito silencioso de ramo que nunca casa. Se você precisa do valor inteiro (por exemplo, um código de convênio), use um aguardo dedicado e valide o tamanho antes de comparar.</p>
+  </div>
+
+  <div class="faq">
+    <h3 id="a-consulta-externa-pode-usar-post-com-token">A consulta externa pode usar POST com token?</h3>
+    <p>Pode. Use <code>dataType="json"</code>, <code>method="post"</code>, <code>data</code> com os campos e <code>headers</code> com a autorização. O token deve estar em variável global da fila e ser lido com <code>globalVars</code> — nunca escrito no código do elemento.</p>
+  </div>
+
+  <div class="faq">
+    <h3 id="o-que-acontece-se-a-api-externa-estiver-fora-do-ar">O que acontece se a API externa estiver fora do ar?</h3>
+    <p>O <code>request</code> estoura o <code>timeout</code>, grava o status da falha e o fluxo continua. No exemplo, um segundo <code>jscode</code> detecta o corpo vazio e usa o texto neutro &ldquo;sua região&rdquo;. A ligação segue para o menu — a URA nunca depende do terceiro para atender.</p>
+  </div>
+
+  <div class="faq">
+    <h3 id="por-que-a-oportunidade-e-criada-antes-da-transferencia">Por que a oportunidade é criada antes da transferência?</h3>
+    <p>Para o atendente receber a chamada com o contexto pronto. Criar depois faria o registro nascer sem vínculo com o atendimento e sem o protocolo que o cliente ouviu. A oportunidade é associada ao contato atual quando existe.</p>
+  </div>
+
+  <div class="faq">
+    <h3 id="a-tarefa-de-retorno-precisa-de-oportunidade">A tarefa de retorno precisa de oportunidade?</h3>
+    <p>Não, mas ajuda. No exemplo a tarefa aponta para a oportunidade criada no mesmo ramo, usando a variável de resultado (<code>{{opp_ret_id}}</code>). Sem oportunidade, informe <code>0</code> em <code>opportunityId</code>.</p>
+  </div>
+
+  <div class="faq">
+    <h3 id="o-ticket-do-fora-do-horario-vai-para-qual-fila">O ticket do fora do horário vai para qual fila?</h3>
+    <p>Para a fila definida no motivo do ticket. O elemento não escolhe fila: ele herda a cadeia de escalonamento do motivo. Motivo sem fila válida faz o ticket não ser criado — confira o motivo antes de testar.</p>
+  </div>
+
+  <div class="faq">
+    <h3 id="por-que-a-ura-nao-transfere-para-o-celular-do-dentista">Por que a URA não transfere para o celular do dentista?</h3>
+    <p>Porque o PABX recusa transferir chamada de cliente externo para número externo, inclusive com zero na frente. O destino da transferência é sempre interno: ramal, fila, grupo de toque ou outra URA. Para falar com alguém fora, use ramal registrado em aparelho ou softphone.</p>
+  </div>
+
+  <div class="faq">
+    <h3 id="como-reproduzo-esse-fluxo-na-minha-instancia">Como reproduzo esse fluxo na minha instância?</h3>
+    <p>Baixe o <code>.ivr</code> e use <em>Importar</em> na tela de fluxo, ou envie o <code>.txt</code> pela API. Depois troque: o horário de funcionamento, os números de destino (ramal, fila, grupo), o funil e as etapas do CRM, o motivo do ticket, o usuário responsável e o assistente de IA. Os identificadores numéricos de funil, etapa e motivo são os únicos que não aceitam variável — por isso precisam ser trocados à mão.</p>
+  </div>
+
+  <div class="faq">
+    <h3 id="como-faco-o-oposto-uma-ura-so-para-fora-do-horario">Como faço o oposto: uma URA só para fora do horário?</h3>
+    <p>Inverta o gate: use <code>businesshoursCheck</code> com o ramo aberto indo direto para a transferência e o ramo fechado com o roteiro de ticket. Em muitos clientes é exatamente isso que se quer — a URA só existe quando não há ninguém para atender.</p>
+  </div>
+
+  <div class="pagenav">
+    <a href="pabx-simplepbx.html#etapa-ura"><span>← Anterior</span> Montar a URA telefônica (trilha)</a>
+    <a class="next" href="pabx-ura-audios.html"><span>Relacionado →</span> URAs e Áudios no PABX dedicado</a>
+  </div>
+</main>
+<script src="assets/search-index.js" defer></script>
+<script src="assets/site.js" defer></script>
+</body>
+</html>
