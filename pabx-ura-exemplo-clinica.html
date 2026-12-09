@@ -531,6 +531,7 @@ https://brasilapi.com.br/api/ddd/v1/{{ddd}}
     <li><strong>Assistente de IA em voz depende de chave válida</strong> e de modelo realtime. Sem chave, ele atende mudo; a aba <em>Testar</em> é texto e não valida a voz.</li>
     <li><strong>Sem CPF na URA.</strong> Dado pessoal digitado no teclado é frágil e desnecessário para triagem. Identifique por número de origem e deixe a confirmação de dados para o atendente.</li>
     <li><strong>Laço tem teto.</strong> O <code>maxIterations</code> do laço é a proteção contra loop infinito; deixe o <code>else</code> sempre apontando para uma saída humana, não para o início do fluxo.</li>
+    <li><strong>Softphone atrás de VPN pode registrar e não receber.</strong> É comum o REGISTER e o teste de alcance passarem e o INVITE não chegar ao aplicativo (redes CGNAT/VPN, como túneis de privacidade). Se um ramal toca em chamada interna e não toca em chamada da fila, olhe primeiro a rede do softphone — não a fila.</li>
     <li><strong>Código no <code>jscode</code> roda em sandbox</strong>, sem rede e sem disco, com 1,5 s de execução. Não coloque segredo no código: use variável global da fila.</li>
   </ul>
 
