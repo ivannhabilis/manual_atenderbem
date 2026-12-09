@@ -150,7 +150,6 @@
   <nav class="toc" aria-label="Índice do capítulo">
     <h3>Neste capítulo</h3>
     <ol>
-      <li><a href="#por-que-clinica">Por que uma clínica (e não uma pizzaria)</a></li>
       <li><a href="#desenho">O desenho da URA</a></li>
       <li class="toc-h3"><a href="#arvore">A árvore de teclas</a></li>
       <li><a href="#preparar">O que precisa existir antes</a></li>
@@ -193,18 +192,6 @@
   <div class="callout tip">
     <strong>Dois arquivos, duas formas de usar.</strong> O fluxo completo está em <a href="automacoes/ura-clinica-sorriso.ivr"><code>automacoes/ura-clinica-sorriso.ivr</code></a> (importar pelo botão <em>Importar</em> da tela de fluxo) e em <a href="automacoes/ura-clinica-sorriso.txt"><code>automacoes/ura-clinica-sorriso.txt</code></a> (a mesma trilha em linguagem de fluxo, para ler e para criar por API).
   </div>
-
-  <h2 id="por-que-clinica">Por que uma clínica (e não uma pizzaria)</h2>
-  <p>A escolha do cenário decide quais recursos o exemplo consegue demonstrar sem forçar a barra. Uma clínica tem cinco motivos naturais de ligação, todos diferentes entre si, e cada um pede um recurso distinto do sistema:</p>
-  <div class="table-wrap"><table class="doc">
-    <thead><tr><th>Cenário</th><th>O que exercita bem</th><th>O que fica sobrando</th></tr></thead>
-    <tbody>
-      <tr><td><strong>Clínica odontológica</strong></td><td>Horário comercial x urgência, agendamento, remarcação, convênios, protocolo por atendimento, consulta de unidade por região, CRM de oportunidade, tarefa de retorno e ticket fora do horário.</td><td>Catálogo e pagamento — telefonía não cobra, então produto e carrinho ficam para o webapp.</td></tr>
-      <tr><td>Pizzaria</td><td>Cardápio por teclado, endereço de entrega, status do pedido.</td><td>Quase todo o resto: protocolo e CRM viram enfeite, a IA não tem o que triar e o horário é trivial (só abre à noite).</td></tr>
-      <tr><td>Provedor de internet</td><td>Todo o conjunto da clínica, mais consulta de contrato e triagem técnica — é o cenário mais rico em API externa.</td><td>Exige um cliente mais técnico para acompanhar a demonstração.</td></tr>
-    </tbody>
-  </table></div>
-  <p>A clínica ganha por ser universal — qualquer parceiro reconhece o roteiro — e ainda assim permite demonstrar <strong>todos</strong> os recursos de telefonia do sistema. O provedor é o segundo melhor: quando o público do treinamento for técnico, troque o roteiro mantendo a estrutura (a seção de adaptação traz o mapa).</p>
 
   <h2 id="desenho">O desenho da URA</h2>
   <p>A chamada entra pelo tronco, a rota de entrada a entrega na fila de URA e o fluxo assume. O caminho da esquerda é o fora do horário; o da direita é o atendimento normal, com o menu em laço de duas voltas.</p>

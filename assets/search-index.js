@@ -8247,10 +8247,6 @@ window.MANUAL_INDEX = [
   "u": "pabx-ura-exemplo-clinica.html",
   "s": [
    {
-    "h": "Por que uma clínica (e não uma pizzaria)",
-    "a": "por-que-clinica"
-   },
-   {
     "h": "O desenho da URA",
     "a": "desenho"
    },
