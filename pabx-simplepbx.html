@@ -1189,7 +1189,7 @@
   <div class="callout warn">
     <strong>Onde olhar primeiro quando a chamada não aparece.</strong> Confira o CDR (<a href="#cdr">Relatório de chamadas</a>) e o <a href="#debug-sip-tela">Debug SIP</a>. <strong>CDR vazio</strong> = a chamada nunca chegou ao PABX: o problema está antes dele (chamadas desligadas no número, SIP desligado na Meta ou telefone fora da lista de destinatários). <strong>CDR com a chamada e sem áudio ou sem atendimento</strong> = o problema está depois: tronco, rota de entrada ou destino sem atendente.
   </div>
-  <p>Do lado do PABX, dois pontos merecem conferência depois que a chamada começa a chegar: o tronco do canal precisa de <strong>Autenticação = Nenhum</strong> e <strong>Tipo de match inbound = Padrão (PJSIP global)</strong> &mdash; a Meta não faz REGISTER nem autenticação SIP &mdash; e o <strong>destino da rota de entrada</strong> precisa ter alguém para atender (fila com atendente logado, ramal com webphone aberto ou grupo de toque). Destino sem atendente derruba a chamada mesmo com tudo o mais correto.</p>
+  <p>Do lado do PABX, dois pontos merecem conferência depois que a chamada começa a chegar. O primeiro é o <strong>tronco do canal</strong>: ele nasce criado pelo próprio botão, com host, transporte e o modo de identificação de entrada que o sistema define para a Meta &mdash; não edite esses campos à mão. Se o tronco foi alterado, desabilite e habilite a telefonia de novo na fila, para o sistema recriar tronco e rota coerentes. O segundo é o <strong>destino da rota de entrada</strong>: ele precisa ter alguém para atender &mdash; fila com atendente logado, ramal com webphone aberto ou grupo de toque. Destino sem atendente derruba a chamada mesmo com tudo o mais correto.</p>
 
 
 
