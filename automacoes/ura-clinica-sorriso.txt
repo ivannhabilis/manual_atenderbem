@@ -22,46 +22,12 @@ flow "URA — Clínica Sorriso (demo)" {
   requestdataform=0
 }
 start -> protocolo
-timeout -> t_timeout
 
 protocolo: protocol type=0
   -> horario
 
 horario: businesshoursCheck configId="1" {
   closed -> f_tts
-}
-
-f_tts: aiTts provider="openai" model="tts-1" voice="alloy" text="Olá! O atendimento da Clínica Sorriso funciona de segunda a sexta, das 8 às 18 horas. Seu protocolo é {{call_protocol}}. Se quiser que a recepção retorne a sua ligação, digite 1. Para encerrar, digite 2." resultVariableName="tts_fora"
-  -> f_play
-
-f_play: callPlayAudio fileId="{{tts_fora}}" stopOnUserInput=true
-  -> f_wait
-
-f_wait: callWaitClientReply timeout=8
-  -> f_cond
-
-f_cond: varCondition value="{{call_digits}}" {
-  case f_ret conditionValue="1" conditionOperator="=" conditionArray=[] {
-    f_js: jscode code="""
-      const digitos = String(vars.call_digits || '').split('').filter(c => c >= '0' && c <= '9').join('');
-      vars.opcao_fora = digitos ? digitos.charAt(digitos.length - 1) : '';
-    """
-      -> f_ticket
-    f_ticket: addTicket reasonId="9" resultVariableName="ticket_retorno" ticket.subject.content="Retorno de ligação — URA ({{call_protocol}})" ticket.description.content="Cliente ligou fora do horário de atendimento e pediu retorno. Protocolo: {{call_protocol}}. Origem: {{call_src}}."
-      -> f_tts_ok
-    f_tts_ok: aiTts provider="openai" model="tts-1" voice="alloy" text="Pedido registrado. Guarde o seu protocolo: {{call_protocol}}. A recepção retorna no próximo dia útil. Até logo!" resultVariableName="tts_retorno"
-      -> f_play_ok
-    f_play_ok: callPlayAudio fileId="{{tts_retorno}}"
-      -> f_fim
-    f_fim: callTerminate reason="Retorno registrado fora do horário"
-  }
-  else {
-    f_tchau: aiTts provider="openai" model="tts-1" voice="alloy" text="Obrigado por ligar para a Clínica Sorriso. Tenha um bom dia." resultVariableName="tts_tchau"
-      -> f_play_tchau
-    f_play_tchau: callPlayAudio fileId="{{tts_tchau}}"
-      -> f_fim2
-    f_fim2: callTerminate reason="Fora do horário — encerrado"
-  }
 }
 
 a_tts_bv: aiTts provider="openai" model="tts-1" voice="alloy" text="Clínica Sorriso, seja bem-vindo! Seu protocolo de atendimento é {{call_protocol}}." resultVariableName="tts_boas"
@@ -186,10 +152,35 @@ a_sem_play: callPlayAudio fileId="{{tts_sem}}"
 
 a_sem_transf: callTransfer destinationNumber="5500"
 
-t_timeout: aiTts provider="openai" model="tts-1" voice="alloy" text="O tempo de espera terminou. Por favor, ligue novamente. Até logo." resultVariableName="tts_timeout"
-  -> t_play
+f_tts: aiTts provider="openai" model="tts-1" voice="alloy" text="Olá! O atendimento da Clínica Sorriso funciona de segunda a sexta, das 8 às 18 horas. Seu protocolo é {{call_protocol}}. Se quiser que a recepção retorne a sua ligação, digite 1. Para encerrar, digite 2." resultVariableName="tts_fora"
+  -> f_play
 
-t_play: callPlayAudio fileId="{{tts_timeout}}"
-  -> t_fim
+f_play: callPlayAudio fileId="{{tts_fora}}" stopOnUserInput=true
+  -> f_wait
 
-t_fim: callTerminate reason="Timeout da URA"
+f_wait: callWaitClientReply timeout=8
+  -> f_cond
+
+f_cond: varCondition value="{{call_digits}}" {
+  case f_ret conditionValue="1" conditionOperator="=" conditionArray=[] {
+    f_js: jscode code="""
+      const digitos = String(vars.call_digits || '').split('').filter(c => c >= '0' && c <= '9').join('');
+      vars.opcao_fora = digitos ? digitos.charAt(digitos.length - 1) : '';
+    """
+      -> f_ticket
+    f_ticket: addTicket reasonId="9" resultVariableName="ticket_retorno" ticket.subject.content="Retorno de ligação — URA ({{call_protocol}})" ticket.description.content="Cliente ligou fora do horário de atendimento e pediu retorno. Protocolo: {{call_protocol}}. Origem: {{call_src}}."
+      -> f_tts_ok
+    f_tts_ok: aiTts provider="openai" model="tts-1" voice="alloy" text="Pedido registrado. Guarde o seu protocolo: {{call_protocol}}. A recepção retorna no próximo dia útil. Até logo!" resultVariableName="tts_retorno"
+      -> f_play_ok
+    f_play_ok: callPlayAudio fileId="{{tts_retorno}}"
+      -> f_fim
+    f_fim: callTerminate reason="Retorno registrado fora do horário"
+  }
+  else {
+    f_tchau: aiTts provider="openai" model="tts-1" voice="alloy" text="Obrigado por ligar para a Clínica Sorriso. Tenha um bom dia." resultVariableName="tts_tchau"
+      -> f_play_tchau
+    f_play_tchau: callPlayAudio fileId="{{tts_tchau}}"
+      -> f_fim2
+    f_fim2: callTerminate reason="Fora do horário — encerrado"
+  }
+}

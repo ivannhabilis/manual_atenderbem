@@ -358,7 +358,7 @@
   </div>
 
   <h2 id="trilha">A trilha, bloco por bloco</h2>
-  <p>São 59 elementos. A leitura abaixo segue a ordem de execução; cada bloco traz o que o elemento faz, a configuração usada e a armadilha correspondente.</p>
+  <p>São 56 elementos. A leitura abaixo segue a ordem de execução; cada bloco traz o que o elemento faz, a configuração usada e a armadilha correspondente.</p>
 
   <h3 id="entrada">1. Entrada: protocolo e horário</h3>
   <ol class="steps">
@@ -426,7 +426,7 @@ https://brasilapi.com.br/api/ddd/v1/{{ddd}}
   <ul>
     <li><strong><code>callTransfer</code></strong> recebe o número interno discável — ramal, fila, grupo ou URA. É o ponto final de todo ramo que entrega a ligação a uma pessoa.</li>
     <li><strong><code>callTerminate</code></strong> encerra com um motivo, que aparece na depuração e ajuda a separar &ldquo;cliente desligou&rdquo; de &ldquo;fluxo encerrou&rdquo;. Use motivos distintos por ramo.</li>
-    <li><strong>Saída <code>timeout</code> do cabeçalho</strong> (900 s, neste exemplo) é o teto da chamada dentro da URA: quando estoura, o fluxo cai no elemento apontado por <code>timeout -&gt;</code>, que toca uma despedida e encerra. Sem essa saída, a chamada fica presa até o limite do PABX.</li>
+    <li><strong><code>timeout</code> do cabeçalho</strong> (900 s, neste exemplo) é o teto da chamada dentro da URA: ao estourar, a ligação é encerrada pelo próprio sistema. É proteção contra chamada presa, não uma etapa do roteiro — por isso o exemplo não tem elemento de despedida no estouro.</li>
   </ul>
 
   <h2 id="variaveis">As variáveis que o fluxo cria e usa</h2>
