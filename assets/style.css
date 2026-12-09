@@ -175,6 +175,7 @@ a:hover { text-decoration: underline; }
   padding-bottom: 8px; border-bottom: 2px solid var(--roxo-claro);
 }
 .article h3 { font-size: 1.15rem; margin: 28px 0 8px; color: var(--roxo-escuro); }
+.article h4 { font-size: 1.02rem; margin: 22px 0 6px; color: var(--roxo-escuro); }
 .article p { margin: 12px 0; }
 .article ul, .article ol { margin: 12px 0; padding-left: 22px; }
 .article li { margin: 6px 0; }
@@ -456,7 +457,7 @@ table.doc tr:nth-child(even) td { background: var(--cinza-100); }
 .toc li.toc-h3 { list-style: none; margin-left: 16px; }
 
 /* âncoras de título não ficarem sob a barra fixa */
-.article h2[id], .article h3[id] { scroll-margin-top: 78px; }
+.article h2[id], .article h3[id], .article h4[id] { scroll-margin-top: 78px; }
 
 /* Responsivo */
 @media (max-width: 900px) {

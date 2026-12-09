@@ -36,9 +36,7 @@ Páginas:
 - `suporte-visual-remoto.html` — Suporte Visual Remoto
 - `suporte-operacional.html` — Playbook de Suporte Operacional
 - `pabx.html` + `pabx-*.html` — PABX Fácil / Telefonia VoIP (troncos, rotas, ramais, filas, URAs, horários, custom, CDR, CLI)
-- `pabx-simplepbx.html` — SimplePBX (Telefonia Simplificada): telefonia gerenciada dentro da plataforma (ramais, troncos, rotas, grupos de toque, gravações, Debug SIP, limites, importação/exportação e API de telefonia)
-- `pabx-simplepbx-configuracao.html` — SimplePBX: guia de configuração campo a campo (tronco WhatsApp Cloud API voz, tronco de operadora SIP, ramais WebRTC, rotas, grupos de toque, filas e URA), com capturas de tela
-- `pabx-simplepbx-api.html` — SimplePBX: API de telefonia (PABX) — provisionar e diagnosticar ramais, troncos, rotas, grupos, filas, URAs, gravação, CDR e transcrição; elemento de fluxo startCall e assistente de voz
+- `pabx-simplepbx.html` — SimplePBX (Telefonia Simplificada): capítulo único da telefonia gerenciada dentro da plataforma — desenho da chamada, trilha de configuração em 12 etapas campo a campo (Geral, ramais, troncos, rotas, grupos, filas, URA, assistente de voz, WhatsApp com voz), referência das telas, gravações, CDR, diagnóstico e a API de telefonia. As antigas páginas `pabx-simplepbx-configuracao.html` e `pabx-simplepbx-api.html` continuam no ar como redirecionamento para os anchors `#trilha` e `#api`.
 - `assets/simplepbx/` — capturas de tela do SimplePBX usadas no guia de configuração
 - `automacoes-elementos.html` — catálogo dos 153 elementos do editor de Fluxo de Automação e URA (o que fazem, campos, ramos, exemplos)
 - `automacoes-variaveis.html` — variáveis e expressões do fluxo: sintaxe, operadores, filtros e as 468 variáveis por categoria

@@ -4,8 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SimplePBX: Telefonia Simplificada — Manual Omnichannel</title>
-<meta name="description" content="SimplePBX (telefonia simplificada): o módulo de telefonia gerenciado dentro da plataforma — ramais, troncos, rotas de entrada e saída, grupos de toque, gravações, Debug SIP, limites, importação/exportação e a API de telefonia.">
+<meta name="description" content="SimplePBX (telefonia simplificada): o capítulo completo da telefonia gerenciada dentro da plataforma — desenho da chamada, trilha de configuração em 12 etapas, telas de referência, gravações, CDR, diagnóstico e a API de telefonia.">
 <link rel="stylesheet" href="assets/style.css">
+<style>
+  /* Capítulo longo: o índice em duas colunas cabe na tela e continua navegável. */
+  @media (min-width: 900px) {
+    .toc ol { columns: 2; column-gap: 34px; }
+    .toc li { break-inside: avoid; margin-bottom: 2px; }
+    .toc a { font-size: .95rem; }
+  }
+</style>
 </head>
 <body>
 
@@ -83,8 +91,6 @@
         <div class="navdropdown">
           <a href="pabx.html">PABX Fácil e Telefonia VoIP</a>
           <a class="active" href="pabx-simplepbx.html">SimplePBX (Telefonia Simplificada)</a>
-          <a href="pabx-simplepbx-configuracao.html">SimplePBX — Guia de Configuração</a>
-          <a href="pabx-simplepbx-api.html">SimplePBX — API de Telefonia (PABX)</a>
           <a href="pabx-troncos.html">Troncos SIP</a>
           <a href="pabx-rotas.html">Rotas de Entrada/Saída</a>
           <a href="pabx-ramais.html">Ramais</a>
@@ -140,12 +146,11 @@
       </div>
   </nav>
 </header>
-
 <main class="container article">
   <div class="breadcrumb"><a href="index.html">Início</a> &rsaquo; <a href="pabx.html">Telefonia (PABX)</a> &rsaquo; SimplePBX</div>
 
   <h1>SimplePBX — Telefonia Simplificada</h1>
-  <p class="subtitle">A telefonia gerenciada dentro da própria plataforma: ramais, troncos, rotas, grupos de toque, gravações e API — sem administrar um servidor Asterisk por conta própria.</p>
+  <p class="subtitle">A telefonia gerenciada dentro da própria plataforma: o desenho da chamada, a trilha de configuração em doze etapas, a referência de cada tela, o diagnóstico e a API &mdash; num capítulo só.</p>
 
   <!-- AUTO-TOC -->
   <nav class="toc" aria-label="Índice do capítulo">
@@ -154,28 +159,48 @@
       <li><a href="#o-que-e">O que é e quando usar</a></li>
       <li><a href="#menu">Onde fica no sistema</a></li>
       <li><a href="#status">Status do módulo e o aviso "Telefonia indisponível"</a></li>
-      <li><a href="#geral">Geral: gravação, limites e IPs confiáveis</a></li>
-      <li class="toc-h3"><a href="#politica-gravacao">Política de gravação padrão</a></li>
-      <li class="toc-h3"><a href="#limites">Limites (salvaguardas)</a></li>
-      <li class="toc-h3"><a href="#ips-confiaveis">IPs confiáveis</a></li>
-      <li><a href="#ramais">Ramais</a></li>
-      <li><a href="#troncos">Troncos</a></li>
-      <li><a href="#rotas">Rotas de entrada e de saída</a></li>
-      <li class="toc-h3"><a href="#rota-entrada">Rotas de entrada</a></li>
-      <li class="toc-h3"><a href="#rota-saida">Rotas de saída</a></li>
-      <li><a href="#grupos-toque">Grupos de Toque</a></li>
-      <li><a href="#ura-assistente-whatsapp">URA, assistente de voz e chamadas do WhatsApp</a></li>
-      <li class="toc-h3"><a href="#ura-duas-pecas">URA: fluxo + fila de URA</a></li>
-      <li class="toc-h3"><a href="#assistente-voz">Assistente de IA por voz</a></li>
-      <li class="toc-h3"><a href="#whatsapp-voz">Chamadas de voz do WhatsApp Cloud API</a></li>
-      <li><a href="#gravacoes">Gravações</a></li>
-      <li><a href="#cdr">Relatório de chamadas (CDR e Gravações)</a></li>
-      <li><a href="#debug-sip">Debug SIP</a></li>
-      <li><a href="#import-export">Importar, exportar e API interna</a></li>
-      <li><a href="#api-telefonia">API de telefonia</a></li>
-      <li class="toc-h3"><a href="#api-limites">Limites da API</a></li>
       <li><a href="#comparativo">SimplePBX x PABX dedicado</a></li>
-      <li><a href="#diagnostico">Diagnóstico por código de erro</a></li>
+      <li><a href="#caminho-da-chamada">O caminho de uma ligação</a></li>
+      <li class="toc-h3"><a href="#correspondencia">SimplePBX e PABX Fácil: correspondência</a></li>
+      <li><a href="#antes-de-comecar">Antes de começar</a></li>
+      <li class="toc-h3"><a href="#ordem">A ordem obrigatória de configuração</a></li>
+      <li class="toc-h3"><a href="#exemplo">O exemplo usado neste guia</a></li>
+      <li><a href="#trilha">Trilha de configuração em doze etapas</a></li>
+      <li class="toc-h3"><a href="#etapa-geral">Etapa 1 &mdash; Geral: as regras da casa</a></li>
+      <li class="toc-h3"><a href="#etapa-ramais">Etapa 2 &mdash; Ramais</a></li>
+      <li class="toc-h3"><a href="#etapa-troncos">Etapa 3 &mdash; Troncos</a></li>
+      <li class="toc-h3"><a href="#etapa-rotas-saida">Etapa 4 &mdash; Rotas de saída</a></li>
+      <li class="toc-h3"><a href="#etapa-grupos">Etapa 5 &mdash; Grupos de toque</a></li>
+      <li class="toc-h3"><a href="#etapa-filas">Etapa 6 &mdash; Filas de atendimento de voz</a></li>
+      <li class="toc-h3"><a href="#etapa-ura">Etapa 7 &mdash; URA telefônica (duas peças)</a></li>
+      <li class="toc-h3"><a href="#etapa-assistente">Etapa 8 &mdash; Assistente de IA por voz</a></li>
+      <li class="toc-h3"><a href="#etapa-conectar-assistente">Etapa 9 &mdash; Conectar o assistente à telefonia</a></li>
+      <li class="toc-h3"><a href="#etapa-rotas-entrada">Etapa 10 &mdash; Rotas de entrada</a></li>
+      <li class="toc-h3"><a href="#etapa-whatsapp">Etapa 11 &mdash; Chamadas de voz do WhatsApp</a></li>
+      <li class="toc-h3"><a href="#etapa-gravacoes">Etapa 12 &mdash; Gravações e Debug SIP</a></li>
+      <li class="toc-h3"><a href="#checklist">Conferência final</a></li>
+      <li><a href="#cdr">Relatório de chamadas (CDR)</a></li>
+      <li><a href="#import-export">Importar, exportar e API interna</a></li>
+      <li><a href="#diagnostico-geral">Diagnóstico: sintomas e códigos</a></li>
+      <li class="toc-h3"><a href="#erros-comuns">Sintomas ao configurar</a></li>
+      <li class="toc-h3"><a href="#codigos-erro">Códigos e mensagens</a></li>
+      <li><a href="#api">API de telefonia</a></li>
+      <li class="toc-h3"><a href="#api-o-que-e">O que a API cobre</a></li>
+      <li class="toc-h3"><a href="#api-operacoes">As três operações públicas</a></li>
+      <li class="toc-h3"><a href="#api-limites">Limites da API</a></li>
+      <li class="toc-h3"><a href="#api-antes-de-comecar">Antes de começar: status, versão e recursos</a></li>
+      <li class="toc-h3"><a href="#api-mapa">Mapa das entidades e identificadores</a></li>
+      <li class="toc-h3"><a href="#api-ramais">Ramais (API)</a></li>
+      <li class="toc-h3"><a href="#api-troncos">Troncos SIP (API)</a></li>
+      <li class="toc-h3"><a href="#api-rotas">Rotas de entrada e de saída (API)</a></li>
+      <li class="toc-h3"><a href="#api-grupos">Grupos de toque (API)</a></li>
+      <li class="toc-h3"><a href="#api-filas-uras">Filas de telefonia e URAs (API)</a></li>
+      <li class="toc-h3"><a href="#api-gravacao">Gravação, histórico e transcrição</a></li>
+      <li class="toc-h3"><a href="#api-diagnostico">Diagnósticos por medição</a></li>
+      <li class="toc-h3"><a href="#api-receita">Receita completa: colocar uma operadora para funcionar</a></li>
+      <li class="toc-h3"><a href="#api-startcall">Chamadas originadas por fluxo e assistente de voz</a></li>
+      <li class="toc-h3"><a href="#api-nao-alcancavel">O que não é alcançável pela API</a></li>
+      <li class="toc-h3"><a href="#api-erros">Erros da API, um a um</a></li>
       <li><a href="#boas-praticas">Boas práticas</a></li>
     </ol>
   </nav>
@@ -186,8 +211,10 @@
   </div>
 
   <div class="callout tip">
-    <strong>Configurar na prática:</strong> o passo a passo está no <a href="pabx-simplepbx-configuracao.html">Guia de Configuração do SimplePBX</a> — a trilha em <strong>12 etapas</strong> na ordem em que o sistema exige (Geral, ramais, troncos, rotas de saída, grupos, filas, URA, assistente de voz, rotas de entrada e WhatsApp), com as regras de validação, o exemplo completo e as armadilhas de cada tela.
+    <strong>Como ler este capítulo.</strong> As primeiras seções explicam o módulo e as peças da telefonia. Depois vem a <strong>trilha de configuração em doze etapas</strong>, na ordem em que o sistema exige &mdash; se você já conhece o módulo, comece por ela. No fim ficam a <strong>referência de cada tela</strong> (gravações, CDR, importação), o <strong>diagnóstico</strong> e a <strong>API de telefonia</strong>.
   </div>
+
+
 
   <h2 id="o-que-e">O que é e quando usar</h2>
   <p>Com o SimplePBX habilitado na instância, o menu <strong>Telefonia</strong> passa a aparecer e a operação de voz fica embutida no AtenderBem: os atendentes falam pelo <strong>softphone no navegador</strong>, os canais entram por <strong>troncos SIP</strong> cadastrados nas telas do sistema e as chamadas podem ser distribuídas por <strong>grupos de toque</strong> e <strong>filas de telefonia</strong>.</p>
@@ -197,6 +224,8 @@
     <li><strong>Você precisa de ramais, troncos, rotas e gravações</strong> com o mesmo padrão de tela dos demais módulos.</li>
     <li><strong>Você vai integrar por API.</strong> Origem de chamadas, histórico (CDR) e download de gravações ficam expostos na API de telefonia.</li>
   </ul>
+
+
 
   <h2 id="menu">Onde fica no sistema</h2>
   <p>O módulo aparece no menu <strong>Telefonia</strong> e reúne as seguintes telas. Duas delas não abrem página: <strong>Geral</strong> abre uma <strong>janela</strong> com as abas Geral, Limites e IPs confiáveis, e <strong>Gravações</strong> concentra cota e lista por período. As <strong>filas de voz</strong>, as <strong>URAs</strong> e os <strong>assistentes de IA</strong> não ficam neste menu &mdash; vivem em Configurações (Filas, Fluxo de Automação e URA e Assistentes), porque são recursos de todos os canais:</p>
@@ -214,6 +243,8 @@
     </tbody>
   </table></div>
 
+
+
   <h2 id="status">Status do módulo e o aviso "Telefonia indisponível"</h2>
   <p>As telas de Telefonia só operam quando o módulo está habilitado e o PABX está no ar. Quando a telefonia está desligada para a instância — ou o serviço não subiu — as telas abrem, porém com um aviso <strong>"Telefonia indisponível"</strong> no topo e as grades vazias; nenhuma chamada é processada nesse estado.</p>
   <ul>
@@ -226,195 +257,7 @@
     <strong>Não é configuração de tela.</strong> Se o aviso "Telefonia indisponível" persistir, o problema é do próprio serviço de telefonia (bootstrap/AMI) — reaplicar configurações ou reiniciar o navegador não resolve; nesse caso acione o suporte informando a mensagem exibida.
   </div>
 
-  <h2 id="geral">Geral: gravação, limites e IPs confiáveis</h2>
-  <p>A tela <strong>Telefonia › Geral</strong> concentra as decisões que valem para toda a instância.</p>
 
-  <h3 id="politica-gravacao">Política de gravação padrão</h3>
-  <p>Define o comportamento de gravação quando <strong>não há regra específica</strong> para o ramal, fila, tronco etc. A resolução final segue a cascata <code>não gravar &gt; gravar &gt; indiferente</code> — ou seja, uma regra explícita de "não gravar" sempre prevalece. As opções são:</p>
-  <ul>
-    <li><strong>Gravar por padrão</strong> — grava, salvo onde houver regra em contrário.</li>
-    <li><strong>Indiferente (sem decisão padrão)</strong> — não força gravação; vale o que cada elemento definir.</li>
-    <li><strong>Não gravar por padrão</strong> — não grava, salvo onde houver regra explícita de gravação.</li>
-  </ul>
-
-  <h3 id="limites">Limites (salvaguardas)</h3>
-  <p>São proteções para que um problema de aplicação não consuma todos os recursos do PABX (laços de <em>Originate</em>, aplicações de automação travadas etc.).</p>
-  <div class="table-wrap"><table class="doc">
-    <thead><tr><th>Campo</th><th>O que faz</th><th>Padrão sugerido</th></tr></thead>
-    <tbody>
-      <tr><td>Chamadas simultâneas máximas</td><td>Cap de chamadas concorrentes no tenant; acima do limite o sistema recusa novas chamadas.</td><td>50</td></tr>
-      <tr><td>Duração máxima por chamada (segundos)</td><td>Teto absoluto de duração de uma chamada.</td><td>14.400 (4 h)</td></tr>
-      <tr><td>Tempo máximo em automação (segundos)</td><td>Evita canais presos em aplicações de automação travadas.</td><td>900 (15 min)</td></tr>
-    </tbody>
-  </table></div>
-
-  <h3 id="ips-confiaveis">IPs confiáveis</h3>
-  <p>Endereços listados como confiáveis <strong>não são banidos</strong> por tentativas incorretas de login — útil em escritórios em que vários ramais saem pelo mesmo IP público. A lista é gerenciada na própria tela (com opção de adicionar o IP atual) e tem limite de 256 entradas.</p>
-
-  <h2 id="ramais">Ramais</h2>
-  <p>Os ramais são a ponta da telefonia: cada atendente ou telefone usa um ramal para registrar-se e falar. O softphone do sistema roda no navegador via <strong>WebRTC sobre WSS</strong>; por isso, um ramal sem transporte WSS correto não inicializa o softphone do agente ("Ramal não é WSS — softphone não será inicializado").</p>
-  <ul>
-    <li><strong>Registro SIP.</strong> A instância expõe host público e portas SIP <code>5060</code> (UDP/TCP) e <code>5061</code> (TLS) para os ramais.</li>
-    <li><strong>Senha forte obrigatória.</strong> Senhas fracas são recusadas: exige-se no mínimo <strong>12 caracteres</strong>, com maiúsculas, minúsculas e demais critérios de segurança.</li>
-    <li><strong>Ramais fixos em filas de telefonia.</strong> Uma fila de telefonia pode ter um conjunto de ramais fixos; não é possível configurá-los em fila de outro canal ("Ramais fixos só existem em filas de telefonia"), e há limite de membros por fila.</li>
-    <li><strong>Número de quatro dígitos, sem exceção.</strong> Com três ou cinco a tela não salva — a telefonia só alcança ramais de quatro dígitos. Em dúvida, use <em>Sugerir próximo livre</em>.</li>
-    <li><strong>Status do ramal:</strong> <em>Online</em> (há telefone conectado), <em>Offline</em> (nenhum) e <em>Desconhecido</em> — este último é o normal de um ramal recém-criado, não é defeito.</li>
-    <li><strong>Senha SIP:</strong> já vem forte; se digitar a sua, use 12 a 64 caracteres misturando letras, números e símbolos. A tela mostra a força e recusa sequências comuns.</li>
-    <li><strong>Usuário associado</strong> liga o ramal a uma pessoa (atendimento pelo painel e identificação nos relatórios). Para equipamentos (telefone de mesa, softphone), deixe em branco. O vínculo também pode ser feito pelo caminho inverso: Configurações › Usuários › <em>Ramal SIP › Associar</em>.</li>
-    <li><strong>Destino em caso de falha:</strong> se ligarem direto para o ramal e ninguém atender, a chamada vai para outro ramal, grupo de toque, fila ou URA — ou é encerrada.</li>
-    <li><strong>&ldquo;Nunca gravar&rdquo; não é absoluto:</strong> se a chamada vier de uma fila ou grupo que grava, ela é gravada mesmo assim.</li>
-    <li><strong>Exclusão protegida:</strong> o sistema pede a palavra de segurança, que é o próprio número do ramal. Ramal que é destino de rota ou membro de fila/grupo não pode ser excluído antes de sair dessas listas.</li>
-  </ul>
-
-  <h2 id="troncos">Troncos</h2>
-  <p>Os troncos conectam a instância às operadoras e canais de voz. A grade mostra, por tronco:</p>
-  <div class="table-wrap"><table class="doc">
-    <thead><tr><th>Coluna</th><th>Descrição</th></tr></thead>
-    <tbody>
-      <tr><td>Nome</td><td>Identificação do tronco na instância.</td></tr>
-      <tr><td>Tipo</td><td>Modalidade do tronco.</td></tr>
-      <tr><td>Host</td><td>Endereço de destino/registro do tronco.</td></tr>
-      <tr><td>Status</td><td>Situação atual da conexão do tronco.</td></tr>
-    </tbody>
-  </table></div>
-  <ul>
-    <li><strong>Tipo = Manual</strong> nos troncos cadastrados por você. O status <strong>&ldquo;Desconhecido&rdquo; é esperado</strong> nessa coluna: ela não diz se a linha da operadora funciona — só uma ligação de teste diz.</li>
-    <li><strong>O nome do tronco é imutável.</strong> Aceita apenas minúsculas, números, hífen e underline; o sistema avisa e sugere a forma correta na hora do cadastro.</li>
-    <li><strong>O usuário do tronco é único em todo o PABX.</strong> Como a central é compartilhada, dois clientes não podem usar o mesmo — recusa desse tipo se resolve com o suporte.</li>
-    <li><strong>Tronco usado por rota de saída não é excluído</strong> (o aviso pode falar em &ldquo;número em uso&rdquo;): remova a rota primeiro. A confirmação da exclusão pede o nome do tronco.</li>
-    <li><strong>Tronco do WhatsApp:</strong> no fluxo normal não se cadastra à mão — nasce com a habilitação de voz na fila do canal, com o nome <code>wacall</code> seguido do código da fila, e não usa registro.</li>
-  </ul>
-
-  <h2 id="rotas">Rotas de entrada e de saída</h2>
-  <p>As rotas decidem para onde vão as chamadas que chegam e por onde saem as que partem.</p>
-  <h3 id="rota-entrada">Rotas de entrada</h3>
-  <div class="table-wrap"><table class="doc">
-    <thead><tr><th>Coluna</th><th>Descrição</th></tr></thead>
-    <tbody>
-      <tr><td>Prioridade</td><td>Ordem de avaliação das regras.</td></tr>
-      <tr><td>DID</td><td>Número de entrada que a rota atende.</td></tr>
-      <tr><td>Descrição</td><td>Rótulo da regra.</td></tr>
-      <tr><td>Destino</td><td>Para onde a chamada é encaminhada (ramal, grupo de toque, fila, automação/URA).</td></tr>
-      <tr><td>Estado</td><td>Ativa ou inativa.</td></tr>
-    </tbody>
-  </table></div>
-  <h3 id="rota-saida">Rotas de saída</h3>
-  <div class="table-wrap"><table class="doc">
-    <thead><tr><th>Coluna</th><th>Descrição</th></tr></thead>
-    <tbody>
-      <tr><td>Prioridade</td><td>Ordem de avaliação das regras.</td></tr>
-      <tr><td>Descrição</td><td>Rótulo da regra.</td></tr>
-      <tr><td>Padrão</td><td>Padrão de discagem que casa com a rota.</td></tr>
-      <tr><td>Tronco</td><td>Tronco usado na saída.</td></tr>
-      <tr><td>Tag</td><td>Etiqueta do tronco/rota, usada também pela API de telefonia.</td></tr>
-      <tr><td>Estado</td><td>Ativa ou inativa.</td></tr>
-    </tbody>
-  </table></div>
-  <div class="callout warn">
-    <strong>Regras que a tela cobra.</strong> (1) O <strong>padrão de discagem começa sempre com <code>_</code></strong>; <code>X</code> vale qualquer dígito e <code>[1-9]</code> limita a faixa. (2) <strong>Padrão com curinga precisa exigir ao menos quatro dígitos</strong> — <code>_X.</code> é recusado. (3) O <strong>DID não muda depois de salvo</strong> e aceita só números. (4) Desmarcar <strong>Rota ativa</strong> não desliga nada: para parar de receber ou de sair, exclua a rota. (5) Editar destino ou filtro <strong>recria a rota</strong>; se aparecer aviso de rota perdida, cadastre de novo. (6) Cada rota de saída usa <strong>um único tronco</strong>, sem desvio automático.
-  </div>
-
-  <h2 id="grupos-toque">Grupos de Toque</h2>
-  <p>Um grupo de toque chama vários ramais ao mesmo tempo (ou em sequência, conforme a estratégia) — útil para setores que atendem em conjunto.</p>
-  <div class="table-wrap"><table class="doc">
-    <thead><tr><th>Coluna</th><th>Descrição</th></tr></thead>
-    <tbody>
-      <tr><td>Número</td><td>Ramal/número do grupo.</td></tr>
-      <tr><td>Nome</td><td>Identificação do grupo.</td></tr>
-      <tr><td>Estratégia</td><td>Forma de distribuição do toque entre os membros.</td></tr>
-      <tr><td>Membros</td><td>Ramais que participam do grupo.</td></tr>
-    </tbody>
-  </table></div>
-  <ul>
-    <li><strong>Número de 3 a 8 dígitos</strong>, dividindo o mesmo espaço de ramais, filas e URAs — não pode colidir com nenhum deles.</li>
-    <li><strong>Tempo de toque de 5 a 600 segundos.</strong> No <em>Sequencial</em> e na <em>Memória</em> o tempo vale <strong>por ramal</strong>: três ramais com 20 s podem levar até um minuto para o grupo desistir.</li>
-    <li><strong>Ordem de toque</strong> só tem efeito no Sequencial e na Memória. No <em>Tocar em todos</em>, quem atender primeiro fica com a ligação.</li>
-    <li><strong>Dentro do grupo vale o destino do grupo</strong>, não o do ramal. O padrão é <em>Encerrar</em> — escolha sempre para onde a chamada deve ir.</li>
-    <li><strong>A política de gravação deste cadastro já vem em Sempre gravar</strong>, diferente de outras telas que seguem a regra geral.</li>
-  </ul>
-
-  <h2 id="ura-assistente-whatsapp">URA, assistente de voz e chamadas do WhatsApp</h2>
-  <p>Três recursos de voz não ficam no menu Telefonia, mas são eles que dão o atendimento automatizado. O passo a passo de cada um está no <a href="pabx-simplepbx-configuracao.html#etapa-ura">Guia de Configuração</a>.</p>
-
-  <h3 id="ura-duas-pecas">URA: fluxo + fila de URA</h3>
-  <p>A URA é feita de <strong>duas peças</strong> e as duas são obrigatórias: o <strong>fluxo</strong> (o roteiro visual, em Configurações › Automação › Fluxo de Automação e URA, do tipo <em>Ura avançada</em>) e a <strong>fila de URA</strong> (Configurações › Filas, tipo <em>Telefonia (URA)</em>), que dá ao roteiro um <strong>número de discagem</strong> de 3 a 8 dígitos e precisa estar com <strong>Habilitar Servidor</strong> ligado. Fluxo sozinho não atende ninguém.</p>
-
-  <h3 id="assistente-voz">Assistente de IA por voz</h3>
-  <p>A recepcionista virtual precisa de quatro peças: <strong>voz</strong> (modelo Realtime que escuta e fala), <strong>memória</strong> (contexto inicial e base de conhecimento), <strong>saída</strong> (elementos ligados a <em>Encerrado</em> e <em>Transferido</em>) e <strong>tempo máximo</strong> de conversa. Ele é criado em Configurações › <strong>Assistentes</strong> e só atende <strong>dentro de uma URA</strong>, pelo elemento <em>Assistente</em>. Duas armadilhas: a aba <em>Testar</em> é chat de texto e <strong>não testa a voz</strong>; e sem chave de IA válida em Configurações › Geral › aba <strong>IA</strong> ele atende mudo.</p>
-
-  <h3 id="whatsapp-voz">Chamadas de voz do WhatsApp Cloud API</h3>
-  <p>Na fila do canal (<em>Tipo = WA Cloud API</em>, aba Conexão) o botão <strong>Configurar telefonia</strong> habilita as chamadas na Meta e o sistema <strong>cria sozinho o tronco <code>wacall</code> e a rota de entrada</strong>, levando a chamada ao destino escolhido (ramal, fila, grupo, URA ou desligar). É <strong>mão única</strong>: o sistema recebe as ligações do WhatsApp, não liga para o cliente por lá. O aviso verde de sucesso não prova a criação das duas peças — confira sempre Troncos e Rotas de Entrada.</p>
-
-  <h2 id="gravacoes">Gravações</h2>
-  <p>A tela <strong>Telefonia › Gravações</strong> permite ouvir e baixar as gravações por período e por origem/destino.</p>
-  <div class="table-wrap"><table class="doc">
-    <thead><tr><th>Coluna</th><th>Descrição</th></tr></thead>
-    <tbody>
-      <tr><td>Data</td><td>Data/hora da chamada.</td></tr>
-      <tr><td>Origem</td><td>Ramal ou número que originou.</td></tr>
-      <tr><td>Destino</td><td>Ramal ou número de destino.</td></tr>
-      <tr><td>Duração</td><td>Tempo da chamada.</td></tr>
-      <tr><td>Disposition</td><td>Desfecho da ligação (atendida, ocupada, sem resposta etc.).</td></tr>
-      <tr><td>Áudio</td><td>Player para ouvir e botão de download.</td></tr>
-    </tbody>
-  </table></div>
-  <ul>
-    <li><strong>Cota de armazenamento.</strong> As gravações ocupam uma cota de espaço contratada na telefonia simplificada (quota total + eventual extra). Quando a cota se aproxima do limite, o sistema faz uma <strong>limpeza automática</strong> das gravações mais antigas.</li>
-    <li><strong>Retenção por espaço, não por prazo fixo.</strong> Uma gravação antiga pode deixar de existir quando o espaço acaba — não há um prazo fixo de guarda.</li>
-    <li><strong>Formato.</strong> Na telefonia simplificada o download da gravação vem em <strong>OGG</strong> (no PABX dedicado, em MP3).</li>
-    <li><strong>Transcrição automática.</strong> O sistema transcreve chamadas automaticamente <em>quando o agente atende pelo aplicativo desktop</em>; ligações atendidas por outro meio (softphone externo, telefone físico) ou conduzidas só por IA não são transcritas automaticamente — nesses casos, baixe a gravação e transcreva fora do sistema.</li>
-  </ul>
-
-  <h2 id="cdr">Relatório de chamadas (CDR e Gravações)</h2>
-  <p>Além da tela de gravações, o relatório <strong>Relatórios › CDR e Gravações</strong> consolida as ligações com filtros de número, protocolo, resultado e período.</p>
-  <ul>
-    <li><strong>Atendidas x abandonadas.</strong> Para ver só as atendidas, selecione <em>Atendidas</em> no filtro <em>Resultado</em>. O relatório de abandonadas conta os abandonos da <em>fila</em> (registrados pelo sistema), enquanto o CDR lista os registros brutos de chamada do PABX — por isso os totais podem divergir mesmo no mesmo período, e isso não é necessariamente erro.</li>
-    <li><strong>Limite por consulta.</strong> A busca do CDR tem um teto de linhas por consulta (da ordem de 5.000 chamadas). Em períodos de muito volume, reduza o intervalo (por semana, por exemplo) em vez de pedir o mês inteiro.</li>
-    <li><strong>Sem acesso direto ao banco.</strong> Não há acesso ao banco de dados do PABX para consultas externas; a integração é feita pela API de telefonia.</li>
-  </ul>
-
-  <h2 id="debug-sip">Debug SIP</h2>
-  <p>O <strong>Debug SIP</strong> captura o tráfego SIP para investigar problemas de registro e de chamada.</p>
-  <div class="table-wrap"><table class="doc">
-    <thead><tr><th>Coluna</th><th>Descrição</th></tr></thead>
-    <tbody>
-      <tr><td>Tipo</td><td>Natureza da captura.</td></tr>
-      <tr><td>Ramal</td><td>Ramal envolvido.</td></tr>
-      <tr><td>Identificador</td><td>Identificador da captura/chamada.</td></tr>
-      <tr><td>Duração (segundos)</td><td>Tempo de captura.</td></tr>
-    </tbody>
-  </table></div>
-  <p>A tela oferece <strong>Iniciar captura</strong> e <strong>Exportar JSON</strong> do resultado. Há limite de sessões de debug simultâneas.</p>
-
-  <h2 id="import-export">Importar, exportar e API interna</h2>
-  <p>As telas de Ramais, Troncos, Rotas de Entrada/Saída e Grupos de Toque trazem os botões <strong>Importar/Exportar</strong>, que trabalham com arquivos CSV e usam a <strong>chave de API global</strong> da instância.</p>
-  <ul>
-    <li><strong>Exportação em CSV</strong> por recurso, e importação a partir de arquivo.</li>
-    <li><strong>Limite de volume.</strong> As operações de importação/exportação têm limite de <strong>1.000 linhas</strong> por operação ("Volume excedido (limite 1000 linhas)").</li>
-    <li><strong>Coluna protegida.</strong> A importação recusa colunas que começam com <code>tenant</code> ("Coluna 'tenant*' proibida em import") — esse campo é gerenciado pelo sistema.</li>
-    <li><strong>Exportação sensível.</strong> Há uma exportação específica para dados sensíveis (por exemplo, credenciais), tratada à parte.</li>
-  </ul>
-
-  <h2 id="api-telefonia">API de telefonia</h2>
-  <p>A API pública do sistema expõe três operações de telefonia, que funcionam tanto na telefonia simplificada quanto em instâncias ligadas a um PABX dedicado. Todas usam a <strong>chave de API global</strong> da instância (a chave de uma fila não é aceita) e se conectam pelo identificador da chamada, o <code>linkedid</code>.</p>
-  <div class="table-wrap"><table class="doc">
-    <thead><tr><th>Operação</th><th>O que faz</th></tr></thead>
-    <tbody>
-      <tr><td><code>simplepbxOriginate</code> (POST)</td><td>Origina uma chamada: informe o ramal em <code>from</code> e o destino em <code>to</code> (o <code>+</code> do país é removido). O ramal toca primeiro; ao atender, o sistema disca o destino. A resposta traz o <code>linkedid</code>.</td></tr>
-      <tr><td><code>simplepbxCalls</code></td><td>Consulta o histórico (CDR) por período (<code>from</code>/<code>to</code> em AAAA-MM-DD) com paginação. Uma mesma ligação pode ter várias linhas (uma por trecho), todas com o mesmo <code>linkedid</code>; o campo <code>hasRecording</code> indica se há gravação.</td></tr>
-      <tr><td><code>simplepbxRecordingDownload</code></td><td>Baixa a gravação de uma chamada pelo <code>linkedid</code>. O arquivo vem como anexo (OGG na telefonia simplificada).</td></tr>
-    </tbody>
-  </table></div>
-  <h3 id="api-limites">Limites da API</h3>
-  <ul>
-    <li><strong>Histórico:</strong> janela máxima de <strong>31 dias</strong> por consulta e até <strong>500 linhas por página</strong> (100 por padrão). Os limites do dia são interpretados em <strong>UTC</strong>: no horário de Brasília, o dia consultado vai das 21h do dia anterior às 20h59 — amplie a janela em um dia se precisar cobrir o dia local inteiro.</li>
-    <li><strong>Gravações:</strong> até <strong>60 downloads por minuto</strong> e <strong>10 ao mesmo tempo</strong>.</li>
-    <li><strong>Na telefonia simplificada:</strong> o <code>callerId</code> precisa ser um dos números autorizados da conta, e o <code>trunkTag</code> escolhe a rota de saída por etiqueta.</li>
-    <li><strong>No PABX dedicado:</strong> os campos <code>trunkTag</code> e <code>callerId</code> são recusados; o destino aceita somente dígitos; limite de 60 chamadas originadas por minuto.</li>
-  </ul>
-  <div class="callout tip">
-    <strong>A API não empurra dados sozinha.</strong> Ela entrega o histórico e as gravações quando o seu sistema pede. A rotina que consulta periodicamente e grava na sua base (BI, data warehouse) fica do seu lado.
-  </div>
 
   <h2 id="comparativo">SimplePBX x PABX dedicado</h2>
   <div class="table-wrap"><table class="doc">
@@ -429,7 +272,1034 @@
     </tbody>
   </table></div>
 
-  <h2 id="diagnostico">Diagnóstico por código de erro</h2>
+
+
+  <h2 id="caminho-da-chamada">O caminho de uma ligação</h2>
+  <p>Entender o desenho evita a maior parte dos erros de cadastro. Na entrada, a operadora entrega a chamada ao PABX pelo <strong>tronco</strong>; a <strong>rota de entrada</strong> lê o número discado (o DID) e escolhe o destino; o destino atende.</p>
+
+  <figure class="figure">
+    <svg viewBox="0 0 900 470" role="img" aria-labelledby="inTitle inDesc" style="width:100%;height:auto;display:block;padding:10px;">
+      <title id="inTitle">Caminho de uma ligação recebida no SimplePBX</title>
+      <desc id="inDesc">O cliente disca o número da empresa; a operadora entrega a chamada pelo tronco; a rota de entrada lê o DID e encaminha para um ramal, grupo de toque, fila, URA ou assistente de IA; um atendente atende pelo webphone do painel.</desc>
+      <defs>
+        <marker id="seta-in" markerWidth="10" markerHeight="10" refX="8.5" refY="3" orient="auto" markerUnits="strokeWidth">
+          <path d="M0,0 L8.5,3 L0,6 z" fill="#6b7280"/>
+        </marker>
+        <style>
+          .bx{fill:#ffffff;stroke:#6c3fb5;stroke-width:1.6}
+          .bx-plataforma{fill:#f1ebfa;stroke:#6c3fb5;stroke-width:1.8}
+          .bx-excecao{fill:#f3f4f6;stroke:#9ca3af;stroke-width:1.6}
+          .t{fill:#1f2430;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:14px;font-weight:700;text-anchor:middle}
+          .s{fill:#6b7280;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:11.5px;text-anchor:middle}
+          .lb{fill:#4a2a82;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:11px;font-weight:700;text-anchor:middle}
+          .ar{fill:none;stroke:#6b7280;stroke-width:1.8;marker-end:url(#seta-in)}
+        </style>
+      </defs>
+
+      <rect class="bx" x="250" y="14" width="400" height="52" rx="8"/>
+      <text class="t" x="450" y="36">CLIENTE DISCA O NÚMERO</text>
+      <text class="s" x="450" y="55">fixo, celular ou botão de telefone do WhatsApp</text>
+
+      <rect class="bx" x="250" y="106" width="400" height="52" rx="8"/>
+      <text class="t" x="450" y="128">OPERADORA</text>
+      <text class="s" x="450" y="147">entrega a chamada pela linha contratada</text>
+
+      <rect class="bx-plataforma" x="250" y="198" width="400" height="52" rx="8"/>
+      <text class="t" x="450" y="220">TRONCO</text>
+      <text class="s" x="450" y="239">o cabo que entra no prédio — operadora SIP ou WhatsApp</text>
+
+      <rect class="bx-plataforma" x="240" y="290" width="420" height="52" rx="8"/>
+      <text class="t" x="450" y="312">ROTA DE ENTRADA (DID)</text>
+      <text class="s" x="450" y="331">lê o número discado e consulta a lista de destinos</text>
+
+      <rect class="bx" x="18" y="392" width="150" height="56" rx="8"/>
+      <text class="t" x="93" y="415">RAMAL</text>
+      <text class="s" x="93" y="433">4 dígitos</text>
+
+      <rect class="bx" x="182" y="392" width="150" height="56" rx="8"/>
+      <text class="t" x="257" y="415">GRUPO DE TOQUE</text>
+      <text class="s" x="257" y="433">vários telefones</text>
+
+      <rect class="bx" x="346" y="392" width="150" height="56" rx="8"/>
+      <text class="t" x="421" y="415">FILA</text>
+      <text class="s" x="421" y="433">espera + música</text>
+
+      <rect class="bx" x="510" y="392" width="150" height="56" rx="8"/>
+      <text class="t" x="585" y="415">URA</text>
+      <text class="s" x="585" y="433">menu de voz</text>
+
+      <rect class="bx-excecao" x="674" y="392" width="208" height="56" rx="8"/>
+      <text class="t" x="778" y="409">ASSISTENTE DE IA</text>
+      <text class="s" x="778" y="425">entra por dentro da URA</text>
+      <text class="s" x="778" y="440">ou Desligar: bloqueia o número</text>
+
+      <path class="ar" d="M450,66 L450,106"/>
+      <path class="ar" d="M450,158 L450,198"/>
+      <path class="ar" d="M450,250 L450,290"/>
+      <path class="ar" d="M430,342 L93,392"/>
+      <path class="ar" d="M438,342 L257,392"/>
+      <path class="ar" d="M450,342 L421,392"/>
+      <path class="ar" d="M462,342 L585,392"/>
+      <path class="ar" d="M478,342 L778,392"/>
+    </svg>
+    <figcaption>Entrada: tronco &rarr; rota de entrada (DID) &rarr; um dos cinco destinos. A rota de entrada <strong>não conhece horário</strong>; o fora do expediente se resolve dentro da URA.</figcaption>
+  </figure>
+
+  <figure class="figure">
+    <svg viewBox="0 0 900 175" role="img" aria-labelledby="outTitle outDesc" style="width:100%;height:auto;display:block;padding:10px;">
+      <title id="outTitle">Caminho de uma ligação originada</title>
+      <desc id="outDesc">O atendente disca no ramal; a rota de saída compara o número com os padrões de discagem; o tronco leva a chamada à operadora; a chamada que veio de fora nunca sai de novo.</desc>
+      <defs>
+        <marker id="seta-out" markerWidth="10" markerHeight="10" refX="8.5" refY="3" orient="auto" markerUnits="strokeWidth">
+          <path d="M0,0 L8.5,3 L0,6 z" fill="#6b7280"/>
+        </marker>
+        <style>
+          .bx{fill:#ffffff;stroke:#6c3fb5;stroke-width:1.6}
+          .bx-plataforma{fill:#f1ebfa;stroke:#6c3fb5;stroke-width:1.8}
+          .t{fill:#1f2430;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:14px;font-weight:700;text-anchor:middle}
+          .s{fill:#6b7280;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:11.5px;text-anchor:middle}
+          .ar{fill:none;stroke:#6b7280;stroke-width:1.8;marker-end:url(#seta-out)}
+        </style>
+      </defs>
+      <rect class="bx" x="10" y="58" width="180" height="60" rx="8"/>
+      <text class="t" x="100" y="84">RAMAL DISCA</text>
+      <text class="s" x="100" y="102">ex.: 11 91234-5678</text>
+
+      <rect class="bx-plataforma" x="230" y="58" width="220" height="60" rx="8"/>
+      <text class="t" x="340" y="84">ROTA DE SAÍDA</text>
+      <text class="s" x="340" y="102">padrão de discagem</text>
+
+      <rect class="bx-plataforma" x="490" y="58" width="180" height="60" rx="8"/>
+      <text class="t" x="580" y="84">TRONCO</text>
+      <text class="s" x="580" y="102">operadora_exemplo</text>
+
+      <rect class="bx" x="710" y="58" width="180" height="60" rx="8"/>
+      <text class="t" x="800" y="84">OPERADORA</text>
+      <text class="s" x="800" y="102">completa a chamada</text>
+
+      <path class="ar" d="M190,88 L230,88"/>
+      <path class="ar" d="M450,88 L490,88"/>
+      <path class="ar" d="M670,88 L710,88"/>
+      <text class="s" x="450" y="150">Só ligação discada por um ramal sai. Chamada que veio de fora é barrada — ninguém paga tarifa por engano.</text>
+    </svg>
+    <figcaption>Saída: ramal &rarr; rota de saída (padrão de discagem) &rarr; tronco. Cada rota usa um único tronco &mdash; não existe desvio automático.</figcaption>
+  </figure>
+
+  <div class="table-wrap"><table class="doc">
+    <thead><tr><th>Peça</th><th>No prédio</th><th>Função no PABX</th></tr></thead>
+    <tbody>
+      <tr><td>Tronco</td><td>O cabo que entra pela portaria</td><td>Conecta o PABX à operadora; por ele as chamadas entram e saem</td></tr>
+      <tr><td>Rota de entrada</td><td>A recepcionista do térreo</td><td>Lê o DID e decide o destino (sem horário)</td></tr>
+      <tr><td>Ramal</td><td>A mesa de cada pessoa</td><td>Telefone de 4 dígitos atendido por uma pessoa</td></tr>
+      <tr><td>Grupo de toque</td><td>A campainha coletiva da sala</td><td>Uma ligação, vários ramais tocando</td></tr>
+      <tr><td>Fila</td><td>A sala de espera do andar</td><td>Espera com música e distribuição por regra; o atendente entra e sai pelo painel</td></tr>
+      <tr><td>URA</td><td>A recepcionista eletrônica</td><td>Menu de voz que encaminha pela tecla digitada</td></tr>
+      <tr><td>Assistente de IA</td><td>A recepcionista virtual</td><td>Conversa por voz em tempo real; mora dentro da URA</td></tr>
+      <tr><td>Rota de saída</td><td>O porteiro da cancela</td><td>Escolhe por qual tronco a ligação sai</td></tr>
+    </tbody>
+  </table></div>
+
+  
+
+
+
+  <h3 id="correspondencia">SimplePBX e PABX Fácil: correspondência</h3>
+  <p>Quem vem do servidor Asterisk/FreePBX encontra os mesmos conceitos com outro nome:</p>
+  <div class="table-wrap"><table class="doc">
+    <thead><tr><th>No PABX Fácil (Asterisk/FreePBX)</th><th>No SimplePBX</th></tr></thead>
+    <tbody>
+      <tr><td>Trunk PJSIP (Settings &gt; Trunks)</td><td>Telefonia &rsaquo; <strong>Troncos</strong></td></tr>
+      <tr><td>Extension (Applications &gt; Extensions)</td><td>Telefonia &rsaquo; <strong>Ramais</strong></td></tr>
+      <tr><td>Inbound Route</td><td>Telefonia &rsaquo; <strong>Rotas de Entrada</strong></td></tr>
+      <tr><td>Outbound Route + Dial Patterns</td><td>Telefonia &rsaquo; <strong>Rotas de Saída</strong> (Padrão de discagem)</td></tr>
+      <tr><td>Ring Group</td><td>Telefonia &rsaquo; <strong>Grupos de Toque</strong></td></tr>
+      <tr><td>Queue</td><td><strong>Fila de atendimento</strong> do sistema, tipo <em>Telefonia</em>, recebida pelo destino &ldquo;Fila&rdquo;</td></tr>
+      <tr><td>IVR / Announcement</td><td><strong>Fluxo de Automação e URA</strong> + <strong>fila de URA</strong> (número de discagem), recebida pelo destino &ldquo;URA&rdquo;</td></tr>
+      <tr><td>Custom Destination / ARI Bridge</td><td>Elementos de <strong>automação/URA</strong> (não há equivalente direto)</td></tr>
+      <tr><td>SIP Settings (TLS, Codecs, SRTP)</td><td><strong>Visão avançada</strong> do tronco + Codecs habilitados</td></tr>
+      <tr><td>CDR (Reports &gt; CDR Reports)</td><td>Telefonia &rsaquo; <strong>Gravações</strong> + Relatórios &rsaquo; CDR e Gravações</td></tr>
+      <tr><td>Console/CLI do Asterisk</td><td>Telefonia &rsaquo; <strong>Debug SIP</strong></td></tr>
+    </tbody>
+  </table></div>
+
+
+
+  <h2 id="antes-de-comecar">Antes de começar</h2>
+  <ul>
+    <li><strong>Perfil administrador.</strong> As telas de telefonia, os grupos de toque, as rotas de entrada e a habilitação de voz no WhatsApp só aparecem por completo para o administrador. O supervisor faz parte das etapas e não conclui a habilitação do WhatsApp.</li>
+    <li><strong>Módulo habilitado.</strong> Com a telefonia simplificada ativa, o menu <strong>Telefonia</strong> aparece com: Geral, Ramais, Troncos, Rotas de Entrada, Rotas de Saída, Grupos de Toque, Gravações e Debug SIP.</li>
+    <li><strong>Se aparecer &ldquo;Telefonia indisponível&rdquo;,</strong> pare: é falha do serviço de telefonia (bootstrap/AMI), não de cadastro. Reaplicar configuração ou recarregar a tela não resolve &mdash; acione o suporte.</li>
+    <li><strong>Dados da operadora em mãos.</strong> Endereço do servidor SIP, usuário, senha e o número que deve aparecer como bina. Sem isso não há tronco de operadora.</li>
+    <li><strong>Chave de IA</strong> (só se houver assistente de voz): <strong>Configurações &rsaquo; Geral &rsaquo; aba IA</strong> &mdash; OpenAI para modelos GPT, Google AI Studio para Gemini. Use <strong>Testar chave</strong> antes de qualquer diagnóstico.</li>
+    <li><strong>Chave de API global.</strong> Importar/exportar cadastros e usar a API de telefonia exigem a chave de API global da instância.</li>
+    <li><strong>Nada de servidor.</strong> O PABX é compartilhado na nuvem e cada empresa enxerga somente os seus cadastros. O que você configura aqui é a sua parte do prédio.</li>
+  </ul>
+
+  <h3 id="ordem">A ordem obrigatória de configuração</h3>
+  <ol class="steps">
+    <li><strong>Geral</strong> &mdash; idioma, política de gravação, limites e IPs confiáveis.</li>
+    <li><strong>Ramais</strong> &mdash; as mesas de cada pessoa (número de quatro dígitos).</li>
+    <li><strong>Troncos</strong> &mdash; a linha que liga o PABX à operadora.</li>
+    <li><strong>Rotas de Saída</strong> &mdash; quais números saem por qual tronco.</li>
+    <li><strong>Grupos de Toque</strong> &mdash; campainha coletiva de uma sala.</li>
+    <li><strong>Filas</strong> &mdash; a sala de espera organizada (tipo Telefonia).</li>
+    <li><strong>URA e assistente de voz</strong> &mdash; o menu de voz e a recepcionista virtual (é a URA que dá número ao assistente).</li>
+    <li><strong>Rotas de Entrada</strong> &mdash; por último: o DID aponta para o que já existe.</li>
+  </ol>
+  <p>O WhatsApp com voz entra depois, na própria fila do canal &mdash; ali o sistema cria tronco e rota sozinho (Etapa 11).</p>
+
+  <h3 id="exemplo">O exemplo usado neste guia</h3>
+  <p>Números e nomes da clínica fictícia que percorre as doze etapas:</p>
+  <div class="table-wrap"><table class="doc">
+    <thead><tr><th>Peça</th><th>Nome / número</th><th>Papel</th></tr></thead>
+    <tbody>
+      <tr><td>Ramal</td><td><code>1010</code> Recepção 1</td><td>Webphone embutido (navegador), usuária Ana</td></tr>
+      <tr><td>Ramal</td><td><code>1011</code> Recepção 2</td><td>Aparelho externo, sem usuário associado</td></tr>
+      <tr><td>Grupo de toque</td><td><code>5000</code> Recepção</td><td>Toca no 1010 e no 1011; se ninguém atender, vai para a fila</td></tr>
+      <tr><td>Fila de voz</td><td><code>4001</code> Agendamentos</td><td>Transborda para o ramal 1011 após 120 s</td></tr>
+      <tr><td>Fila de voz</td><td><code>4002</code> Financeiro</td><td>Fila com os padrões de fábrica</td></tr>
+      <tr><td>URA</td><td><code>6100</code> Boas-vindas</td><td>Menu 1/2/3 &rarr; 4001, 4002 e 5000</td></tr>
+      <tr><td>Assistente de IA</td><td>Sofia &mdash; Clínica Vida Plena</td><td>Recepcionista virtual por voz</td></tr>
+      <tr><td>URA do assistente</td><td><code>6200</code> URA Sofia</td><td>Fila de URA que entrega a chamada à Sofia</td></tr>
+      <tr><td>Tronco</td><td><code>operadora_exemplo</code></td><td>Linha SIP da operadora, bina 1140001000</td></tr>
+      <tr><td>Rota de entrada</td><td>DID <code>1140001000</code></td><td>Número principal &rarr; URA 6100</td></tr>
+    </tbody>
+  </table></div>
+
+
+
+  <h2 id="trilha">Trilha de configuração em doze etapas</h2>
+  <p>A ordem não é sugestão: cada peça só aceita apontar para algo que já existe. A tela confirma &ldquo;salvo&rdquo; mesmo quando a central recusa o cadastro, então siga a sequência e confira cada etapa na lista correspondente antes de seguir. O exemplo é uma clínica fictícia &mdash; troque os números pelos da sua operação e mantenha a ordem.</p>
+
+
+  <h3 id="etapa-geral">Etapa 1 &mdash; Geral: as regras da casa</h3>
+  <p><span class="badge">Vídeo 01 · Conceitos e Geral</span></p>
+  <p><strong>Configurações &rsaquo; Telefonia &rsaquo; Geral.</strong> Atenção: esta tela <strong>não abre página, abre uma janela</strong>. No alto o sistema mostra a qual empresa as regras pertencem; abaixo ficam três abas: <strong>Geral</strong>, <strong>Limites</strong> e <strong>IPs confiáveis</strong>. Essas regras valem para todo o PABX da empresa &mdash; não pertencem a uma peça só.</p>
+
+  <h4 id="geral-aba-geral">Aba Geral: idioma e política de gravação</h4>
+  <div class="table-wrap"><table class="doc">
+    <thead><tr><th>Campo</th><th>O que controla</th></tr></thead>
+    <tbody>
+      <tr><td>Idioma padrão dos prompts</td><td>Idioma da voz das frases automáticas do PABX (ocupado, caixa postal). Três opções: português, inglês e espanhol. Vale para <strong>todos</strong> os ramais.</td></tr>
+      <tr><td>Política padrão de gravação</td><td>Aplicada quando o ramal, a fila ou o tronco não têm regra própria: <strong>gravar todas as chamadas</strong>, <strong>indiferente</strong> (deixa a decisão para as outras regras) ou <strong>não gravar por padrão</strong>. Em conflito, <strong>não gravar pesa mais</strong>.</td></tr>
+    </tbody>
+  </table></div>
+  <p>O botão <strong>Salvar idioma e gravação</strong> acende quando algo muda. Cada aba salva sozinha: o botão de uma aba não grava o que você mexeu nas outras.</p>
+  <figure class="figure">
+    <img src="assets/simplepbx/telefonia-geral.jpg" alt="Janela Configurações gerais de telefonia, aba Geral, com idioma padrão dos prompts e política padrão de gravação">
+    <figcaption>Telefonia &rsaquo; Geral abre uma <strong>janela</strong>, não uma página: no topo as três abas e, na aba Geral, o <em>Idioma padrão dos prompts</em> e a <em>Política padrão de gravação</em>, com o botão <em>Salvar idioma e gravação</em> no rodapé.</figcaption>
+  </figure>
+
+
+  <h4 id="geral-limites">Aba Limites: salvaguardas</h4>
+  <p>Impedem que um problema de aplicação consuma todos os recursos da central. Passe o mouse sobre o campo para ler a explicação e o valor sugerido.</p>
+  <div class="table-wrap"><table class="doc">
+    <thead><tr><th>Campo</th><th>O que faz</th></tr></thead>
+    <tbody>
+      <tr><td>Chamadas simultâneas máximas</td><td>Quantas ligações a empresa pode ter ao mesmo tempo; acima disso o PABX recusa a nova. O sistema <strong>recalcula esse número a cada ramal criado ou removido</strong> &mdash; um valor digitado à mão vale só até a próxima mudança de ramais.</td></tr>
+      <tr><td>Duração máxima por chamada (s)</td><td>Derruba qualquer ligação que passe do tempo &mdash; proteção contra chamadas presas.</td></tr>
+      <tr><td>Tempo máximo em automação (s)</td><td>Limita quanto tempo uma ligação pode ficar dentro de uma URA.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h4 id="geral-ips">Aba IPs confiáveis</h4>
+  <p>O PABX <strong>bane endereços</strong> que erram a senha repetidas vezes; os endereços desta lista nunca são banidos. Útil quando vários ramais saem pelo mesmo IP público.</p>
+  <ol class="steps">
+    <li>Digite o <strong>Endereço IP</strong> &mdash; um por vez, <strong>sem máscara de rede</strong> (com <code>/24</code> a tela recusa e explica o motivo).</li>
+    <li>Opcionalmente, uma <strong>Descrição</strong> (ex.: <em>Matriz</em>).</li>
+    <li>Clique em <strong>Adicionar</strong>. O botão <strong>Usar meu IP atual</strong> descobre o IP de quem está no painel e preenche o campo.</li>
+    <li>O contador <strong>Cadastrados</strong> mostra quantos endereços já estão na lista &mdash; até <strong>256</strong>. A tabela traz IP, descrição, quem adicionou e a lixeira.</li>
+  </ol>
+  <p>Aqui <strong>não existe botão Salvar</strong>: adicionar e remover valem na hora.</p>
+  <figure class="figure">
+    <img src="assets/simplepbx/ips-confiaveis.jpg" alt="Aba IPs confiáveis com campo de IP, descrição, botão Usar meu IP atual, contador de cadastrados e tabela de endereços">
+    <figcaption>Aba <em>IPs confiáveis</em>: endereço e descrição, botão <em>Usar meu IP atual</em>, contador <em>Cadastrados</em> (limite 256) e a tabela com IP, descrição, quem adicionou e a lixeira. Sem botão de salvar &mdash; vale na hora.</figcaption>
+  </figure>
+
+  <div class="callout warn">
+    <strong>Quatro cuidados.</strong> (1) Cada aba salva sozinha &mdash; mudou o idioma e foi para Limites sem salvar? A mudança se perde. (2) O idioma vale para todos os ramais: trocar para inglês muda a voz da empresa inteira. (3) Não conte com chamadas simultâneas digitadas à mão: elas se ajustam sozinhas quando os ramais mudam. (4) IP confiável é um por vez, sem máscara, e só de endereços que você conhece.
+  </div>
+
+
+
+  <h3 id="etapa-ramais">Etapa 2 &mdash; Ramais</h3>
+  <p><span class="badge">Vídeo 02 · Ramais</span></p>
+  <p><strong>Configurações &rsaquo; Telefonia &rsaquo; Ramais.</strong> O ramal é a mesa de cada pessoa: um telefone com <strong>número de quatro dígitos</strong> que funciona como o crachá dela. No caminho da ligação, é a chegada.</p>
+
+  <h4 id="ramais-lista">A lista de ramais</h4>
+  <ul>
+    <li>Colunas: <strong>Número</strong>, <strong>Nome</strong>, <strong>Modo</strong>, <strong>Usuário</strong> e <strong>Status</strong>.</li>
+    <li>No topo, o contador <strong>Em uso</strong> mostra quantos ramais existem e quantos o contrato permite (ex.: 4 de 10).</li>
+    <li><strong>Importar/Exportar</strong> cadastra vários de uma vez por arquivo &mdash; com limite de 1.000 linhas por operação.</li>
+    <li>No fim de cada linha: <strong>dados de conexão</strong>, <strong>editar</strong>, <strong>webhooks de chamada</strong> e <strong>excluir</strong>.</li>
+  </ul>
+  <div class="table-wrap"><table class="doc">
+    <thead><tr><th>Status</th><th>Significado</th></tr></thead>
+    <tbody>
+      <tr><td>Online</td><td>Há um telefone conectado a este ramal.</td></tr>
+      <tr><td>Offline</td><td>Nenhum telefone conectado.</td></tr>
+      <tr><td>Desconhecido</td><td>Normal em ramal recém-criado &mdash; não é defeito.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h4 id="ramais-cadastro">Cadastro campo a campo</h4>
+  <div class="table-wrap"><table class="doc">
+    <thead><tr><th>Campo</th><th>Regra</th></tr></thead>
+    <tbody>
+      <tr><td>Número</td><td><strong>Sempre quatro dígitos</strong> &mdash; com três ou cinco a tela não deixa salvar, porque a telefonia só alcança ramais de quatro dígitos. Em dúvida, use <strong>Sugerir próximo livre</strong>.</td></tr>
+      <tr><td>Senha SIP</td><td>A chave do telefone para entrar na central. Já vem forte; pode gerar outra. Manual: <strong>12 a 64 caracteres</strong>, misturando letras, números e símbolos (sem espaços nem <code>, : @ \ &quot; ;</code>). A tela mostra a força e recusa sequências comuns.</td></tr>
+      <tr><td>Nome</td><td>O que aparece no visor de quem recebe a ligação.</td></tr>
+      <tr><td>Modo</td><td><strong>Webphone embutido</strong> (dentro do navegador, via WebRTC) ou <strong>Aparelho externo</strong> (telefone de mesa ou aplicativo softphone).</td></tr>
+      <tr><td>Usuário associado</td><td>Quem usa o ramal. Assim a pessoa atende pelo painel e os relatórios mostram quem atendeu. <strong>Para equipamentos, deixe em branco.</strong></td></tr>
+      <tr><td>Destino em caso de falha</td><td>O que fazer se ligarem direto para este ramal e ele não atender: <em>Encerrar</em> ou enviar a outro ramal, grupo de toque, fila ou URA.</td></tr>
+      <tr><td>Captura de chamadas</td><td>Opcional &mdash; <em>Grupo de captura</em> (quais ramais este pode capturar) e <em>Grupo deste ramal</em>. Útil para recepções.</td></tr>
+      <tr><td>Política de gravação</td><td>O padrão segue a regra geral da empresa. Ver o alerta abaixo: <strong>&ldquo;Nunca gravar&rdquo; não é absoluto</strong>.</td></tr>
+      <tr><td>Visão avançada</td><td>Codecs e criptografia. Os padrões já vêm certos por modo &mdash; no dia a dia não precisa mexer.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout warn">
+    <strong>&ldquo;Nunca gravar&rdquo; não é absoluto.</strong> Se a ligação vier de uma fila ou de um grupo de toque que grava, ela <strong>será gravada mesmo assim</strong>. A cascata é <code>não gravar &gt; gravar &gt; indiferente</code>, mas a origem que grava vence o &ldquo;nunca&rdquo; do ramal de destino.
+  </div>
+  <p>O ponto de interrogação ao lado de cada campo abre a explicação correspondente.</p>
+
+  <figure class="figure">
+    <img src="assets/simplepbx/ramal.jpg" alt="Formulário de novo ramal preenchido: número, senha SIP, nome, modo, usuário associado e destino em caso de falha">
+    <figcaption>Telefonia &rsaquo; Ramais &rsaquo; Adicionar: número de 4 dígitos, senha SIP forte, nome (visor), modo Webphone/Aparelho externo, usuário associado e destino em caso de falha.</figcaption>
+  </figure>
+
+  <h4 id="ramais-usuarios">O outro caminho: associar pela tela Usuários</h4>
+  <ol class="steps">
+    <li>Abra <strong>Configurações &rsaquo; Usuários</strong> e localize a pessoa.</li>
+    <li>No campo <strong>Ramal SIP</strong>, clique em <strong>Associar</strong>.</li>
+    <li>Crie um ramal novo ou escolha um que esteja <strong>sem dono</strong>.</li>
+  </ol>
+
+  <h4 id="ramais-exemplo">Exemplo: os dois ramais da recepção</h4>
+  <ol class="steps">
+    <li><strong>Ramal 1010 &mdash; Recepção 1 (webphone).</strong> Adicionar, digite o número, mantenha a senha gerada. Em <strong>Usuário associado</strong> escolha a Ana &mdash; o Nome é preenchido com o nome dela, então troque por <em>Recepção 1</em>. Modo <strong>Webphone embutido</strong>, destino <em>Encerrar</em>. Adicionar.</li>
+    <li><strong>Ramal 1011 &mdash; Recepção 2 (aparelho externo).</strong> Modo <strong>Aparelho externo</strong>, usuário em branco. Em <strong>Destino em caso de falha</strong>, escolha <em>Ramal</em> e o <code>1010</code>: se a Recepção 2 não atender, a ligação cai na Recepção 1. Adicionar.</li>
+    <li><strong>Dados de conexão do 1011.</strong> Na linha do ramal, o botão de dados de conexão mostra <strong>usuário de autenticação</strong>, <strong>servidor</strong> e <strong>senha</strong>, com botões para copiar. Feche a janela ao terminar: o sistema <strong>audita cada exibição da senha</strong>.</li>
+  </ol>
+
+  <h4 id="ramais-cuidados">Cuidados com ramais</h4>
+  <ul>
+    <li><strong>Quatro dígitos, sempre.</strong> Com três ou cinco a tela não salva.</li>
+    <li><strong>Desconhecido não é defeito.</strong> O ramal novo fica assim até um telefone conectar.</li>
+    <li><strong>Ramal sem WSS não abre o softphone.</strong> O webphone do painel fala WebRTC sobre WSS; se o transporte do ramal não for WSS, o agente vê a mensagem &ldquo;Ramal não é WSS &mdash; softphone não será inicializado&rdquo;. É configuração do modo do ramal, não defeito do navegador.</li>
+    <li><strong>Usuário de autenticação do aparelho externo</strong> leva o nome da empresa na frente: use <strong>exatamente</strong> o que aparece em Dados de conexão.</li>
+    <li><strong>Ramal em uso não pode ser excluído.</strong> Se ele é destino de uma rota de entrada ou membro de fila/grupo de toque, tire-o de lá primeiro. A exclusão ainda pede a <strong>palavra de segurança</strong>, que é o próprio número do ramal.</li>
+  </ul>
+
+
+
+  <h3 id="etapa-troncos">Etapa 3 &mdash; Troncos</h3>
+  <p><span class="badge">Vídeo 03 · Troncos</span></p>
+  <p><strong>Configurações &rsaquo; Telefonia &rsaquo; Troncos.</strong> O tronco é a linha que liga o PABX à operadora: por ele as chamadas chegam de fora e é por ele que elas saem.</p>
+
+  <h4 id="troncos-lista">A lista de troncos</h4>
+  <ul>
+    <li>Colunas: <strong>Nome</strong>, <strong>Tipo</strong>, <strong>Host</strong> (endereço do servidor da operadora) e <strong>Status</strong>.</li>
+    <li><strong>Tipo = Manual</strong> nos troncos que você cadastra.</li>
+    <li><strong>Status = Desconhecido</strong> é esperado: essa coluna ainda não diz se a linha da operadora funciona. Só uma ligação de teste diz.</li>
+    <li>À direita de cada linha: <strong>plugue</strong> (dados de conexão), <strong>lápis</strong> (editar) e <strong>X</strong> (excluir).</li>
+    <li>No topo, <strong>Importar/Exportar</strong> leva a lista de/para uma planilha; <strong>Adicionar</strong> cria.</li>
+  </ul>
+
+  <h4 id="troncos-campos">Cadastro campo a campo</h4>
+  <div class="table-wrap"><table class="doc">
+    <thead><tr><th>Campo</th><th>Regra</th></tr></thead>
+    <tbody>
+      <tr><td>Nome do tronco</td><td>Apelido interno: <strong>só minúsculas, números, hífen e underline</strong>. Se errar, o sistema avisa e sugere o nome certo. <strong>Não pode ser trocado depois de criado.</strong></td></tr>
+      <tr><td>Host</td><td>Endereço do servidor SIP da operadora.</td></tr>
+      <tr><td>Porta / Transporte</td><td>Já vêm com <code>5060</code> e <strong>UDP</strong>. Só mude se a operadora orientar.</td></tr>
+      <tr><td>Direção do registro</td><td><strong>Enviar</strong> faz o PABX avisar &ldquo;estou aqui, pode mandar as ligações&rdquo;.</td></tr>
+      <tr><td>Autenticação</td><td><strong>Outbound</strong>: é o PABX que prova quem é. Em operadoras tradicionais, deixe registro e autenticação como vêm.</td></tr>
+      <tr><td>Usuário / Senha</td><td>Exatamente os que a operadora entregou. O olhinho mostra ou esconde a senha digitada.</td></tr>
+      <tr><td>Caller ID padrão (bina)</td><td>Número mostrado nas ligações que saem por este tronco. Opcional, mas a operadora costuma exigir um número da própria conta. <strong>Só números.</strong></td></tr>
+      <tr><td>Codecs habilitados</td><td>O padrão funciona; garanta que os dois <strong>G.711</strong> continuem marcados (G.729 quando a operadora oferece).</td></tr>
+      <tr><td>Política de gravação</td><td><em>Herdar do tenant</em> segue a regra geral da conta; <em>Sempre gravar</em> e <em>Nunca gravar</em> valem só para este tronco.</td></tr>
+      <tr><td>Visão avançada</td><td>Identidade do tronco e criptografia do áudio &mdash; só se a operadora pedir.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h4 id="troncos-exemplo">Exemplo: tronco de operadora</h4>
+  <ol class="steps">
+    <li><strong>Adicionar</strong> e nome <code>operadora_exemplo</code> (minúsculas, underline no lugar do espaço).</li>
+    <li><strong>Host</strong> com o endereço do servidor da operadora; porta <code>5060</code> e transporte <code>UDP</code> como estão.</li>
+    <li><strong>Registro e autenticação</strong>: mantenha <em>Enviar</em> e <em>Outbound</em>.</li>
+    <li><strong>Usuário e senha</strong> da operadora (a senha fica escondida).</li>
+    <li><strong>Bina</strong>: só os números, sem parênteses nem traço (ex.: <code>1140001000</code>).</li>
+    <li>Codecs e gravação como estão &rarr; <strong>Adicionar</strong>. O tronco aparece na lista com Tipo <em>Manual</em> e Status <em>Desconhecido</em> &mdash; normal.</li>
+  </ol>
+  <p>Se a operadora pedir <strong>o endereço e as portas do seu PABX</strong>, clique no <strong>plugue</strong>: aparecem o nome completo do tronco, o servidor do PABX e as portas.</p>
+
+  <figure class="figure">
+    <img src="assets/simplepbx/tronco-operadora-sip.jpg" alt="Formulário do tronco de operadora SIP preenchido: host, porta 5060, transporte UDP, registro enviado e autenticação outbound">
+    <figcaption>Tronco de operadora: host, porta/transporte, direção do registro <em>Enviar</em>, autenticação <em>Outbound</em>, usuário/senha e bina apenas com números.</figcaption>
+  </figure>
+
+  <h4 id="troncos-whatsapp">Tronco do WhatsApp Cloud API</h4>
+  <p>O tronco de voz do WhatsApp oficial <strong>não é cadastrado à mão</strong> no fluxo normal: ele nasce junto com a habilitação feita na fila do canal (<a href="#etapa-whatsapp">Etapa 11</a>), com o nome <code>wacall</code> seguido do código da fila. O cadastro manual abaixo só se aplica quando o suporte orientar a fazê-lo &mdash; e os dados do canal (servidor com sufixo <code>-direct</code> e senha) aparecem no diálogo <strong>Configurar telefonia</strong> da fila WhatsApp Cloud API.</p>
+  <div class="table-wrap"><table class="doc">
+    <thead><tr><th>Campo</th><th>Valor</th></tr></thead>
+    <tbody>
+      <tr><td>Host (FQDN)</td><td><code>wa.meta.vc</code></td></tr>
+      <tr><td>Porta / Transporte</td><td><code>5061</code> / <strong>TLS</strong></td></tr>
+      <tr><td>Direção do registro / Autenticação</td><td><strong>Nenhum</strong> / <strong>Nenhum</strong> (a Meta não usa REGISTER nem autenticação SIP tradicional)</td></tr>
+      <tr><td>Caller ID padrão</td><td>número do WhatsApp com DDI+DDD (ex.: <code>5511987654321</code>)</td></tr>
+      <tr><td>Codecs</td><td><strong>Opus</strong> (voz em banda larga do WhatsApp)</td></tr>
+      <tr><td>Media encryption (avançado)</td><td><strong>DTLS-SRTP</strong> (par natural do TLS) ou SDES</td></tr>
+      <tr><td>DTMF mode (avançado)</td><td>RFC 4733</td></tr>
+      <tr><td>Tipo de match inbound (avançado)</td><td>Padrão (PJSIP global)</td></tr>
+    </tbody>
+  </table></div>
+  <figure class="figure">
+    <img src="assets/simplepbx/tronco-whatsapp-meta.jpg" alt="Formulário do tronco WhatsApp Cloud API preenchido: host wa.meta.vc, porta 5061, transporte TLS">
+    <figcaption>Tronco do WhatsApp oficial: host <code>wa.meta.vc</code>, porta 5061, transporte TLS, registro/autenticação Nenhum e codec Opus.</figcaption>
+  </figure>
+  <figure class="figure">
+    <img src="assets/simplepbx/tronco-visao-avancada.jpg" alt="Visão avançada do tronco: identidade SIP, mídia e identificação inbound">
+    <figcaption>Visão avançada do tronco: identidade SIP (from_user/from_domain), Media encryption, DTMF mode, SIP Bundle, RTCP-MUX, Rewrite Contact (NAT) e Tipo de match inbound.</figcaption>
+  </figure>
+  <div class="callout warn">
+    <strong>Aviso de identificação inbound.</strong> Com Autenticação = Nenhum, a tela alerta que &ldquo;a identificação inbound foi para Padrão (PJSIP global)&rdquo; e desabilita identificar por usuário/cabeçalho/IP. É o comportamento esperado para o canal da Meta, que roteia por IP/TLS &mdash; mantenha <strong>Padrão (PJSIP global)</strong>.
+  </div>
+
+  <h4 id="troncos-cuidados">Cuidados com troncos</h4>
+  <ul>
+    <li><strong>O nome não muda depois de criado.</strong> <code>operadora_exemplo</code> está certo; <em>Operadora Exemplo</em>, não.</li>
+    <li><strong>&ldquo;Desconhecido&rdquo; não quer dizer problema &mdash; nem que está tudo bem.</strong> Faça uma ligação de teste quando a rota de saída estiver pronta.</li>
+    <li><strong>O usuário do tronco é único em todo o PABX.</strong> Como o PABX é compartilhado, dois clientes não podem usar o mesmo; se for recusado por isso, fale com o suporte.</li>
+    <li><strong>Tronco usado por rota de saída não pode ser excluído.</strong> Remova a rota primeiro &mdash; o aviso pode falar em &ldquo;número em uso&rdquo;, mas é isso que acontece. Para excluir, digite o nome do tronco na confirmação.</li>
+    <li><strong>Tronco sozinho não faz ligação sair.</strong> Quem decide quais números usam o tronco é a rota de saída.</li>
+  </ul>
+
+
+
+  <h3 id="etapa-rotas-saida">Etapa 4 &mdash; Rotas de saída</h3>
+  <p><span class="badge">Vídeo 04 · Rotas de saída</span></p>
+  <p><strong>Configurações &rsaquo; Telefonia &rsaquo; Rotas de Saída.</strong> A rota de saída é o porteiro da cancela: olha o número discado e decide por qual tronco a ligação sai.</p>
+
+  <h4 id="saida-lista">A lista e os campos</h4>
+  <p>A lista mostra a <strong>descrição</strong>, o <strong>padrão de discagem</strong>, o <strong>tronco</strong> usado e o <strong>estado</strong>. <strong>Importar</strong> e <strong>Exportar</strong> trabalham com planilhas; <strong>Adicionar</strong> cria uma rota.</p>
+  <div class="table-wrap"><table class="doc">
+    <thead><tr><th>Campo</th><th>Regra</th></tr></thead>
+    <tbody>
+      <tr><td>Descrição</td><td>Nome livre, só para reconhecer a rota (ex.: <em>Saída Nacional</em>, <em>Saída Celular</em>).</td></tr>
+      <tr><td>Padrão de discagem</td><td>Um molde: só os números que couberem nele saem por esta rota. <strong>Começa sempre com sublinhado</strong> <code>_</code>.</td></tr>
+      <tr><td>Tronco</td><td>Um único tronco por rota. Se a lista estiver vazia, cadastre o tronco primeiro.</td></tr>
+      <tr><td>Política de gravação</td><td>Segue a regra geral, ou força <em>Sempre gravar</em> / <em>Nunca gravar</em> nesta rota.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h4 id="padrao-discagem">A gramática do padrão de discagem</h4>
+  <div class="table-wrap"><table class="doc">
+    <thead><tr><th>Símbolo</th><th>Significa</th></tr></thead>
+    <tbody>
+      <tr><td><code>_</code></td><td>Prefixo obrigatório do padrão.</td></tr>
+      <tr><td><code>X</code></td><td>Qualquer dígito, de 0 a 9.</td></tr>
+      <tr><td><code>[1-9]</code></td><td>Um dígito dentro da faixa indicada.</td></tr>
+      <tr><td><code>.</code></td><td>Curinga de tamanho livre.</td></tr>
+      <tr><td><code>N</code></td><td>Equivalente a <code>[2-9]</code> nos padrões no estilo Asterisk.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout warn">
+    <strong>Regra de segurança do curinga.</strong> Se o padrão usa curinga, ele precisa exigir <strong>ao menos quatro dígitos</strong>. Um molde como <code>_X.</code> é recusado pela tela &mdash; ele aceitaria até o número de uma fila interna.
+  </div>
+  <p>Os exemplos exibidos logo abaixo do campo servem para entender a escrita, mas <strong>não funcionam para o DDD 11</strong>. E não comece o padrão por zero.</p>
+
+  <h4 id="saida-visao-avancada">Visão avançada</h4>
+  <div class="table-wrap"><table class="doc">
+    <thead><tr><th>Campo</th><th>Efeito</th></tr></thead>
+    <tbody>
+      <tr><td>Strip</td><td>Tira dígitos do começo do número antes de enviar à operadora.</td></tr>
+      <tr><td>Prepend</td><td>Acrescenta dígitos na frente &mdash; como o <code>55</code> do Brasil.</td></tr>
+      <tr><td>CallerID override</td><td>Troca a bina mostrada a quem recebe. Vazio = vale a bina do tronco. <strong>Só números</strong> (com parênteses e traço a tela avisa).</td></tr>
+      <tr><td>Tag de contexto</td><td>Para automações avançadas &mdash; deixe em branco.</td></tr>
+      <tr><td>Rota ativa</td><td>Apenas uma marcação: <strong>desmarcar não desliga a rota</strong>. Para parar de usar, exclua.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h4 id="saida-exemplo">Exemplo: fixo e celular</h4>
+  <ol class="steps">
+    <li><strong>Saída Nacional</strong> (fixos). Descrição <em>Saída Nacional</em>. Padrão: sublinhado, duas casas de 1 a 9 (o DDD) e oito <code>X</code> &rarr; <code>_[1-9][1-9]XXXXXXXX</code>, dez dígitos. Se aparecer um aviso laranja, ele some quando o padrão fica completo.</li>
+    <li>Tronco <code>operadora_exemplo</code>; gravação e visão avançada como estão (a bina do tronco já serve) &rarr; <strong>Adicionar</strong>. A mensagem <em>Rota salva</em> confirma e a rota entra no fim da lista.</li>
+    <li><strong>Saída Celular.</strong> O celular tem um dígito a mais (o nove): <code>_[1-9][1-9]9XXXXXXXX</code>, onze dígitos, mesmo tronco &rarr; <strong>Adicionar</strong>.</li>
+  </ol>
+  <p>Na prática: fixo com DDD sai pela Saída Nacional, celular sai pela Saída Celular, as duas pelo mesmo tronco. <strong>Os dois padrões esperam o número com DDD.</strong></p>
+
+  <figure class="figure">
+    <img src="assets/simplepbx/rota-saida.jpg" alt="Formulário de rota de saída com descrição, padrão de discagem e tronco">
+    <figcaption>Rota de saída: descrição, padrão de discagem começando por <code>_</code> e o tronco de saída. Cada rota usa um único tronco.</figcaption>
+  </figure>
+
+  <h4 id="saida-cuidados">Cuidados com rotas de saída</h4>
+  <ul>
+    <li><strong>Padrão com curinga exige 4+ dígitos.</strong> <code>_X.</code> é recusado.</li>
+    <li><strong>Sem DDD não sai.</strong> Oriente a equipe a discar sempre com DDD; números curtos como <code>190</code> precisam de uma rota própria.</li>
+    <li><strong>Um tronco por rota, sem plano B.</strong> Se o tronco falhar, a ligação não desvia sozinha para outro.</li>
+    <li><strong>Rota ativa não desliga nada.</strong> Para parar de usar, exclua.</li>
+    <li><strong>Editar recria a rota.</strong> Se aparecer <em>Rota de saída perdida</em>, é só cadastrar de novo.</li>
+  </ul>
+
+
+
+  <h3 id="etapa-grupos">Etapa 5 &mdash; Grupos de toque</h3>
+  <p><span class="badge">Vídeo 05 · Grupos de toque</span></p>
+  <p><strong>Configurações &rsaquo; Telefonia &rsaquo; Grupos de Toque</strong> &mdash; só o administrador enxerga este menu. O grupo é a campainha coletiva de uma sala: uma ligação, vários ramais tocando. Ele tem número próprio, é um destino possível da rota de entrada ou da URA, e um ramal também pode discá-lo.</p>
+
+  <h4 id="grupos-campos">Cadastro campo a campo</h4>
+  <div class="table-wrap"><table class="doc">
+    <thead><tr><th>Campo</th><th>Regra</th></tr></thead>
+    <tbody>
+      <tr><td>Número</td><td>O que se disca para chamar o grupo: <strong>3 a 8 dígitos</strong>. Divide o mesmo espaço dos ramais, filas e URAs &mdash; <strong>não pode repetir nenhum deles</strong>.</td></tr>
+      <tr><td>Nome</td><td>Rótulo para listas e relatórios. Ninguém disca o nome.</td></tr>
+      <tr><td>Estratégia</td><td><strong>Tocar em todos</strong> (todos ao mesmo tempo; quem atender primeiro fica), <strong>Sequencial</strong> (um de cada vez, na ordem da lista) ou <strong>Memória</strong> (rodízio que lembra onde parou). Há <strong>Aleatório</strong>, mas prefira uma das três primeiras: o comportamento é previsível.</td></tr>
+      <tr><td>Tempo de toque</td><td>Quantos segundos o grupo chama antes de desistir: <strong>mínimo 5</strong>, máximo 600. Entre 20 e 30 s costuma funcionar bem.</td></tr>
+      <tr><td>Membros</td><td>Clique na linha do ramal para marcar. Dá para buscar por número ou nome e marcar/desmarcar todos os visíveis.</td></tr>
+      <tr><td>Ordem de toque</td><td>Só faz diferença no <strong>Sequencial</strong> e na <strong>Memória</strong> (setinhas para subir/descer). No tocar em todos, a ordem não muda nada.</td></tr>
+      <tr><td>Destino se ninguém atender</td><td><em>Encerrar</em> desliga; as outras opções mandam a ligação a um ramal, outro grupo, uma fila ou uma URA.</td></tr>
+      <tr><td>Política de gravação</td><td>Neste cadastro já vem <strong>Sempre gravar</strong>. Há também <em>Herdar do tenant</em> e <em>Nunca gravar</em> &mdash; confirme a regra da empresa antes de mudar.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h4 id="grupos-exemplo">Exemplo: grupo 5000 Recepção</h4>
+  <ol class="steps">
+    <li><strong>Número</strong> <code>5000</code>, <strong>Nome</strong> <em>Recepção</em>.</li>
+    <li><strong>Estratégia</strong> <em>Tocar em todos</em> &mdash; os dois telefones da recepção tocam juntos.</li>
+    <li><strong>Tempo de toque</strong> <code>20</code> segundos.</li>
+    <li><strong>Membros</strong>: busque e marque o <code>1010</code> e o <code>1011</code>; o contador mostra dois selecionados.</li>
+    <li><strong>Destino se ninguém atender</strong>: tipo <em>Fila</em> &rarr; fila <em>Agendamentos</em>. Assim ninguém fica sem resposta.</li>
+    <li><strong>Adicionar</strong> &rarr; <em>Grupo salvo</em>; o grupo já pode ser escolhido como destino numa rota de entrada.</li>
+  </ol>
+
+  <figure class="figure">
+    <img src="assets/simplepbx/grupo-de-toque.jpg" alt="Formulário de grupo de toque com número, nome, estratégia, tempo de toque e membros">
+    <figcaption>Grupo de toque: número (3&ndash;8 dígitos), estratégia, tempo de toque, membros com ordem e destino se ninguém atender.</figcaption>
+  </figure>
+
+  <h4 id="grupos-cuidados">Cuidados com grupos de toque</h4>
+  <ul>
+    <li><strong>Botão Adicionar cinza?</strong> Confira o número (3&ndash;8 dígitos) e o tempo de toque (5&ndash;600 s).</li>
+    <li><strong>No Sequencial e na Memória o tempo de toque vale por ramal.</strong> Três ramais com 20 s podem levar até um minuto para o grupo desistir.</li>
+    <li><strong>O destino padrão é Encerrar</strong> &mdash; derruba a ligação. Escolha sempre para onde ela deve ir.</li>
+    <li><strong>Dentro do grupo vale o destino do grupo</strong>, não o do ramal.</li>
+    <li><strong>A gravação já vem em Sempre gravar</strong>, diferente de outras telas que seguem a regra geral.</li>
+  </ul>
+
+
+
+  <h3 id="etapa-filas">Etapa 6 &mdash; Filas de atendimento de voz</h3>
+  <p><span class="badge">Vídeo 06 · Filas</span></p>
+  <p><strong>Configurações &rsaquo; Filas.</strong> A fila é a sala de espera organizada: se todos os atendentes estão ocupados, o cliente aguarda ouvindo música e a central chama quem ficar livre, seguindo a regra escolhida. Diferente do grupo de toque (membros fixos), aqui o atendente <strong>entra e sai pelo painel</strong>.</p>
+
+  <h4 id="filas-cadastro">Criar a fila</h4>
+  <ol class="steps">
+    <li><strong>Adicionar</strong> &rarr; <strong>Nome da fila</strong> (o que atendentes e supervisores veem).</li>
+    <li><strong>Tipo</strong>: cuidado, a lista começa em WhatsApp e a opção de voz fica no final. Escolha <strong>Telefonia &rsaquo; Fila de atendimento</strong> (<strong>Telefonia &rsaquo; URA</strong> é o menu de voz &mdash; <a href="#etapa-ura">Etapa 7</a>).</li>
+    <li><strong>Número da fila</strong>: o número interno pelo qual a rota de entrada, a URA e as transferências chamam a fila. Não pode repetir ramal, grupo ou outra fila &mdash; e o botão <strong>Adicionar só acende quando o número está preenchido</strong>.</li>
+    <li>Confirme. A fila aparece na lista com o <strong>selo Telefone</strong> e o número. Em <strong>Servidor</strong> mostra <em>Desabilitado</em>: normal, esse interruptor só é usado nas filas de URA.</li>
+  </ol>
+  <p><strong>O número da fila não muda depois de criada.</strong> Se errar, exclua a fila e crie de novo.</p>
+
+  <h4 id="filas-config">Aba Configurações</h4>
+  <div class="table-wrap"><table class="doc">
+    <thead><tr><th>Campo</th><th>Opções / efeito</th></tr></thead>
+    <tbody>
+      <tr><td>Estratégia</td><td><strong>Tocar em todos</strong> (todos os livres ao mesmo tempo), <strong>Menos recente</strong> (quem está há mais tempo sem atender), <strong>Menos chamadas</strong> (quem atendeu menos), <strong>Aleatório</strong>, <strong>Round-robin com memória</strong> (rodízio lembrando quem atendeu por último).</td></tr>
+      <tr><td>Música em espera</td><td><em>Padrão</em> usa a música da central. Para a da empresa, envie o áudio à <strong>Galeria de arquivos</strong> marcando <strong>Enviar para o PABX</strong>.</td></tr>
+      <tr><td>Política de gravação</td><td><em>Gravar</em>, <em>Não gravar</em> ou <em>Herdar</em> (segue a regra geral).</td></tr>
+      <tr><td>Tempo máximo de espera</td><td>Segundos na fila antes de sair; <strong>zero = sem limite</strong>.</td></tr>
+      <tr><td>Máximo de chamadas em espera</td><td>Com a fila cheia, quem ligar <strong>não entra</strong> nela.</td></tr>
+      <tr><td>Tempo de toque por agente</td><td>Quantos segundos o telefone do atendente toca.</td></tr>
+      <tr><td>Intervalo entre tentativas</td><td>Espera antes de chamar o mesmo atendente de novo.</td></tr>
+      <tr><td>Pausa pós-atendimento</td><td>Descanso entre uma ligação e outra (ex.: 10 s).</td></tr>
+      <tr><td>Transbordo</td><td>Para onde vai a chamada que sai da fila sem ser atendida (tempo esgotado ou fila cheia): <em>Encerrar a chamada</em> (padrão), <em>Ramal</em>, <em>Grupo de toque</em>, <em>Outra fila</em> ou <em>URA</em>.</td></tr>
+      <tr><td>Ramais fixos</td><td>Ramais que ficam <strong>sempre</strong> na fila, sem login nem logout.</td></tr>
+    </tbody>
+  </table></div>
+  <figure class="figure">
+    <img src="assets/simplepbx/fila-configuracoes.jpg" alt="Fila 4001 com selo Telefone expandida na aba Configurações, mostrando estratégia, música em espera, gravação, tempos e transbordo">
+    <figcaption>Fila de voz expandida na aba <em>Configurações</em> (bloco &ldquo;Telefonia (SimplePBX)&rdquo;): estratégia, música em espera, política de gravação, tempo máximo de espera, máximo de chamadas em espera, tempo de toque por agente, intervalo e pausa pós-atendimento, <strong>Transbordo</strong> e <strong>Ramais fixos</strong>. Na captura os tempos estão em <code>0</code> &mdash; que significa <em>sem limite</em> e <em>sem pausa</em>.</figcaption>
+  </figure>
+
+  <h4 id="filas-exemplo">Exemplo: Agendamentos (4001) e Financeiro (4002)</h4>
+  <ol class="steps">
+    <li><strong>Agendamentos</strong>, tipo Telefonia &rsaquo; Fila de atendimento, número <code>4001</code>.</li>
+    <li>Na aba Configurações: estratégia <em>Round-robin com memória</em>, gravação <em>Gravar</em>, <strong>tempo máximo de espera 120 s</strong>, <strong>máximo de chamadas em espera 10</strong>, pausa pós-atendimento 10 s.</li>
+    <li><strong>Transbordo</strong>: tipo <em>Ramal</em>, destino <code>1011</code> (recepção) &mdash; quem esperar mais de dois minutos é encaminhado. Sem transbordo, a chamada é <strong>encerrada</strong>.</li>
+    <li>Nenhum ramal fixo marcado: o atendente entra pelo painel. <strong>Salvar</strong>.</li>
+    <li><strong>Financeiro</strong>, número <code>4002</code>, com os padrões de fábrica (já nasce em rodízio).</li>
+  </ol>
+
+  <h4 id="filas-vinculo">Vincular o atendente e entrar na fila</h4>
+  <ol class="steps">
+    <li><strong>Configurações &rsaquo; Usuários</strong> &rarr; abra a pessoa &rarr; aba <strong>Filas e Atendimento</strong> &rarr; campo <strong>Filas</strong> &rarr; escolha <em>Agendamentos</em> &rarr; <strong>Salvar</strong>.</li>
+    <li><strong>Conferir na central</strong>: abra <strong>Rotas de Entrada &rsaquo; Adicionar</strong>, escolha o tipo de destino <em>Fila</em> e veja se as duas aparecem na lista. Se não aparecerem, a central não recebeu o cadastro.</li>
+    <li><strong>No painel do atendente</strong>: o cartão <strong>Ramal</strong> mostra <em>Disponível</em> quando o telefone do painel está conectado. A fila aparece como <em>Deslogado</em> &mdash; clique nela e confirme em <strong>Logar</strong>. Para sair, clique de novo e confirme em <strong>Deslogar</strong>.</li>
+  </ol>
+  <div class="callout warn">
+    <strong>Sem os três, nada toca.</strong> O atendente precisa estar <strong>vinculado</strong> à fila, <strong>logado</strong> nela e com o <strong>ramal Disponível</strong>. Faltando um, ele não recebe chamada.
+  </div>
+
+  <h4 id="filas-cuidados">Cuidados com filas</h4>
+  <ul>
+    <li><strong>Número imutável.</strong> Errar o número obriga a excluir e recriar a fila.</li>
+    <li><strong>Sem transbordo, a chamada morre.</strong> Tempo esgotado ou fila cheia sem destino = chamada encerrada.</li>
+    <li><strong>O aviso verde de sucesso nem sempre garante a central.</strong> Se ela recusar o número, a tela pode mostrar sucesso mesmo assim &mdash; confira na lista de destinos da rota de entrada.</li>
+    <li><strong>Ramais fixos só existem em filas de telefonia</strong> e a fila precisa ter número no PABX.</li>
+  </ul>
+
+
+
+  <h3 id="etapa-ura">Etapa 7 &mdash; URA telefônica (duas peças)</h3>
+  <p><span class="badge">Vídeo 07 · URA telefônica</span></p>
+  <p>A URA é a recepcionista eletrônica do térreo: atende, toca uma mensagem e, conforme a tecla digitada, encaminha para o andar certo. No sistema ela é feita de <strong>duas peças</strong> &mdash; e as duas são obrigatórias:</p>
+  <div class="table-wrap"><table class="doc">
+    <thead><tr><th>Peça</th><th>Onde fica</th><th>O que faz</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Fluxo</strong> (Ura avançada)</td><td>Configurações &rsaquo; Automação &rsaquo; Fluxo de Automação e URA</td><td>O roteiro: cartões de áudio, espera, condição e transferência</td></tr>
+      <tr><td><strong>Fila de URA</strong></td><td>Configurações &rsaquo; Filas &rsaquo; tipo <em>Telefonia (URA)</em></td><td>Dá ao roteiro um <strong>número de discagem</strong> e liga o servidor</td></tr>
+    </tbody>
+  </table></div>
+  <p><strong>Fluxo sem fila de URA não atende ninguém.</strong></p>
+  <div class="callout tip">
+    <strong>O áudio não é gerado a cada ligação.</strong> Gere a voz <strong>uma vez</strong> na galeria, envie para o PABX, e a URA apenas a toca &mdash; mais rápido e mais barato. O elemento <em>Gerar áudio com IA</em> dentro do fluxo cria a voz a cada chamada, com custo e espera: use só quando o texto muda de uma ligação para outra.
+  </div>
+
+  <h4 id="ura-audio">Passo 1: o áudio na galeria</h4>
+  <ol class="steps">
+    <li><strong>Configurações &rsaquo; Cadastros &rsaquo; Galeria de arquivos &rsaquo; Adicionar &rsaquo; Gerar áudio com IA.</strong></li>
+    <li>Dê um <strong>Título</strong> e escreva o <strong>Texto</strong> que a URA vai falar. Provedor, modelo e voz já vêm preenchidos.</li>
+    <li><strong>Gerar prévia</strong> e <strong>ouça</strong> antes de salvar.</li>
+    <li>Ligue a chave <strong>Enviar para o PABX</strong> &mdash; é isso que deixa o áudio disponível para a URA &mdash; e <strong>Salvar</strong>.</li>
+    <li>Repita para o aviso de <strong>opção inválida</strong>. Na lista, o visto verde <em>Enviado ao PABX</em> mostra o que já está lá.</li>
+  </ol>
+
+  <h4 id="ura-fluxo">Passo 2: o fluxo no editor visual</h4>
+  <p>Em <strong>Fluxo de Automação e URA</strong>, a lista mostra URAs de chat, automações e as URAs de telefonia (selo <em>URA Telefonia</em>). Na coluna <strong>Funções</strong>, o primeiro botão abre o editor; os outros mostram histórico, clonam, exportam e excluem. <strong>Adicionar</strong> pede nome e tipo (ex.: <em>Ura avançada (Telefonia)</em>) e cria um fluxo <strong>vazio</strong> &mdash; o desenho vem depois.</p>
+  <p>No editor, o <strong>triângulo verde</strong> é o Início; cada cartão é um passo; as setas mostram o caminho. A barra de cima traz os elementos, agrupados:</p>
+  <div class="table-wrap"><table class="doc">
+    <thead><tr><th>Grupo</th><th>Elementos</th><th>Uso no menu de voz</th></tr></thead>
+    <tbody>
+      <tr><td>Telefone</td><td>Tocar áudio, Aguardar interação, Transferir chamada, Encerrar chamada</td><td>O corpo da URA</td></tr>
+      <tr><td>Estrela (IA)</td><td>Assistente, Gerar áudio com IA</td><td>Recepcionista virtual; voz gerada por chamada</td></tr>
+      <tr><td>Lógica</td><td>Laço de repetição, Condição de variável</td><td>Repetir o menu e ramificar pela tecla</td></tr>
+    </tbody>
+  </table></div>
+  <p>Passe o mouse sobre um cartão para <strong>editar, clonar ou remover</strong>. O <strong>triângulo laranja</strong> é um passo sem configurar; a <strong>bolinha na borda direita</strong> é a saída, que você arrasta até o próximo cartão. No canto ficam <strong>Salvar</strong> (verde) e <strong>Fechar</strong> (vermelho, descarta o que não foi salvo).</p>
+  <figure class="figure">
+    <img src="assets/simplepbx/ura-editor.jpg" alt="Editor visual do fluxo da URA com o Início, laço de repetição, tocar áudio, aguardar interação, condição de variável e transferir chamada">
+    <figcaption>Editor visual do fluxo: <strong>Início</strong> (triângulo verde) &rarr; <em>Laço de repetição</em> (ramos <em>Repetir</em> e <em>Concluído</em>) &rarr; <em>Tocar áudio</em> &rarr; <em>Aguardar interação do usuário</em> &rarr; <em>Condição de variável</em> com os ramos 1, 2, 3 e <em>Padrão</em>, cada um terminando em <em>Transferir chamada</em>. Saídas soltas são os passos ainda não ligados.</figcaption>
+  </figure>
+
+  <p>O roteiro do exemplo (URA <em>Boas-vindas</em>):</p>
+  <ol class="steps">
+    <li><strong>Laço de repetição</strong>: <em>Repetir um número de vezes</em>, <code>3</code>. O Início liga ao laço.</li>
+    <li><strong>Tocar áudio</strong>: arquivo <em>Boas-vindas</em> da galeria; ligue <strong>Parar áudio se o usuário digitar algo</strong>. A saída <em>Repetir</em> do laço liga a este cartão.</li>
+    <li><strong>Aguardar interação do usuário</strong>: <code>10</code> segundos de espera pela tecla. O fluxo segue quando o cliente digita ou quando o tempo acaba.</li>
+    <li><strong>Condição de variável</strong>: em <em>Conteúdo para comparação</em> escreva <code>{{call_digits}}</code> &mdash; a variável da tecla digitada, já pronta no sistema. Crie três ramos e troque <em>Nova condição</em> por <code>1</code>, <code>2</code> e <code>3</code>. O ramo <strong>Padrão</strong> pega qualquer outra tecla (ou nenhuma).</li>
+    <li><strong>Transferir chamada</strong> em cada ramo &mdash; sempre pelo <strong>número</strong>, nunca pelo nome: <code>4001</code>, <code>4002</code> e <code>5000</code>.</li>
+    <li>No ramo <strong>Padrão</strong>: outro <strong>Tocar áudio</strong> com o aviso <em>Opção inválida</em>, devolvendo a saída ao <strong>Laço de repetição</strong> &mdash; assim o menu toca de novo. Quando as três tentativas acabam, o laço sai por <strong>Concluído</strong>: ligue a um <strong>Transferir chamada</strong> para a recepção (<code>5000</code>).</li>
+    <li>Sem nenhum triângulo laranja, <strong>Salvar</strong> e fechar o editor.</li>
+  </ol>
+  <p><strong>Só vale destino interno:</strong> ramal, fila, grupo de toque ou outra URA.</p>
+
+  <h4 id="ura-fila">Passo 3: a fila de URA</h4>
+  <ol class="steps">
+    <li><strong>Configurações &rsaquo; Filas &rsaquo; Adicionar</strong>, nome <em>URA Boas-vindas</em>, tipo <strong>Telefonia (URA)</strong>. Aqui <strong>não há campo de número</strong>: ele vem depois.</li>
+    <li>Expanda a linha e, na aba <strong>Conexão</strong>, ligue <strong>Habilitar Servidor</strong> &mdash; é o que coloca a URA no ar.</li>
+    <li>Na aba <strong>Configurações</strong>: <strong>Número de discagem</strong> <code>6100</code> (3 a 8 dígitos) e o <strong>fluxo</strong> <em>Boas-vindas</em>. <strong>Salvar</strong>.</li>
+  </ol>
+
+  <figure class="figure">
+    <img src="assets/simplepbx/ura-fila.jpg" alt="Modal Adicionar nova fila com nome URA Boas-vindas e tipo Telefonia (URA), sobre a lista de filas de voz">
+    <figcaption>A <strong>fila de URA</strong> nasce em Filas &rsaquo; Adicionar com o tipo <em>Telefonia (URA)</em>: aqui só entram nome e tipo &mdash; o <strong>número de discagem</strong> vem depois, na aba Configurações. Na lista, as filas de voz aparecem com o selo <em>Telefone</em>.</figcaption>
+  </figure>
+
+  <h4 id="ura-cuidados">Cuidados com URAs</h4>
+  <ul>
+    <li><strong>São duas peças.</strong> O fluxo sozinho não atende: falta a fila de URA com número, fluxo e <em>Habilitar Servidor</em> ligado.</li>
+    <li><strong>O número de discagem falha em silêncio.</strong> Use 3&ndash;8 dígitos sem repetir outro número da telefonia; se repetir, a tela diz que salvou e nada acontece.</li>
+    <li><strong>O Tocar áudio só lista arquivos enviados ao PABX.</strong> Sem marcar <em>Enviar para o PABX</em> na galeria, a lista fica vazia.</li>
+    <li><strong>Dê limite ao menu repetido.</strong> Laço com poucas voltas e uma saída para a recepção; ligar o Padrão direto ao áudio prende quem não digita.</li>
+  </ul>
+
+
+
+  <h3 id="etapa-assistente">Etapa 8 &mdash; Assistente de IA por voz</h3>
+  <p><span class="badge">Vídeo 08 · Assistente de IA por voz</span></p>
+  <p>O assistente é a recepcionista virtual da portaria: escuta o cliente, responde em português na hora e consulta o que a empresa ensinou. Ele precisa de quatro peças: <strong>voz</strong> (modelo que fala e escuta), <strong>memória</strong> (regras da casa), <strong>saída</strong> (transferir ou encerrar) e <strong>tempo máximo</strong> de conversa.</p>
+
+  <h4 id="assistente-chave">Antes: a chave de IA</h4>
+  <p><strong>Configurações &rsaquo; Geral &rsaquo; aba IA.</strong> Ali ficam as chaves dos provedores &mdash; <strong>OpenAI</strong> (modelos GPT) e <strong>Google AI Studio</strong> (modelos Gemini). Ficam ocultas, e o botão <strong>Testar chave</strong> confirma se funcionam. Sem chave válida o assistente <strong>atende, mas fica mudo</strong>.</p>
+
+  <h4 id="assistente-lista">A lista de assistentes</h4>
+  <p><strong>Configurações &rsaquo; Assistentes.</strong> Cada linha mostra <strong>ID</strong>, <strong>Tipo</strong> (modelo de texto), <strong>Nome</strong> e <strong>Sucesso</strong>. Na coluna Funções: perguntas não respondidas, últimos atendimentos, estatísticas, configuração e exclusão.</p>
+  <div class="callout warn">
+    <strong>Criar já grava.</strong> Ao confirmar em <strong>Criar</strong>, o assistente é salvo na hora com o nome <em>Novo assistente</em>. Só depois você abre a engrenagem e edita.
+  </div>
+
+  <h4 id="assistente-editor">O editor, campo a campo</h4>
+  <div class="table-wrap"><table class="doc">
+    <thead><tr><th>Aba / campo</th><th>O que faz</th></tr></thead>
+    <tbody>
+      <tr><td>Geral &rsaquo; Nome do assistente</td><td>Organização na lista &mdash; <strong>a IA não usa</strong>.</td></tr>
+      <tr><td>Geral &rsaquo; Assinatura</td><td>Vale <strong>só para o chat</strong>.</td></tr>
+      <tr><td>Geral &rsaquo; Modelo de IA</td><td>O modelo de texto, que ajuda nas consultas durante a ligação.</td></tr>
+      <tr><td>Geral &rsaquo; Contexto inicial</td><td>O mais importante: quem ele é, como deve falar e quando transferir. Vale para <strong>voz e chat</strong>.</td></tr>
+      <tr><td>Geral &rsaquo; Marcadores de saída</td><td>Os motivos que ele pode informar ao transferir &mdash; a URA pode usar esse motivo. Digite cada um sem espaços e confirme com Enter (ex.: <code>falar-com-recepcao</code>).</td></tr>
+      <tr><td>Realtime &rsaquo; Modelo Realtime</td><td>O modelo que <strong>escuta e fala</strong> (Google ou OpenAI) &mdash; é outro campo, separado do Modelo de IA.</td></tr>
+      <tr><td>Realtime &rsaquo; Voz</td><td>O timbre. A lista separa femininas e masculinas, cada uma com estilo (Calorosa, Suave, Firme). Todas falam português do Brasil.</td></tr>
+      <tr><td>Realtime &rsaquo; Duração máxima</td><td>Limite da conversa em segundos. Quando acaba, a ligação é <strong>transferida, sem despedida</strong>.</td></tr>
+      <tr><td>Realtime &rsaquo; Iniciar conversa proativamente</td><td>Faz o assistente falar primeiro, assim que a ligação é atendida.</td></tr>
+      <tr><td>Realtime &rsaquo; Introdução</td><td>A frase de abertura, dita <strong>exatamente como escrita</strong> &mdash; use para o nome da empresa e o aviso de gravação.</td></tr>
+      <tr><td>Realtime &rsaquo; Resultado ao transferir / ao encerrar</td><td>Marcam o desfecho como <em>Neutro</em>, <em>Sucesso</em> ou <em>Falha</em>, para os relatórios.</td></tr>
+      <tr><td>Conhecimento</td><td>Liga a base de conhecimento da empresa.</td></tr>
+      <tr><td>Funções</td><td>Libera ações extras.</td></tr>
+      <tr><td>Testar</td><td>Chat de texto com a última versão salva. <strong>Não testa a voz.</strong></td></tr>
+    </tbody>
+  </table></div>
+
+  <figure class="figure">
+    <img src="assets/simplepbx/assistente-editor.jpg" alt="Editor do assistente com abas, perfil público, nome, assinatura, modelo de IA, contexto inicial, marcadores de saída e configurações realtime">
+    <figcaption>Editor do assistente: abas <em>Geral</em>, <em>Conhecimento</em>, <em>Procedimentos</em>, <em>Funções</em> (e as demais), com <strong>Perfil público</strong>, <strong>Nome</strong>, <strong>Assinatura</strong>, <strong>Modelo de IA</strong>, <strong>Contexto inicial</strong>, <strong>Marcadores de saída</strong> e o bloco <strong>Configurações Realtime</strong> (modelo, duração máxima e voz). Na captura: <code>gpt-4o-mini</code>, 120 s e voz Sulafat.</figcaption>
+  </figure>
+
+  <h4 id="assistente-exemplo">Exemplo: Sofia</h4>
+  <ol class="steps">
+    <li><strong>Adicionar &rsaquo; Criar</strong>; abra a engrenagem do <em>Novo assistente</em>.</li>
+    <li><strong>Nome</strong>: <em>Sofia - Clínica Vida Plena</em>. <strong>Assinatura</strong>: <em>Sofia</em>.</li>
+    <li><strong>Contexto inicial</strong>: fala em português com frases curtas, ajuda a agendar consultas, consulta a base de conhecimento e transfere quando o cliente pedir uma pessoa ou falar de pagamento.</li>
+    <li><strong>Marcadores de saída</strong>: <code>falar-com-recepcao</code>, <code>agendamento-concluido</code>, <code>assunto-financeiro</code>, <code>fora-do-escopo</code>.</li>
+    <li><strong>Modelo Realtime</strong>: <em>Gemini 3.8 live</em> (o padrão de um assistente novo é outro, mais antigo). <strong>Voz</strong>: <em>Sulafat</em> (feminina, calorosa). <strong>Duração máxima</strong>: <code>300</code> s.</li>
+    <li>Ligue <strong>Iniciar conversa proativamente</strong> e escreva a <strong>Introdução</strong>: nome da clínica, quem é a Sofia, aviso de gravação e a pergunta &ldquo;como posso ajudar?&rdquo;.</li>
+    <li><strong>Salvar</strong>. A Sofia já conversa &mdash; mas ainda não atende ligações: falta conectá-la a uma URA.</li>
+  </ol>
+
+  <h4 id="assistente-cuidados">Cuidados com assistentes</h4>
+  <ul>
+    <li><strong>Confira os padrões.</strong> Todo assistente novo nasce com o primeiro modelo da lista (mais antigo) e apenas <strong>120 segundos</strong> de conversa.</li>
+    <li><strong>Escolha o modelo antes da voz</strong> &mdash; trocar de modelo pode mudar a voz.</li>
+    <li><strong>A aba Testar é chat de texto</strong> e não testa a voz. Para ouvir, só ligando.</li>
+    <li><strong>Sem conversa proativa</strong> ele espera o cliente falar primeiro; <strong>sem Introdução</strong> a saudação muda a cada ligação e o aviso de gravação não é garantido.</li>
+    <li><strong>Sem chave válida ele não fala.</strong> Antes de investigar o fluxo, use <strong>Testar chave</strong>.</li>
+  </ul>
+
+
+
+  <h3 id="etapa-conectar-assistente">Etapa 9 &mdash; Conectar o assistente à telefonia</h3>
+  <p><span class="badge">Vídeo 09 · Conectar o assistente</span></p>
+  <p>O assistente não atende sozinho: a ligação precisa chegar até ele. O caminho é sempre o mesmo &mdash; e o assistente mora <strong>dentro de uma URA</strong>.</p>
+
+  <figure class="figure">
+    <svg viewBox="0 0 900 380" role="img" aria-labelledby="connTitle connDesc" style="width:100%;height:auto;display:block;padding:10px;">
+      <title id="connTitle">Montagem do assistente de voz na telefonia</title>
+      <desc id="connDesc">A rota de entrada entrega o DID à fila de URA 6200; a fila abre o fluxo Atendimento Sofia; o elemento Assistente conversa com o cliente e sai por Encerrado, ligado a Encerrar chamada, ou por Transferido, ligado a Transferir chamada 5000.</desc>
+      <defs>
+        <marker id="seta-c" markerWidth="10" markerHeight="10" refX="8.5" refY="3" orient="auto" markerUnits="strokeWidth">
+          <path d="M0,0 L8.5,3 L0,6 z" fill="#6b7280"/>
+        </marker>
+        <style>
+          .bx{fill:#ffffff;stroke:#6c3fb5;stroke-width:1.6}
+          .bx-plataforma{fill:#f1ebfa;stroke:#6c3fb5;stroke-width:1.8}
+          .bx-ia{fill:#fff7e6;stroke:#d98a00;stroke-width:1.8}
+          .bx-excecao{fill:#f3f4f6;stroke:#9ca3af;stroke-width:1.6}
+          .t{fill:#1f2430;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:13.5px;font-weight:700;text-anchor:middle}
+          .s{fill:#6b7280;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:11px;text-anchor:middle}
+          .lb{fill:#4a2a82;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:11px;font-weight:700;text-anchor:middle}
+          .ar{fill:none;stroke:#6b7280;stroke-width:1.8;marker-end:url(#seta-c)}
+        </style>
+      </defs>
+
+      <rect class="bx-plataforma" x="14" y="70" width="180" height="76" rx="8"/>
+      <text class="t" x="104" y="96">ROTA DE ENTRADA</text>
+      <text class="s" x="104" y="114">DID da empresa</text>
+      <text class="s" x="104" y="130">destino: URA</text>
+
+      <rect class="bx-plataforma" x="232" y="70" width="190" height="76" rx="8"/>
+      <text class="t" x="327" y="96">FILA DE URA</text>
+      <text class="s" x="327" y="114">6200 URA Sofia</text>
+      <text class="s" x="327" y="130">Servidor habilitado</text>
+
+      <rect class="bx" x="460" y="70" width="170" height="76" rx="8"/>
+      <text class="t" x="545" y="96">FLUXO</text>
+      <text class="s" x="545" y="114">Atendimento Sofia</text>
+      <text class="s" x="545" y="130">Ura avançada</text>
+
+      <rect class="bx-ia" x="668" y="70" width="218" height="76" rx="8"/>
+      <text class="t" x="777" y="92">ELEMENTO ASSISTENTE</text>
+      <text class="s" x="777" y="110">a Sofia conversa com o cliente</text>
+      <text class="s" x="777" y="126">saídas: Encerrado / Transferido</text>
+
+      <rect class="bx-excecao" x="460" y="230" width="170" height="66" rx="8"/>
+      <text class="t" x="545" y="256">ENCERRAR CHAMADA</text>
+      <text class="s" x="545" y="274">motivo: atendimento concluído</text>
+
+      <rect class="bx-excecao" x="668" y="230" width="218" height="66" rx="8"/>
+      <text class="t" x="777" y="256">TRANSFERIR CHAMADA</text>
+      <text class="s" x="777" y="274">5000 — grupo de toque Recepção</text>
+
+      <path class="ar" d="M194,108 L232,108"/>
+      <path class="ar" d="M422,108 L460,108"/>
+      <path class="ar" d="M630,108 L668,108"/>
+      <path class="ar" d="M777,146 L777,190 L545,190 L545,230"/>
+      <path class="ar" d="M777,146 L777,230"/>
+      <text class="lb" x="636" y="180">Encerrado</text>
+      <text class="lb" x="836" y="196">Transferido</text>
+      <text class="s" x="450" y="336">Saída solta = ligação sem desfecho: o assistente nunca desliga nem transfere sozinho.</text>
+    </svg>
+    <figcaption>Três peças: rota de entrada &rarr; fila de URA com o servidor ligado &rarr; fluxo com o elemento <em>Assistente</em>, cujas saídas <em>Encerrado</em> e <em>Transferido</em> precisam terminar em Encerrar/Transferir.</figcaption>
+  </figure>
+
+  <h4 id="conectar-montagem">Montagem, passo a passo</h4>
+  <ol class="steps">
+    <li><strong>Confira a chave de IA</strong> (Configurações &rsaquo; Geral &rsaquo; IA) com <strong>Testar chave</strong>. A Sofia usa modelo do Google &rarr; vale a chave do Google AI Studio.</li>
+    <li><strong>O assistente precisa existir</strong> com a voz configurada (<a href="#etapa-assistente">Etapa 8</a>).</li>
+    <li><strong>Fluxo</strong>: Configurações &rsaquo; Automação &rsaquo; Fluxo de Automação e URA &rsaquo; Adicionar &rarr; nome <em>Atendimento Sofia</em>, tipo <em>Ura avançada (Telefonia)</em> &rarr; <strong>Configurar fluxo</strong>.</li>
+    <li>No menu das estrelas, escolha <strong>Assistente</strong>. Ele <strong>já nasce com as duas saídas</strong> (<em>Encerrado</em> e <em>Transferido</em>). Edite e escolha a Sofia; <strong>Aplicar</strong>. Ligue o <strong>Início</strong> ao Assistente.</li>
+    <li><strong>Saída Encerrado</strong> &rarr; elemento <strong>Encerrar chamada</strong> (motivo <em>atendimento concluído</em>).</li>
+    <li><strong>Saída Transferido</strong> &rarr; <strong>Transferir chamada</strong> com número <code>5000</code> (grupo de toque da Recepção).</li>
+    <li>Sem triângulo laranja, <strong>Salvar</strong> e fechar.</li>
+    <li><strong>Fila de URA</strong>: Filas &rsaquo; Adicionar &rarr; <em>URA Sofia</em>, tipo <em>Telefonia (URA)</em>. Ligue <strong>Habilitar Servidor</strong>; em Configurações, <strong>Número de discagem</strong> <code>6200</code> e o fluxo <em>Atendimento Sofia</em>. <strong>Salvar</strong>.</li>
+    <li><strong>Rota de entrada</strong>: Adicionar &rarr; DID do número da Sofia, tipo de destino <em>URA</em>, destino <em>URA Sofia</em>.</li>
+  </ol>
+
+  <h4 id="conectar-teste">Teste</h4>
+  <ol class="steps">
+    <li>No <strong>painel de um atendente</strong> com ramal webphone <em>Disponível</em>, disque o número da fila de URA &mdash; <code>6200</code> &mdash; e não o DID da empresa.</li>
+    <li>A Sofia deve atender, apresentar-se, avisar da gravação e, ao pedido de &ldquo;falar com a recepção&rdquo;, transferir: o telefone da recepção toca.</li>
+    <li>Só depois de o teste passar é que o DID da empresa deve apontar para o assistente.</li>
+  </ol>
+
+  <h4 id="conectar-cuidados">Cuidados ao conectar</h4>
+  <ul>
+    <li><strong>A ordem importa:</strong> chave de IA &rarr; assistente &rarr; fluxo &rarr; fila de URA com servidor ligado &rarr; e só no fim a rota de entrada, que só aceita uma URA que já existe.</li>
+    <li><strong>O assistente não desliga nem transfere sozinho.</strong> Quem faz isso são os elementos ligados às saídas.</li>
+    <li><strong>Três relógios contam o tempo</strong> e <strong>vale o menor</strong>: a Duração máxima do assistente, o Tempo máximo em automação do PABX e a Duração máxima por chamada. Estourou o do assistente, ela é transferida sem despedida.</li>
+    <li><strong>Ligação muda não é defeito do fluxo.</strong> Comece pela chave (<strong>Testar chave</strong>) e ligue a conversa proativa com Introdução.</li>
+  </ul>
+
+
+
+  <h3 id="etapa-rotas-entrada">Etapa 10 &mdash; Rotas de entrada</h3>
+  <p><span class="badge">Vídeo 10 · Rotas de entrada</span></p>
+  <p><strong>Configurações &rsaquo; Telefonia &rsaquo; Rotas de Entrada</strong> &mdash; só o administrador vê o menu. A rota lê o número que o cliente discou &mdash; o <strong>DID</strong> &mdash; e consulta a lista: este número vai para tal destino.</p>
+
+  <h4 id="entrada-lista">A lista</h4>
+  <ul>
+    <li>Colunas: <strong>DID</strong>, <strong>Descrição</strong>, <strong>Destino</strong> e <strong>Estado</strong> (ativa/inativa).</li>
+    <li>A coluna <strong>Prioridade</strong> mostra a posição de cada rota; as setas mudam a posição, mas <strong>a nova ordem só vale depois de clicar em Publicar nova ordenação</strong>. <em>Descartar</em> volta atrás.</li>
+    <li>Como cada número tem uma só rota, não há disputa entre rotas: quem atende a ligação é a rota do número discado.</li>
+  </ul>
+
+  <h4 id="entrada-campos">Cadastro campo a campo</h4>
+  <div class="table-wrap"><table class="doc">
+    <thead><tr><th>Campo</th><th>Regra</th></tr></thead>
+    <tbody>
+      <tr><td>DID</td><td>O número que o cliente discou, <strong>do jeito que a operadora entrega</strong>: só números, sem espaço, parênteses ou traço. Pode ser o número completo com DDD ou só o final, conforme a operadora &mdash; na dúvida, pergunte a ela. <strong>Não muda depois de salvo</strong> (aparece com cadeado ao editar).</td></tr>
+      <tr><td>Descrição</td><td>Nome fácil de reconhecer. Só aparece nas listas; não muda o caminho da ligação.</td></tr>
+      <tr><td>Tipo de destino</td><td><strong>Ramal</strong>, <strong>Fila</strong>, <strong>Grupo de toque</strong>, <strong>URA</strong> ou <strong>Desligar</strong> (encerra na hora &mdash; útil para bloquear um número).</td></tr>
+      <tr><td>Destino</td><td>A segunda lista traz os destinos daquele tipo que já existem, <strong>com o número entre parênteses</strong>. Lista vazia = cadastre o destino primeiro (a tela avisa que não há destino daquele tipo).</td></tr>
+      <tr><td>Política de gravação</td><td><em>Herdar do tenant</em> segue a regra geral da empresa; <em>Sempre gravar</em> e <em>Nunca gravar</em> valem para este número.</td></tr>
+      <tr><td>Visão avançada &rsaquo; Filtro de CallerID</td><td>Faz a rota valer só para ligações de certos números; quem liga de outro número não entra nela.</td></tr>
+      <tr><td>Visão avançada &rsaquo; Rota ativa</td><td>Apenas organização: <strong>desmarcar não faz o número parar de atender</strong>. Para isso, só excluindo a rota.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h4 id="entrada-exemplo">Exemplo: o número principal</h4>
+  <ol class="steps">
+    <li><strong>DID</strong>: <code>1140001000</code> (só números).</li>
+    <li><strong>Descrição</strong>: <em>Número principal da clínica</em>.</li>
+    <li><strong>Tipo de destino</strong>: <em>URA</em> &rarr; destino <em>Boas-vindas</em>, <code>6100</code>.</li>
+    <li><strong>Política de gravação</strong>: <em>Herdar do tenant</em>.</li>
+    <li><strong>Adicionar</strong> &rarr; <em>Rota salva</em>; a rota entra no fim da lista, <em>Ativa</em>. Faça uma ligação de teste.</li>
+  </ol>
+
+  <figure class="figure">
+    <img src="assets/simplepbx/rota-entrada.jpg" alt="Formulário de rota de entrada com DID, descrição e tipo de destino">
+    <figcaption>Rota de entrada: DID (só números, imutável), descrição e o tipo de destino &mdash; Ramal, Fila, Grupo de toque, URA ou Desligar.</figcaption>
+  </figure>
+
+  <h4 id="entrada-cuidados">Cuidados com rotas de entrada</h4>
+  <ul>
+    <li><strong>Cada número tem uma só rota.</strong> Uma segunda rota para o mesmo DID &mdash; mesmo com filtro de CallerID &mdash; é recusada com <em>Número em uso</em>. Errou o número? Exclua a rota e crie outra.</li>
+    <li><strong>Destino novo não aparece na lista?</strong> A tela guarda essa lista no navegador por <strong>30 segundos</strong>. Aguarde meio minuto ou recarregue com F5 e abra a tela de novo.</li>
+    <li><strong>Desmarcar Rota ativa não desliga o número.</strong> Exclua a rota.</li>
+    <li><strong>Mudar destino ou filtro recria a rota por trás dos panos.</strong> Se aparecer aviso de rota perdida, cadastre de novo.</li>
+    <li><strong>A rota de entrada não conhece horário.</strong> O fora do expediente se resolve dentro da URA, com o elemento de verificação de horário de atendimento.</li>
+  </ul>
+
+
+
+  <h3 id="etapa-whatsapp">Etapa 11 &mdash; Chamadas de voz do WhatsApp</h3>
+  <p><span class="badge">Vídeo 11 · WhatsApp com voz</span></p>
+  <p>O WhatsApp da empresa ganha uma linha telefônica escondida no PABX, criada sozinha pelo sistema com um clique. Ao habilitar, ele <strong>liga as chamadas na Meta</strong>, cria o <strong>tronco</strong> e cria a <strong>rota de entrada</strong>. Você só escolhe o destino.</p>
+  <div class="callout warn">
+    <strong>Mão única.</strong> O sistema <strong>só recebe</strong> as ligações do WhatsApp; ligar para o cliente por lá não é possível.
+  </div>
+
+  <h4 id="whatsapp-passos">Habilitar, passo a passo</h4>
+  <ol class="steps">
+    <li><strong>Configurações &rsaquo; Filas</strong>, como administrador. Abra o filtro da coluna <strong>Tipo</strong> e escolha <strong>WA Cloud API</strong>.</li>
+    <li>Clique na setinha à esquerda e abra a fila. Na aba <strong>Conexão</strong> está o botão <strong>Configurar telefonia</strong> (ao lado, <em>Verificar saúde do número</em>).</li>
+    <li>O diálogo <strong>Configuração de Telefonia</strong> pergunta à Meta como o número está e mostra três indicadores: <strong>Status da Telefonia</strong> (chamadas habilitadas?), <strong>Visibilidade do Ícone de Chamada</strong> (o botão de telefone aparece para o cliente?) e <strong>SIP Habilitado</strong> (a Meta já entrega as ligações ao PABX?).</li>
+    <li>Clique em <strong>Habilitar Telefonia</strong> e escolha o <strong>Destino padrão</strong> &mdash; toda ligação que chegar a este WhatsApp vai para ele (depois dá para mudar editando a rota). Tipos: <em>Ramal</em>, <em>Fila</em>, <em>Grupo de toque</em>, <em>URA</em> (menu ou assistente) e <em>Desligar</em> (bloqueia chamadas).</li>
+    <li><strong>Confirmar e habilitar</strong> só funciona com um destino escolhido. Acompanhe as etapas na tela &mdash; habilitar na Meta, buscar credenciais (pode levar alguns segundos), cadastrar o tronco e criar a rota &mdash; e <strong>não feche a janela até acabar</strong>.</li>
+    <li>Ao final: <em>Telefonia habilitada e roteada com sucesso</em>; status <strong>Habilitada</strong>, ícone <strong>Visível</strong> e SIP <strong>habilitado</strong>.</li>
+  </ol>
+
+  <figure class="figure">
+    <img src="assets/simplepbx/telefonia-whatsapp-destino.jpg" alt="Diálogo Configuração de Telefonia no passo Destino padrão, com Tipo de destino Fila e o campo Destino">
+    <figcaption>Passo do <strong>Destino padrão</strong>: escolha o <em>Tipo de destino</em> (no exemplo, <em>Fila</em>) e depois o destino. <em>Confirmar e habilitar</em> só habilita com um destino escolhido &mdash; toda ligação que chegar a este WhatsApp vai para ele.</figcaption>
+  </figure>
+
+  <h4 id="whatsapp-conferencia">Conferência obrigatória</h4>
+  <ul>
+    <li><strong>Telefonia &rsaquo; Troncos</strong>: existe um tronco chamado <code>wacall</code> seguido do código da fila. Ele <strong>só nasce por este botão</strong>; o status <em>Desconhecido</em> é esperado, porque esse tronco não usa registro.</li>
+    <li><strong>Telefonia &rsaquo; Rotas de Entrada</strong>: procure <em>WhatsApp Cloud API</em> seguido do número. O destino é o que você escolheu &mdash; para mudar, edite esta rota.</li>
+  </ul>
+  <figure class="figure">
+    <img src="assets/simplepbx/telefonia-whatsapp-status.jpg" alt="Diálogo Configuração de Telefonia com Status da Telefonia Habilitada, ícone Visível, SIP Habilitado Sim e o botão Desabilitar Telefonia">
+    <figcaption>Depois de habilitar: <strong>Status da Telefonia</strong> = Habilitada, <strong>Visibilidade do Ícone de Chamada</strong> = Visível e <strong>SIP Habilitado</strong> = Sim, com o aviso de que <em>tronco e rota de entrada</em> foram criados automaticamente. O botão vermelho é o <em>Desabilitar Telefonia</em>.</figcaption>
+  </figure>
+
+  <p><strong>Desabilitar Telefonia</strong> fica no mesmo diálogo. Por segurança, o sistema pede que você digite o número do WhatsApp; só então desliga na Meta e <strong>apaga o tronco e a rota</strong>.</p>
+
+  <h4 id="whatsapp-cuidados">Cuidados</h4>
+  <ul>
+    <li><strong>O aviso verde não prova que deu tudo certo.</strong> Se uma etapa falhar <em>depois</em> de ligar na Meta, ele continua aparecendo &mdash; confira sempre Troncos e Rotas de Entrada.</li>
+    <li><strong>Só o administrador conclui.</strong> O supervisor liga a chamada na Meta, mas não cria o tronco nem a rota.</li>
+    <li><strong>As regras são da Meta.</strong> O número precisa ser oficial, fora do modo <em>Coexistence</em>, com limite diário liberado e pagamento válido; o portfólio empresarial no Meta Business precisa estar verificado. Recusa da Meta aparece na tela.</li>
+    <li><strong>Cadastre o destino antes.</strong> Lista de destino vazia = cadastre primeiro o recurso (a URA, a fila etc.).</li>
+    <li><strong><em>Número em uso</em></strong> significa que já existe uma rota para ele.</li>
+  </ul>
+
+  
+  <h4 id="whatsapp-numero-de-teste">O número de teste da Meta não recebe chamadas</h4>
+  <p>Quando o número é o <strong>número de teste público</strong> do aplicativo (o &ldquo;Test Number&rdquo;, com DDI dos Estados Unidos), três regras da Meta se somam &mdash; e nenhuma delas aparece no PABX:</p>
+  <ol class="steps">
+    <li><strong>As chamadas vêm desligadas nesse número.</strong> A Meta entrega o número de teste com mensagens funcionando e <em>chamadas desabilitadas</em>. É preciso ligar a telefonia nas configurações do próprio número: WhatsApp Manager &rsaquo; Ferramentas da conta &rsaquo; Números de telefone &rsaquo; selecione o número &rsaquo; aba <em>Chamadas</em> &rsaquo; ative <em>Permitir chamadas de voz</em> (e <em>Exibir botões de chamada</em>). Pela API, é o <code>POST /&lt;PHONE_NUMBER_ID&gt;/settings</code> com <code>{"calling": {"status": "ENABLED"}}</code>.</li>
+    <li><strong>A sinalização precisa estar em SIP e apontar para o PABX.</strong> O SimplePBX recebe a ligação por SIP, em <code>wa.meta.vc:5061/TLS</code>; no mesmo diálogo <em>Configurar telefonia</em> o indicador <strong>SIP Habilitado</strong> precisa estar em <em>Sim</em>. Com SIP desligado, a Meta espera a chamada por API/webhook e nada chega ao tronco.</li>
+    <li><strong>O número de teste só fala com a lista de destinatários.</strong> Um número de teste troca mensagens <em>e chamadas</em> apenas com os até <strong>5 números</strong> cadastrados em API Setup &rsaquo; <em>To</em>. Se o aparelho que vai ligar não estiver nessa lista, a chamada não completa &mdash; e no envio de mensagens o erro é <code>131030</code>.</li>
+  </ol>
+  <div class="callout warn">
+    <strong>Onde olhar primeiro quando a chamada não aparece.</strong> Confira o CDR (<a href="#cdr">Relatório de chamadas</a>) e o <a href="#debug-sip-tela">Debug SIP</a>. <strong>CDR vazio</strong> = a chamada nunca chegou ao PABX: o problema está antes dele (chamadas desligadas no número, SIP desligado na Meta ou telefone fora da lista de destinatários). <strong>CDR com a chamada e sem áudio ou sem atendimento</strong> = o problema está depois: tronco, rota de entrada ou destino sem atendente.
+  </div>
+  <p>Do lado do PABX, dois pontos merecem conferência depois que a chamada começa a chegar: o tronco do canal precisa de <strong>Autenticação = Nenhum</strong> e <strong>Tipo de match inbound = Padrão (PJSIP global)</strong> &mdash; a Meta não faz REGISTER nem autenticação SIP &mdash; e o <strong>destino da rota de entrada</strong> precisa ter alguém para atender (fila com atendente logado, ramal com webphone aberto ou grupo de toque). Destino sem atendente derruba a chamada mesmo com tudo o mais correto.</p>
+
+
+
+  <h3 id="etapa-gravacoes">Etapa 12 &mdash; Gravações e Debug SIP</h3>
+  <p><span class="badge">Vídeo 12 · Acompanhamento</span></p>
+  <p><strong>Telefonia &rsaquo; Gravações</strong> mostra o uso da cota, a próxima e a última execução da limpeza automática, os bytes liberados e o botão <strong>Forçar limpeza agora</strong>. Abaixo, a lista por período com <strong>Data, Origem, Destino, Duração, Disposition e Áudio</strong> (player e download).</p>
+  <figure class="figure">
+    <img src="assets/simplepbx/gravacoes.jpg" alt="Tela de gravações com cota, limpeza automática e lista com player de áudio">
+    <figcaption>Gravações: cota, próxima/última limpeza, &ldquo;Forçar limpeza agora&rdquo; e a lista com player. O download sai em <strong>OGG</strong> na telefonia simplificada.</figcaption>
+  </figure>
+  <p><strong>Telefonia &rsaquo; Debug SIP</strong> captura o tráfego SIP para investigar registro e chamada e permite <strong>Exportar JSON</strong> &mdash; equivale a ligar o logger do Asterisk, mas pela interface.</p>
+  <figure class="figure">
+    <img src="assets/simplepbx/debug-sip.jpg" alt="Tela de Debug SIP com tipo, ramal, identificador e duração">
+    <figcaption>Debug SIP: tipo, ramal, identificador e duração; botões <em>Iniciar captura</em> e <em>Exportar JSON</em>.</figcaption>
+  </figure>
+
+  
+
+  <h4 id="gravacoes-cota">Cota, retenção e transcrição</h4>
+<ul>
+    <li><strong>Cota de armazenamento.</strong> As gravações ocupam uma cota de espaço contratada na telefonia simplificada (quota total + eventual extra). Quando a cota se aproxima do limite, o sistema faz uma <strong>limpeza automática</strong> das gravações mais antigas.</li>
+    <li><strong>Retenção por espaço, não por prazo fixo.</strong> Uma gravação antiga pode deixar de existir quando o espaço acaba — não há um prazo fixo de guarda.</li>
+    <li><strong>Formato.</strong> Na telefonia simplificada o download da gravação vem em <strong>OGG</strong> (no PABX dedicado, em MP3).</li>
+    <li><strong>Transcrição automática.</strong> O sistema transcreve chamadas automaticamente <em>quando o agente atende pelo aplicativo desktop</em>; ligações atendidas por outro meio (softphone externo, telefone físico) ou conduzidas só por IA não são transcritas automaticamente — nesses casos, baixe a gravação e transcreva fora do sistema.</li>
+  </ul>
+
+  <h4 id="debug-sip-tela">Debug SIP: o que a tela mostra</h4>
+  <p>O <strong>Debug SIP</strong> captura o tráfego SIP para investigar problemas de registro e de chamada.</p>
+  <div class="table-wrap"><table class="doc">
+    <thead><tr><th>Coluna</th><th>Descrição</th></tr></thead>
+    <tbody>
+      <tr><td>Tipo</td><td>Natureza da captura.</td></tr>
+      <tr><td>Ramal</td><td>Ramal envolvido.</td></tr>
+      <tr><td>Identificador</td><td>Identificador da captura/chamada.</td></tr>
+      <tr><td>Duração (segundos)</td><td>Tempo de captura.</td></tr>
+    </tbody>
+  </table></div>
+  <p>A tela oferece <strong>Iniciar captura</strong> e <strong>Exportar JSON</strong> do resultado. Há limite de sessões de debug simultâneas.</p>
+
+
+
+  <h3 id="checklist">Conferência final</h3>
+  <ol class="steps">
+    <li><strong>Geral</strong>: idioma e política de gravação salvos na aba certa; limites revisados; IPs confiáveis só de endereços conhecidos.</li>
+    <li><strong>Ramais</strong>: 4 dígitos, senha forte, modo correto, usuário associado (vazio nos aparelhos) e destino em caso de falha.</li>
+    <li><strong>Troncos</strong>: nome válido e imutável, host/porta/transporte, usuário e senha da operadora, bina só com números, G.711 marcados.</li>
+    <li><strong>Rotas de saída</strong>: padrão começando por <code>_</code>, curinga com 4+ dígitos, um tronco, e uma ligação de teste feita.</li>
+    <li><strong>Grupos de toque</strong>: número de 3&ndash;8 dígitos sem colisão, tempo de toque, membros e destino se ninguém atender.</li>
+    <li><strong>Filas</strong>: tipo <em>Telefonia &rsaquo; Fila de atendimento</em>, número, estratégia, tempos e <strong>transbordo definido</strong>.</li>
+    <li><strong>URA</strong>: fluxo salvo sem triângulo laranja + fila de URA com número e <em>Habilitar Servidor</em> ligado + áudios <em>Enviados ao PABX</em>.</li>
+    <li><strong>Assistente</strong> (se houver): chave testada, modelo Realtime definido antes da voz, duração máxima, proativa e Introdução, e as duas saídas ligadas.</li>
+    <li><strong>Rotas de entrada</strong>: DID só com números, destino existente, ordem publicada e ligação de teste concluída.</li>
+    <li><strong>WhatsApp</strong> (se houver): tronco <code>wacall</code> e rota <em>WhatsApp Cloud API</em> presentes.</li>
+  </ol>
+
+
+
+  <h2 id="cdr">Relatório de chamadas (CDR)</h2>
+  <p>Além da tela de gravações, o relatório <strong>Relatórios › CDR e Gravações</strong> consolida as ligações com filtros de número, protocolo, resultado e período.</p>
+  <ul>
+    <li><strong>Atendidas x abandonadas.</strong> Para ver só as atendidas, selecione <em>Atendidas</em> no filtro <em>Resultado</em>. O relatório de abandonadas conta os abandonos da <em>fila</em> (registrados pelo sistema), enquanto o CDR lista os registros brutos de chamada do PABX — por isso os totais podem divergir mesmo no mesmo período, e isso não é necessariamente erro.</li>
+    <li><strong>Limite por consulta.</strong> A busca do CDR tem um teto de linhas por consulta (da ordem de 5.000 chamadas). Em períodos de muito volume, reduza o intervalo (por semana, por exemplo) em vez de pedir o mês inteiro.</li>
+    <li><strong>Sem acesso direto ao banco.</strong> Não há acesso ao banco de dados do PABX para consultas externas; a integração é feita pela API de telefonia.</li>
+  </ul>
+
+
+
+  <h2 id="import-export">Importar, exportar e API interna</h2>
+  <p>As telas de Ramais, Troncos, Rotas de Entrada/Saída e Grupos de Toque trazem os botões <strong>Importar/Exportar</strong>, que trabalham com arquivos CSV e usam a <strong>chave de API global</strong> da instância.</p>
+  <ul>
+    <li><strong>Exportação em CSV</strong> por recurso, e importação a partir de arquivo.</li>
+    <li><strong>Limite de volume.</strong> As operações de importação/exportação têm limite de <strong>1.000 linhas</strong> por operação ("Volume excedido (limite 1000 linhas)").</li>
+    <li><strong>Coluna protegida.</strong> A importação recusa colunas que começam com <code>tenant</code> ("Coluna 'tenant*' proibida em import") — esse campo é gerenciado pelo sistema.</li>
+    <li><strong>Exportação sensível.</strong> Há uma exportação específica para dados sensíveis (por exemplo, credenciais), tratada à parte.</li>
+  </ul>
+
+
+
+  <h2 id="diagnostico-geral">Diagnóstico: sintomas e códigos</h2>
+  <p>Um sintoma de tela quase sempre tem uma causa de cadastro, e uma falha de integração quase sempre tem um código. Estas duas listas resolvem a maior parte dos casos &mdash; e, quando o assunto é chamada que não completa, o caminho é medir: CDR, Debug SIP e o estado ao vivo do tronco e do ramal.</p>
+
+
+  <h3 id="erros-comuns">Sintomas ao configurar</h3>
+  <div class="table-wrap"><table class="doc">
+    <thead><tr><th>Sintoma</th><th>Causa provável / correção</th></tr></thead>
+    <tbody>
+      <tr><td>Ramal não salva</td><td>Número com 3 ou 5 dígitos &mdash; use sempre quatro.</td></tr>
+      <tr><td>Ramal novo em <em>Desconhecido</em></td><td>Normal: nenhum telefone conectou ainda.</td></tr>
+      <tr><td>Não consegue excluir o ramal</td><td>Ele é destino de rota ou membro de fila/grupo. Remova dessas listas primeiro. A confirmação pede o número do ramal.</td></tr>
+      <tr><td>Senha SIP fraca (recusa ao salvar)</td><td>Use 12&ndash;64 caracteres com letras, números e símbolos, sem sequências comuns.</td></tr>
+      <tr><td>&ldquo;Nenhum tronco cadastrado&rdquo; na rota de saída</td><td>Cadastre o tronco antes (Etapa 3).</td></tr>
+      <tr><td>Nome de tronco recusado</td><td>Só minúsculas, números, hífen e underline &mdash; e não muda depois de criado.</td></tr>
+      <tr><td>Tronco não pode ser excluído (&ldquo;número em uso&rdquo;)</td><td>Uma rota de saída usa este tronco. Exclua a rota primeiro.</td></tr>
+      <tr><td>Padrão de discagem recusado</td><td>Falta o sublinhado inicial ou o curinga não exige 4 dígitos.</td></tr>
+      <tr><td>Ligação externa não sai</td><td>Discou sem DDD; número curto (190) precisa de rota própria; ou a rota não existe mais (editar recria).</td></tr>
+      <tr><td>Botão Adicionar do grupo de toque cinza</td><td>Número fora de 3&ndash;8 dígitos ou tempo de toque fora de 5&ndash;600 s.</td></tr>
+      <tr><td>Grupo demora mais que o tempo configurado</td><td>Sequencial/Memória multiplicam o tempo por ramal.</td></tr>
+      <tr><td>Fila não aparece nos destinos da rota</td><td>O número colidiu com outro da telefonia (a tela pode ter dito &ldquo;salvo&rdquo;); recrie a fila com número livre.</td></tr>
+      <tr><td>Atendente não recebe chamada</td><td>Falta vínculo com a fila, login na fila ou ramal <em>Disponível</em> no painel.</td></tr>
+      <tr><td>URA não atende / silêncio</td><td>Falta a fila de URA com <em>Habilitar Servidor</em>, ou o número de discagem está repetido, ou o áudio não foi enviado ao PABX.</td></tr>
+      <tr><td>Assistente atende mudo</td><td>Chave de IA inválida (<strong>Testar chave</strong>) ou conversa proativa/Introdução desligadas.</td></tr>
+      <tr><td>Assistente não transfere</td><td>Saída <em>Transferido</em> sem elemento de transferência ligado &mdash; saída solta não tem desfecho.</td></tr>
+      <tr><td>DID recusado como &ldquo;Número em uso&rdquo;</td><td>Já existe rota para o número, mesmo que com filtro de CallerID.</td></tr>
+      <tr><td>Destino novo não aparece na rota</td><td>Cache de 30 s no navegador: aguarde ou recarregue com F5.</td></tr>
+      <tr><td>&ldquo;Telefonia habilitada&rdquo; mas o WhatsApp não toca</td><td>Confira o tronco <code>wacall</code> e a rota <em>WhatsApp Cloud API</em>; o aviso verde aparece mesmo se uma etapa falhar depois da Meta.</td></tr>
+      <tr><td>&ldquo;Telefonia indisponível&rdquo; em todas as telas</td><td>Serviço de telefonia fora do ar (bootstrap/AMI) &mdash; acione o suporte.</td></tr>
+      <tr><td>&ldquo;Volume excedido (limite 1000 linhas)&rdquo; ao importar</td><td>Divida o arquivo em lotes de até 1.000 linhas; remova colunas <code>tenant*</code>.</td></tr>
+    </tbody>
+  </table></div>
+
+
+
+  <h3 id="codigos-erro">Códigos e mensagens</h3>
   <div class="table-wrap"><table class="doc">
     <thead><tr><th>Código / mensagem</th><th>Significado</th></tr></thead>
     <tbody>
@@ -451,17 +1321,352 @@
     </tbody>
   </table></div>
 
+
+
+  <h2 id="api">API de telefonia</h2>
+  <p>Aqui a mesma telefonia é operada por integração, com os recursos da família <code>telephony_*</code>. O contrato é o mesmo das telas: o que muda é o público &mdash; scripts, provisionamento em lote e diagnóstico medido. Comece pelo estado do PABX, siga pelo mapa de identificadores e só então monte payloads.</p>
+
+
+  <h3 id="api-o-que-e">O que a API cobre</h3>
+  <p>A API de telefonia expõe as mesmas operações das telas de Telefonia: cadastrar ramais e troncos, montar rotas, criar grupos de toque e filas com número, publicar URAs telefônicas, definir política de gravação, ler o histórico de chamadas e rodar diagnósticos (registro de tronco, estado dos ramais, eventos SIP, captura de tráfego). Ela é a via indicada quando a operação é grande, repetitiva ou precisa nascer por script — e é o caminho mais seguro para <strong>investigar</strong> uma chamada que não completa, porque reúne, num mesmo lugar, o estado ao vivo do PABX.</p>
+  <ul>
+    <li><strong>Você provisiona em escala.</strong> Criar dezenas de ramais, filas e grupos a partir de um inventário, em vez de digitar tela a tela.</li>
+    <li><strong>Você integra telefonia ao restante da operação.</strong> Provisionar a telefonia de uma fila nova junto com o resto do cadastro, ou amarrar ramal e usuário do sistema no mesmo passo.</li>
+    <li><strong>Você diagnostica por medição.</strong> Ler o estado ao vivo dos troncos e ramais, o histórico de eventos SIP, os IPs bloqueados e a captura de tráfego, sem depender de adivinhação.</li>
+    <li><strong>Você governa gravação e cota.</strong> Definir quem grava (por elemento ou pelo padrão da instância) e acompanhar o uso do armazenamento das gravações.</li>
+  </ul>
+  <div class="callout tip">
+    <strong>Antes de configurar qualquer coisa, leia o guia.</strong> O recurso <code>telephony_guide</code> devolve o mapa das entidades e as receitas passo a passo (colocar uma operadora para funcionar, como o PABX identifica a entrada, BINA na saída e diagnóstico de tronco, entrada, saída e ramal). Ele é a fonte oficial das regras descritas nesta página; leia-o antes de montar um cenário do zero.
+  </div>
+
+
+
+  <h3 id="api-operacoes">As três operações públicas</h3>
+  <p>A API pública do sistema expõe três operações de telefonia, que funcionam tanto na telefonia simplificada quanto em instâncias ligadas a um PABX dedicado. Todas usam a <strong>chave de API global</strong> da instância (a chave de uma fila não é aceita) e se conectam pelo identificador da chamada, o <code>linkedid</code>.</p>
+  <div class="table-wrap"><table class="doc">
+    <thead><tr><th>Operação</th><th>O que faz</th></tr></thead>
+    <tbody>
+      <tr><td><code>simplepbxOriginate</code> (POST)</td><td>Origina uma chamada: informe o ramal em <code>from</code> e o destino em <code>to</code> (o <code>+</code> do país é removido). O ramal toca primeiro; ao atender, o sistema disca o destino. A resposta traz o <code>linkedid</code>.</td></tr>
+      <tr><td><code>simplepbxCalls</code></td><td>Consulta o histórico (CDR) por período (<code>from</code>/<code>to</code> em AAAA-MM-DD) com paginação. Uma mesma ligação pode ter várias linhas (uma por trecho), todas com o mesmo <code>linkedid</code>; o campo <code>hasRecording</code> indica se há gravação.</td></tr>
+      <tr><td><code>simplepbxRecordingDownload</code></td><td>Baixa a gravação de uma chamada pelo <code>linkedid</code>. O arquivo vem como anexo (OGG na telefonia simplificada).</td></tr>
+    </tbody>
+  </table></div>
+
+<h3 id="api-limites">Limites da API</h3>
+  <ul>
+    <li><strong>Histórico:</strong> janela máxima de <strong>31 dias</strong> por consulta e até <strong>500 linhas por página</strong> (100 por padrão). Os limites do dia são interpretados em <strong>UTC</strong>: no horário de Brasília, o dia consultado vai das 21h do dia anterior às 20h59 — amplie a janela em um dia se precisar cobrir o dia local inteiro.</li>
+    <li><strong>Gravações:</strong> até <strong>60 downloads por minuto</strong> e <strong>10 ao mesmo tempo</strong>.</li>
+    <li><strong>Na telefonia simplificada:</strong> o <code>callerId</code> precisa ser um dos números autorizados da conta, e o <code>trunkTag</code> escolhe a rota de saída por etiqueta.</li>
+    <li><strong>No PABX dedicado:</strong> os campos <code>trunkTag</code> e <code>callerId</code> são recusados; o destino aceita somente dígitos; limite de 60 chamadas originadas por minuto.</li>
+  </ul>
+  <div class="callout tip">
+    <strong>A API não empurra dados sozinha.</strong> Ela entrega o histórico e as gravações quando o seu sistema pede. A rotina que consulta periodicamente e grava na sua base (BI, data warehouse) fica do seu lado.
+  </div>
+
+  
+
+
+  <h3 id="api-antes-de-comecar">Antes de começar: status, versão e recursos</h3>
+  <p>Toda operação de telefonia começa pela leitura do estado geral. Os três primeiros recursos abaixo respondem "o PABX está no ar?", "o que ele oferece hoje?" e "como faço isso?".</p>
+  <div class="table-wrap"><table class="doc">
+    <thead><tr><th>Recurso</th><th>Para que serve</th></tr></thead>
+    <tbody>
+      <tr><td><code>telephony_status</code></td><td>Primeiro passo de qualquer diagnóstico: identificação/slug do tenant, status, idioma padrão, política de gravação padrão, limites de proteção (chamadas simultâneas e duração), IPs confiáveis e a flag <code>readonly</code> (tenant inativo).</td></tr>
+      <tr><td><code>telephony_diagnostics_capabilities</code></td><td>Versão do PABX e a lista de <code>features</code> que ele oferece — diz quais diagnósticos existem e quais campos de configuração são aceitos. <code>unreachable: true</code> significa que o PABX não respondeu agora (não é "sem recurso").</td></tr>
+      <tr><td><code>telephony_guide</code></td><td>O guia de operação: mapa das entidades e receitas passo a passo (com os tópicos <code>mapa</code>, <code>configurar_do_zero</code>, <code>identificacao_de_entrada</code>, <code>identificacao_de_saida</code>, <code>diagnosticar_tronco</code>, <code>diagnosticar_entrada</code>, <code>diagnosticar_saida</code>, <code>diagnosticar_ramal</code> e <code>chamadas_e_gravacoes</code>).</td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout warn">
+    <strong>Se <code>telephony_status</code> falhar, pare.</strong> Sem o PABX respondendo, as demais operações também falharão. Um erro <code>SIMPLEPBX_DISABLED</code> aqui significa que o tenant não subiu no PABX (falha de bootstrap), e não que a telefonia foi desligada da instância. Quando a telefonia está desligada de fato, estas ferramentas nem são oferecidas — e as telas abrem com o aviso "Telefonia indisponível".
+  </div>
+  <div class="callout tip">
+    <strong>Recurso que existe, mas este PABX não tem:</strong> campos novos de configuração são recusados com <code>TRUNK_FEATURE_UNSUPPORTED</code> quando a versão instalada ainda não os oferece. Consulte <code>telephony_diagnostics_capabilities</code> para saber o que está disponível antes de montar o payload.
+  </div>
+
+
+
+  <h3 id="api-mapa">Mapa das entidades e identificadores</h3>
+  <p>Cada cliente é um <strong>tenant</strong> (slug) num PABX compartilhado. Entender o identificador de cada peça evita o erro mais comum desse domínio: usar o <em>id do cadastro</em> onde o sistema espera o <em>número discável</em>.</p>
+  <div class="table-wrap"><table class="doc">
+    <thead><tr><th>Entidade</th><th>Identificador</th><th>Família de recursos</th></tr></thead>
+    <tbody>
+      <tr><td>Ramal</td><td><code>sipId</code> = <code>"{slug}_{numero}"</code> (texto)</td><td><code>telephony_extensions_*</code></td></tr>
+      <tr><td>Tronco</td><td>id <strong>numérico</strong> local; nome interno imutável</td><td><code>telephony_trunks_*</code></td></tr>
+      <tr><td>Rota de entrada / saída</td><td>id numérico e ordem (<code>reorder</code>)</td><td><code>telephony_inbound_routes_*</code> / <code>telephony_outbound_routes_*</code></td></tr>
+      <tr><td>Grupo de toque</td><td>id numérico para editar; número discável para usar como destino</td><td><code>telephony_ring_groups_*</code></td></tr>
+      <tr><td>Fila de telefonia</td><td>fila Omni do tipo 0 com número</td><td><code>telephony_queues_*</code></td></tr>
+      <tr><td>URA de telefonia</td><td>fila Omni do tipo 22 com número + fluxo Ivrs do tipo 3</td><td><code>telephony_ivrs_*</code></td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout warn">
+    <strong>Destino de roteamento é sempre o número discável (texto).</strong> Ramal <code>"1001"</code>, fila <code>"9001"</code>, grupo <code>"2000"</code>, URA = o número da fila do tipo 22 — nunca o id do cadastro. Antes de criar qualquer rota ou destino de falha, liste tudo com <code>telephony_list_destinations</code> (agrupa ramais, filas, grupos e URAs, com <code>{id, label}</code> onde <code>id</code> já é o número). Para um número livre, use <code>telephony_next_free_number</code>, que varre todos os domínios para não colidir.
+  </div>
+
+
+
+  <h3 id="api-ramais">Ramais (API)</h3>
+  <p>O ramal é o ponto de atendimento. A criação reaproveita a rotina oficial da plataforma (trava distribuída, checagem de cota e de conflito de número, gravação atômica com rollback e auditoria), então vale usá-la em vez de replicar o cadastro por fora.</p>
+  <div class="table-wrap"><table class="doc">
+    <thead><tr><th>Recurso</th><th>Operação</th></tr></thead>
+    <tbody>
+      <tr><td><code>telephony_extensions_list</code></td><td>Lista os ramais com número, callerid, perfil (webphone/external), estado de registro, usuário vinculado e os principais knobs. Paginação em memória; limite máximo 200. A senha SIP nunca aparece aqui.</td></tr>
+      <tr><td><code>telephony_extensions_get</code></td><td>Configuração completa: knobs PJSIP/AOR, ACL (permit/deny), destino de falha, usuário vinculado e política de gravação. Use antes de editar.</td></tr>
+      <tr><td><code>telephony_extensions_create</code></td><td>Cria o ramal. <strong>A senha SIP é devolvida apenas aqui</strong> — repasse-a ao aparelho. Com <code>userId</code>, já vincula ao usuário do sistema e habilita o softphone dele.</td></tr>
+      <tr><td><code>telephony_extensions_update</code></td><td>Edita (merge-patch: envie só o que muda). Os knobs PJSIP vão no <strong>nível raiz</strong> aqui, ao contrário do create, que os recebe dentro de <code>advanced</code>. O número do ramal não muda — crie outro e exclua o antigo.</td></tr>
+      <tr><td><code>telephony_extensions_get_secret</code></td><td>Devolve a senha SIP em texto claro, para reconfigurar um aparelho sem derrubar o registro. A leitura é auditada. Só ramais; senhas de tronco não são acessíveis.</td></tr>
+      <tr><td><code>telephony_extensions_regenerate_secret</code></td><td>Gera senha nova e propaga para o usuário vinculado. O aparelho atual perde o registro até ser reconfigurado.</td></tr>
+      <tr><td><code>telephony_extensions_get_status</code> / <code>_live_status</code></td><td>Estado do registro (cache) e estado ao vivo no PABX, com aparelho, IP de origem e chamadas em curso. Use <code>_live_status</code> para "não registra/não toca".</td></tr>
+      <tr><td><code>telephony_extensions_assign_user</code> / <code>_unassign_user</code></td><td>Vincula/desvincula o ramal a um usuário do sistema, gravando <code>sipuser</code>/<code>sippass</code> e (no vínculo) habilitando o softphone dele. Recusa com <code>EXTENSION_ALREADY_ASSIGNED</code> se outro usuário já usa o número.</td></tr>
+      <tr><td><code>telephony_extensions_get_webhooks</code> / <code>_set_webhooks</code></td><td>Webhooks de chamada do ramal, por evento: <em>received</em>, <em>placed</em>, <em>answered</em>, <em>ended</em>, <em>missed</em>, <em>transferred</em>. Credenciais saem como <code>***</code>; devolva o trecho sem alteração para manter o valor guardado.</td></tr>
+      <tr><td><code>telephony_extensions_delete</code></td><td>Remove o ramal e desvincula o usuário. Recusa, por padrão, se o ramal ainda é destino de rotas, membros de fila ou grupos; <code>force=true</code> remove essas referências. Exige <code>confirm=true</code>.</td></tr>
+    </tbody>
+  </table></div>
+  <p>Exemplo — criar um ramal já vinculado a um usuário, com o próximo número livre:</p>
+  <pre><code>// 1. Descobrir o próximo número livre (varre ramais, filas, grupos e URAs)
+telephony_next_free_number { "type": "extension" }        // → { "number": "1007" }
+
+// 2. Criar o ramal e vinculá-lo ao usuário do sistema
+telephony_extensions_create {
+  "number": "1007",
+  "name": "Ana Souza",
+  "mode": "webphone",
+  "userId": 841,
+  "recordingPolicy": "indiferente"
+}
+// → devolve o sipId e a SENHA SIP (única vez). Guarde/entregue agora.</code></pre>
+  <div class="callout tip">
+    <strong>Perfil do ramal.</strong> <code>webphone</code> é o softphone do próprio sistema (WebSocket seguro + mídia criptografada); <code>external</code> é um telefone IP ou softphone de terceiros (UDP/TCP/TLS). O perfil é escolhido na criação (campo <code>mode</code>); na edição não há campo único — ajuste <code>transport</code> e, em <code>advanced</code>, os ajustes de WebRTC e criptografia de mídia, ou recrie o ramal com o perfil correto.
+  </div>
+
+
+
+  <h3 id="api-troncos">Troncos SIP (API)</h3>
+  <p>O tronco é a ligação com a operadora. Na criação, <code>authMode</code> e <code>registerDirection</code> são <strong>dimensões independentes</strong> — confundir as duas é a causa mais comum de tronco fora do ar.</p>
+  <ul>
+    <li><strong>Operadora/ITSP que registra</strong> (caso clássico): <code>authMode="outbound"</code> + <code>registerDirection="outbound"</code> + <code>matchInboundAuth="registro"</code>.</li>
+    <li><strong>Tronco autenticado por IP, sem registro:</strong> <code>authMode="none"</code> + <code>registerDirection="none"</code> + <code>matchInboundAuth="ip_did"</code>, com os <code>dids</code> e <code>providerIps</code>.</li>
+    <li><strong>Só saída (não recebe):</strong> <code>matchInboundAuth="none"</code>.</li>
+  </ul>
+  <div class="table-wrap"><table class="doc">
+    <thead><tr><th>Recurso</th><th>Operação</th></tr></thead>
+    <tbody>
+      <tr><td><code>telephony_trunks_create</code></td><td>Cria o tronco SIP. Devolve <code>{sipId, name, id, warnings}</code> — <code>id</code> é o id numérico usado em <code>troncoId</code> das rotas. Os <code>warnings</code> do PABX devem ser repassados (ex.: <code>did_sem_rota</code>).</td></tr>
+      <tr><td><code>telephony_trunks_list</code> / <code>_get</code></td><td>Lista (id, nome, host, transporte, codecs, callerId, modo e online) e detalha (campos avançados, identificação de entrada efetiva, registro e identidade de saída). Senhas nunca são retornadas.</td></tr>
+      <tr><td><code>telephony_trunks_update</code></td><td>Merge-patch: envie só o que muda; o nome é imutável. Atenção à assimetria: aqui a porta é <code>porta</code> (na criação é <code>port</code>). <code>PBX_TIMEOUT_UNKNOWN_OUTCOME</code> = releia antes de repetir.</td></tr>
+      <tr><td><code>telephony_trunks_live_status</code> / <code>_get_status</code></td><td>Estado ao vivo calculado pelo PABX: <code>online</code>/<code>degraded</code>/<code>failed</code>/<code>offline</code>/<code>unknown</code>, motivo, registro (status, próximo REGISTER, último evento com código SIP) e contatos.</td></tr>
+      <tr><td><code>telephony_trunks_register</code> / <code>_qualify</code></td><td>Força um novo REGISTER (não altera configuração) e envia um SIP OPTIONS para medir alcance/latência do host. <code>PBX_DIAG_RATE_LIMITED</code> = repetido rápido demais.</td></tr>
+      <tr><td><code>telephony_trunks_list_calls</code></td><td>Últimas chamadas do tronco, com <code>disposition</code>, <code>hangupcause</code> e <code>sip_code</code> — é onde se vê <em>por que</em> a chamada falhou.</td></tr>
+      <tr><td><code>telephony_trunks_trace_start</code> / <code>_get</code> / <code>_stop</code></td><td>Captura as mensagens SIP trocadas com a operadora por 30–120 s. Credenciais e nonces saem mascarados. Limites: 1 captura por servidor por vez e 1 por cliente a cada 5 min.</td></tr>
+      <tr><td><code>telephony_trunks_delete</code></td><td>Remove o tronco. Recusa, por padrão, quando há rotas de saída apontando para ele; <code>force=true</code> exclui também essas rotas. Exige <code>confirm=true</code>.</td></tr>
+    </tbody>
+  </table></div>
+  <p>Exemplo — tronco de operadora que registra:</p>
+  <pre><code>telephony_trunks_create {
+  "name": "Operadora SIP",
+  "host": "sip.operadora.com.br",
+  "port": 5060,
+  "transport": "udp",
+  "authMode": "outbound",
+  "registerDirection": "outbound",
+  "matchInboundAuth": "registro",
+  "username": "usuario",
+  "password": "senha",
+  "callerIdPadrao": "1130000000",
+  "codecs": ["g711a", "g711u"]
+}
+// Confirme depois: telephony_trunks_live_status → status "online", registration.status "Registered".</code></pre>
+
+
+
+  <h3 id="api-rotas">Rotas de entrada e de saída (API)</h3>
+  <p>As rotas decidem para onde vai cada chamada. A regra de ouro — <strong>listar os destinos antes</strong> — vale para as duas. Os destinos vêm de <code>telephony_list_destinations</code>.</p>
+  <h4 id="rota-entrada">Rotas de entrada</h4>
+  <p>Uma rota liga um <strong>DID</strong> (o número recebido) a um destino. Cada DID tem <em>uma</em> rota: a prioridade só ordena a listagem, não decide nada na chamada. O destino é validado antes de gravar (<code>DESTINATION_NOT_FOUND</code>) e o DID precisa ser único (<code>EXTENSION_CONFLICT</code>).</p>
+  <pre><code>// 1. Descobrir o número discável do destino (fila de telefonia, por exemplo)
+telephony_list_destinations {}     // → { "filas": [ { "id": "9001", "label": "Vendas" } ], ... }
+
+// 2. Criar a rota de entrada
+telephony_inbound_routes_create {
+  "did": "1130001234",
+  "destinoTipo": "queue",
+  "destinoId": "9001"
+}</code></pre>
+  <div class="callout warn">
+    <strong>Editar pode recriar a rota com novo id.</strong> Em <code>telephony_inbound_routes_update</code>, quando <code>did</code>, <code>destinoTipo</code>, <code>destinoId</code> ou <code>padraoCaller</code> mudam, a rota é recriada e a resposta traz <code>{id: &lt;novo&gt;, recreated: true, previousId}</code> — passe a usar o novo id. <code>INBOUND_ROUTE_LOST</code> indica que a recriação falhou e o DID ficou sem rota. Desativar a rota (<code>ativa=false</code>) <strong>não</strong> remove o roteamento no PABX: para deixar de atender o DID, exclua a rota.
+  </div>
+  <h4 id="rota-saida">Rotas de saída</h4>
+  <p>A rota de saída casa um <strong>padrão de discagem</strong> (estilo Asterisk, iniciado por <code>_</code>) com um tronco. Obtenha o <code>troncoId</code> em <code>telephony_trunks_list</code>. Quando dois padrões casam o mesmo número, o PABX testa primeiro o de <strong>texto mais longo</strong>; a prioridade decide apenas entre rotas do <em>mesmo</em> padrão (filtro de origem, campo <code>origens</code>).</p>
+  <pre><code>telephony_outbound_routes_create {
+  "descricao": "Celular com DDD",
+  "padrao": "_ZZ9XXXXXXXX",
+  "troncoId": 12
+}</code></pre>
+  <div class="callout warn">
+    <strong>O "0" de saída é consumido antes.</strong> Padrão iniciado por <code>0</code> nunca casa, porque o zero discado é retirado antes do contexto de saída. Para 0800/0300, use por exemplo <code>_800XXXXXXX</code> com <code>prependDigits="0"</code>. Em PABX sem o recurso <code>outbound_origins</code>, alterar padrão, tronco, tag, strip/prepend, callerId ou prioridade <strong>recria</strong> a rota com novo id (a resposta traz <code>recreated: true</code>); só descrição e ativa não recriam. E, como nas rotas de entrada, <code>ativa=false</code> não tira a rota do dialplan — para parar de usar o caminho, exclua a rota.
+  </div>
+
+
+
+  <h3 id="api-grupos">Grupos de toque (API)</h3>
+  <p>Um grupo de toque é um número interno que, ao ser discado — ou usado como destino de rota, transbordo de fila ou destino de falha —, chama os ramais membros conforme a estratégia escolhida.</p>
+  <div class="table-wrap"><table class="doc">
+    <thead><tr><th>Recurso</th><th>Operação</th></tr></thead>
+    <tbody>
+      <tr><td><code>telephony_ring_groups_create</code></td><td>Cria o grupo. Sem <code>recordingPolicy</code>, ele nasce <strong>gravando</strong>. O número é validado contra ramais, filas, outros grupos e URAs.</td></tr>
+      <tr><td><code>telephony_ring_groups_list</code> / <code>_get</code></td><td>Lista/detalha com id numérico (editar/excluir), número discável (destino), estratégia, tempo de toque, membros na ordem e destino "se ninguém atender".</td></tr>
+      <tr><td><code>telephony_ring_groups_update</code></td><td>Edita (o número é imutável). <code>membros</code> <strong>substitui</strong> a lista inteira, na ordem informada.</td></tr>
+      <tr><td><code>telephony_ring_groups_add_member</code> / <code>_remove_member</code></td><td>Inclui (no fim) ou tira um ramal sem reenviar os demais; idempotentes.</td></tr>
+      <tr><td><code>telephony_ring_groups_delete</code></td><td>Remove o grupo. Recusa quando o número é destino de rota, "se ninguém atender" ou transbordo; <code>force=true</code> exclui mesmo assim. Exige <code>confirm=true</code>.</td></tr>
+    </tbody>
+  </table></div>
+
+
+
+  <h3 id="api-filas-uras">Filas de telefonia e URAs (API)</h3>
+  <p>As filas de voz e as URAs telefônicas são, por dentro, filas do sistema: a <strong>fila de telefonia</strong> é do tipo 0 (com número) e a <strong>URA de telefonia</strong> é do tipo 22 (número + fluxo). O lado PABX é provisionado de forma assíncrona — sempre confira se ele subiu.</p>
+  <h4 id="filas">Filas de telefonia (type 0)</h4>
+  <div class="table-wrap"><table class="doc">
+    <thead><tr><th>Recurso</th><th>Operação</th></tr></thead>
+    <tbody>
+      <tr><td><code>telephony_queues_create</code></td><td>Cria a fila e dispara o provisionamento no PABX. Se o PABX não criar o lado telefônico, a fila fica criada no sistema e a resposta traz <code>pbxWarnings</code> — corrija e use <code>telephony_queues_provision</code>. A fila nasce ativa porém <code>enabled=0</code> em operação; ajuste depois em <code>queues_update</code>.</td></tr>
+      <tr><td><code>telephony_queues_list</code></td><td>Junta a configuração telefônica real lida do PABX (estratégia, música, tempos, transbordo, gravação) e diz se o lado PABX existe (<code>pbxProvisioned</code>) e, quando não, o motivo em <code>pbxReason</code>.</td></tr>
+      <tr><td><code>telephony_queues_provision</code></td><td>Cria, repara ou corrige o lado PABX da fila (o mesmo botão "Criar telefonia desta fila"). <code>action</code> diz o que foi feito: <code>created</code>, <code>repaired</code>, <code>renumbered</code> ou <code>unchanged</code>.</td></tr>
+      <tr><td><code>telephony_queues_set_config</code></td><td>Define estratégia, música de espera, tempos, transbordo e gravação. Só em filas tipo 0. Cuidado: <code>pbx_max_wait_time</code> é <strong>tempo</strong> de espera e <code>pbx_max_callers</code> é <strong>quantidade</strong> de chamadas em espera.</td></tr>
+      <tr><td><code>telephony_queues_set_fixed_members</code> / <code>_get_fixed_members</code></td><td>Membros fixos (sempre na fila, sem depender de login do agente) versus o vínculo dinâmico agente↔fila. Máximo de 500 fixos por fila.</td></tr>
+      <tr><td><code>telephony_queues_list_moh</code></td><td>Músicas de espera disponíveis (áudios da galeria que já chegaram ao PABX). O campo <code>musicclass</code> é o valor a informar em <code>pbx_moh</code>; <code>"default"</code> vale sempre.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout warn">
+    <strong>Fila marcada como legada.</strong> <code>pbxLegacy=true</code> indica fila criada pela primeira versão da integração: as chamadas dela não são gravadas e tempo máximo de espera/transbordo não valem até ser reprovisionada com <code>telephony_queues_provision</code>. Erro <code>PBX_TENANT_MISSING</code> = o tenant desta instância não existe no PABX (nenhuma fila tem telefonia).
+  </div>
+  <h4 id="uras">URAs de telefonia (type 22)</h4>
+  <p>Uma URA telefônica é o ponto de entrada discável de um fluxo do tipo <strong>URA Telefônica</strong> (type 3). O fluxo precisa existir antes.</p>
+  <pre><code>// 1. O fluxo precisa ser do tipo 3 (URA Telefônica) — criado antes em Automações
+// 2. Publicar como URA de telefonia: cria a fila type=22, associa o fluxo
+//    e o número, e o PABX provisiona o aplicativo e o dialplan
+telephony_ivrs_create {
+  "name": "URA Recepção",
+  "number": "5001",
+  "ivrId": 7331
+}
+// Para receber chamadas externas nesta URA, crie depois uma rota de entrada
+// com destinoTipo "ivr" e destinoId igual ao número informado aqui (5001).</code></pre>
+  <p class="note">Use <code>telephony_ivrs_list</code> para confirmar que o aplicativo correspondente já está provisionado no PABX, e <code>telephony_ivrs_update</code> para trocar nome, número ou fluxo — trocar número ou fluxo faz o PABX remover o provisionamento antigo e criar o novo.</p>
+
+
+
+  <h3 id="api-gravacao">Gravação, histórico e transcrição</h3>
+  <p>A política de gravação combina ao longo de toda a cadeia da chamada (padrão da instância, e por elemento: ramal de origem e destino, tronco, rota, fila, grupo, URA), com a precedência <strong>não gravar &gt; gravar &gt; indiferente</strong>: qualquer <code>nao_gravar</code> na cadeia (inclusive o padrão da instância) veta a gravação; só <code>indiferente</code> em tudo = não grava.</p>
+  <div class="table-wrap"><table class="doc">
+    <thead><tr><th>Recurso</th><th>Operação</th></tr></thead>
+    <tbody>
+      <tr><td><code>telephony_recording_policy_get</code> / <code>_set</code></td><td>Lê e define a política de um <strong>tronco, rota de entrada ou rota de saída</strong> (<code>gravar</code>/<code>nao_gravar</code>/<code>indiferente</code>). Ramais, filas e grupos têm o campo de gravação nas próprias ferramentas; o padrão da instância fica em <code>telephony_general_update</code>.</td></tr>
+      <tr><td><code>telephony_recordings_storage_status</code></td><td>Uso do armazenamento das gravações: bytes usados, quantidade, gravação mais antiga, cota, percentual e a última/próxima limpeza. A limpeza roda de madrugada e só apaga quando o uso passou da cota (remove as mais antigas até voltar ao limite).</td></tr>
+      <tr><td><code>telephony_calls_list</code></td><td>Histórico (CDR) do PABX numa janela de <strong>até 31 dias</strong>: <code>id</code>, <code>calldate</code>, <code>linkedid</code>, <code>src</code>, <code>dst</code>, <code>duration</code>, <code>billsec</code>, <code>disposition</code>, <code>recordingAvailable</code>. Filtros por ramal, <code>disposition</code> e <code>onlyWithRecording</code>.</td></tr>
+      <tr><td><code>telephony_channels</code></td><td>Canais ativos agora: canal, estado, duração, origem/destino, tronco, total de chamadas em curso e o limite de simultâneas. Use para "chamada presa" ou "linha ocupada".</td></tr>
+      <tr><td><code>telephony_call_transcription</code></td><td>Transcrição e avaliação por IA de uma chamada, pelo <code>linkedid</code>: segmentos (falante, papel, início, fim, texto) e a avaliação noturna quando já feita. Respostas longas são cortadas em <code>maxChars</code>.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout warn">
+    <strong>Informe o fuso ao filtrar por data.</strong> Em <code>telephony_calls_list</code>, as datas sem fuso são interpretadas no fuso do servidor ou em UTC — informe sempre o deslocamento (ex.: <code>"-03:00"</code>), senão o recorte sai deslocado de algumas horas.
+  </div>
+
+
+
+  <h3 id="api-diagnostico">Diagnósticos por medição</h3>
+  <p>Quando uma chamada não completa, o caminho é medir, não adivinhar. Os recursos abaixo formam o kit de investigação; os roteiros prontos estão no <code>telephony_guide</code>.</p>
+  <div class="table-wrap"><table class="doc">
+    <thead><tr><th>Recurso</th><th>Para que serve</th></tr></thead>
+    <tbody>
+      <tr><td><code>telephony_sip_events</code></td><td>Eventos SIP gravados pelo PABX: <em>registration</em> (registro de tronco/ramal), <em>contact</em> (conectividade), <em>security</em> (tentativa recusada — senha errada, IP não autorizado, com o IP de origem) e <em>call_failed</em> (falha com o código SIP). Filtra por tronco, ramal, tipo e período.</td></tr>
+      <tr><td><code>telephony_bans</code></td><td>IPs bloqueados automaticamente por tentativas com senha errada que atingem este cliente. Explica o ramal ou tronco que "parou do nada". O bloqueio expira sozinho; corrija a senha do aparelho.</td></tr>
+      <tr><td><code>telephony_extensions_live_status</code></td><td>Estado ao vivo dos ramais no PABX, com aparelho/softphone, IP de origem e chamadas em curso — para "não registra/não toca" e para saber de onde ele registra.</td></tr>
+      <tr><td><code>telephony_trunks_live_status</code></td><td>Estado ao vivo dos troncos (primeiro passo de "tronco não funciona"), com motivo, registro e último evento.</td></tr>
+      <tr><td><code>telephony_trunks_trace_start</code> / <code>_get</code></td><td>Captura do diálogo SIP com a operadora. As mensagens são muitas e grandes: a resposta vem em janelas (<code>maxChars</code>, <code>nextAfterSeq</code>, <code>more</code>) — para ler o diálogo, ordene por <code>ts</code> (o <code>seq</code> é estável, mas não cronológico).</td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout tip">
+    <strong>Métricas e relatórios de voz.</strong> Além do CDR, os atendimentos por voz aparecem nos relatórios personalizados (cubos de chamadas) quando o recurso de relatórios existe na instância — a ligação entre os dois é assunto do capítulo <a href="relatorios-cubos.html">Relatórios: Cubos e Medidas</a>.
+  </div>
+
+
+
+  <h3 id="api-receita">Receita completa: colocar uma operadora para funcionar</h3>
+  <p>A trilha abaixo põe uma operadora para receber e fazer ligações. Configure sempre de trás para a frente: ramais e troncos, depois as rotas de saída, e só no fim as rotas de entrada — que só aceitam apontar para destinos que já existem.</p>
+  <ol class="steps">
+    <li><strong>Confirme o PABX.</strong> <code>telephony_status</code> (tenant ativo?) e <code>telephony_diagnostics_capabilities</code> (quais recursos a versão oferece).</li>
+    <li><strong>Crie o tronco.</strong> Operadora que registra: <code>authMode="outbound"</code> + <code>registerDirection="outbound"</code> + <code>matchInboundAuth="registro"</code>. Por IP sem registro: <code>authMode="none"</code> + <code>registerDirection="none"</code> + <code>matchInboundAuth="ip_did"</code> com <code>dids</code> e <code>providerIps</code>. Informe o <code>callerIdPadrao</code> (número liberado pela operadora).</li>
+    <li><strong>Confirme o registro.</strong> <code>telephony_trunks_live_status</code> deve mostrar <code>status "online"</code> e <code>registration.status "Registered"</code>. Se estiver offline ou recusado, siga o roteiro "diagnosticar_tronco".</li>
+    <li><strong>Monte os destinos.</strong> Crie ramais (número livre por <code>telephony_next_free_number</code>), filas, grupos e URAs se necessário, e confira tudo em <code>telephony_list_destinations</code>.</li>
+    <li><strong>Saída.</strong> <code>telephony_outbound_routes_create</code> com o padrão Asterisk (ex.: <code>_ZZ[2-5]XXXXXXX</code> fixo com DDD, <code>_ZZ9XXXXXXXX</code> celular com DDD, <code>_55X.</code> com DDI) apontando para o <code>troncoId</code>. Use <code>callerIdOverride</code> só se a rota deve sair com número diferente do <code>callerIdPadrao</code> do tronco.</li>
+    <li><strong>Entrada.</strong> <code>telephony_inbound_routes_create</code> com o DID <strong>exatamente como a operadora entrega</strong> (com ou sem 55/DDD — confirme num trace ou em <code>telephony_sip_events</code>) e o número discável do destino.</li>
+    <li><strong>Teste de verdade.</strong> Faça uma ligação e confira <code>telephony_trunks_list_calls</code> (<code>disposition</code>/<code>sip_code</code>). Se falhar, siga os roteiros "diagnosticar_entrada" e "diagnosticar_saida".</li>
+  </ol>
+
+
+
+  <h3 id="api-startcall">Chamadas originadas por fluxo e assistente de voz</h3>
+  <p>A telefonia conversa com as automações em dois pontos: um elemento de fluxo que <strong>origina</strong> chamadas e o assistente de IA que <strong>atende</strong> por voz.</p>
+  <h4 id="el-startcall">Elemento <code>startCall</code> (type 142)</h4>
+  <p>O elemento faz o PABX <strong>ligar para um número</strong> e, quando a pessoa atende, entrega a chamada no destino escolhido — um ramal, uma fila, uma URA telefônica ou um grupo de toque —, exatamente como uma chamada que chega por um número de entrada. O destino é informado pelo <strong>número discável</strong> (o mesmo valor usado nas rotas de entrada).</p>
+  <ul>
+    <li><strong>Dispara e segue.</strong> O elemento não espera ninguém atender: assim que o PABX aceita, a chamada vive o ciclo normal (entra na fila, dispara a URA do destino, aparece no relatório) e o fluxo segue imediatamente.</li>
+    <li><strong>Resultado da chamada por <code>endAutomationId</code>.</strong> O atendimento em si (atendeu, ocupado) <em>não</em> volta para este fluxo. Para agir sobre ele, informe <code>endAutomationId</code>: quando a chamada termina, a automação indicada roda sem atendimento associado, com uma cópia das variáveis deste fluxo e as variáveis da categoria <code>call_end</code> (<code>call_end_answered</code>, <code>call_end_status</code>, <code>call_end_duration</code>, <code>call_end_connected_time</code>, <code>call_end_linkedid</code>, entre outras).</li>
+    <li><strong>Erro não interrompe.</strong> A variável de resultado recebe o identificador da chamada quando ela é aceita; quando não é, uma variável de mesmo nome com o sufixo <code>_error</code> recebe o motivo (destino inexistente, número inválido, bina não autorizada, limite por minuto atingido) e o fluxo segue pelo caminho único de saída.</li>
+  </ul>
+  <div class="callout warn">
+    <strong>Limites do <code>startCall</code>.</strong> O ramal só é alcançável quando o número tem 4 dígitos; a bina, quando informada, precisa ser um número já cadastrado no tenant (callerId padrão de um tronco ou um número de entrada), senão a chamada é recusada; e há um teto de chamadas originadas por fluxo por minuto na instância inteira, para que um fluxo em laço não derrube a telefonia. No chat de teste ("Testar") a chamada <strong>não</strong> é originada de verdade. O elemento exige a telefonia integrada habilitada na instância — sem ela, não aparece na paleta e, se já existir num fluxo, é ignorado com erro registrado no depurador.
+  </div>
+  <h4 id="assistente-voz-realtime">Assistente de IA que atende ligações</h4>
+  <p>Um assistente em modo <strong>voz</strong> entra na ligação pelo elemento de assistente dentro do fluxo da URA telefônica (type 3). Os modelos de voz e as vozes disponíveis são listados por <code>assistants_list_realtime_models</code>, que separa os <strong>modelos</strong> (por provedor) das <strong>vozes</strong> (nome, gênero, estilo). É por ele que você escolhe a voz do atendimento e confere o que a instância oferece hoje.</p>
+
+
+
+  <h3 id="api-nao-alcancavel">O que não é alcançável pela API</h3>
+  <p>Dois ajustes existem apenas na tela de <strong>Configurações gerais</strong> da telefonia e não têm operação equivalente na API:</p>
+  <ul>
+    <li>Os <strong>webhooks gerais de chamada</strong> da instância (chamada recebida, realizada, atendida, encerrada e perdida). Os webhooks <em>por ramal</em>, esses sim, estão em <code>telephony_extensions_set_webhooks</code>.</li>
+    <li>As <strong>automações em todas as chamadas</strong> (ao iniciar e ao encerrar). Para uma ligação originada por fluxo, o gancho equivalente é o <code>endAutomationId</code> do elemento <code>startCall</code>.</li>
+  </ul>
+  <p>Também não são acessíveis pela API: ouvir ou baixar o áudio de uma gravação (só pela tela) e as credenciais de tronco (somente as senhas de ramal podem ser lidas). A exclusão de uma fila ou URA de telefonia é feita pela operação usual de filas (o lado PABX sai junto); antes, aponte para outro destino as rotas e transbordos que usam o número dela.</p>
+
+
+
+  <h3 id="api-erros">Erros da API, um a um</h3>
+  <div class="table-wrap"><table class="doc">
+    <thead><tr><th>Código</th><th>Significado e saída</th></tr></thead>
+    <tbody>
+      <tr><td><code>SIMPLEPBX_DISABLED</code></td><td>O tenant não subiu no PABX (falha de bootstrap). Não é telefonia desligada — nesse caso os recursos nem seriam oferecidos.</td></tr>
+      <tr><td><code>EXTENSION_CONFLICT</code></td><td>Número já em uso por outro ramal, fila, grupo ou URA. Sugira um livre com <code>telephony_next_free_number</code>.</td></tr>
+      <tr><td><code>DESTINATION_NOT_FOUND</code></td><td>Destino de rota inexistente. Liste com <code>telephony_list_destinations</code> e use o número discável.</td></tr>
+      <tr><td><code>TRUNK_DID_CONFLICT</code> / <code>TRUNK_IP_CONFLICT_*</code></td><td>DID ou IP já identificam outro tronco.</td></tr>
+      <tr><td><code>TRUNK_FEATURE_UNSUPPORTED</code></td><td>Campo que esta versão do PABX não tem. Veja <code>telephony_diagnostics_capabilities</code>.</td></tr>
+      <tr><td><code>TRUNK_AUTH_REQUIRES_PASSWORD</code></td><td>A alteração passou a exigir autenticação e a senha não foi enviada.</td></tr>
+      <tr><td><code>PBX_TENANT_MISSING</code></td><td>O PABX não conhece esta instância; nenhuma fila tem telefonia.</td></tr>
+      <tr><td><code>QUEUE_030</code> / <code>QUEUE_031</code> / <code>QUEUE_032</code> / <code>QUEUE_033</code></td><td>Configuração de fila recusada (campo não aceito), valor inválido, PABX não respondeu e campos salvos mas telefonia não aplicada (repita).</td></tr>
+      <tr><td><code>INBOUND_ROUTE_LOST</code></td><td>A recriação da rota de entrada falhou e o DID ficou sem rota — crie de novo.</td></tr>
+      <tr><td><code>PBX_DIAG_TRACE_BUSY</code> / <code>PBX_DIAG_TRACE_RATE_LIMITED</code> / <code>PBX_DIAG_TRACE_NO_TARGET</code></td><td>Captura SIP indisponível: já há uma em curso no servidor, o limite de 5 minutos por cliente não passou, ou o tronco não tem alvo para filtrar.</td></tr>
+      <tr><td><code>PBX_DIAG_RATE_LIMITED</code></td><td>Ação de diagnóstico repetida rápido demais (ex.: forçar registro). A resposta indica <code>retryAfterS</code>.</td></tr>
+      <tr><td><code>PBX_TIMEOUT_UNKNOWN_OUTCOME</code></td><td>O PABX não respondeu a tempo e a alteração pode ter sido aplicada — releia antes de repetir.</td></tr>
+    </tbody>
+  </table></div>
+
+
+
   <h2 id="boas-praticas">Boas práticas</h2>
   <ol class="steps">
-    <li><strong>Confirme o estado do módulo antes de tudo.</strong> Se aparecer "Telefonia indisponível", não é problema de cadastro — é o serviço.</li>
+    <li><strong>Confirme o estado do módulo antes de tudo.</strong> Se aparecer &ldquo;Telefonia indisponível&rdquo;, o problema é o serviço de telefonia (bootstrap/AMI), não o cadastro &mdash; reaplicar configuração não resolve.</li>
+    <li><strong>Configure de trás para a frente.</strong> Ramais, troncos, rotas de saída, grupos, filas, URA e assistente; só no fim as rotas de entrada, que só aceitam apontar para destinos existentes.</li>
+    <li><strong>Um número por peça.</strong> Ramais (quatro dígitos), grupos, filas e URAs compartilham o mesmo espaço de numeração: um número repetido falha em silêncio.</li>
+    <li><strong>Desconfie do aviso verde.</strong> Em filas, URAs e WhatsApp a tela pode confirmar sucesso e a central recusar o cadastro. A prova é o destino aparecer na lista da rota de entrada &mdash; e uma ligação de teste.</li>
+    <li><strong>Padronize a política de gravação.</strong> Escolha o padrão em Geral e use regra específica só onde precisar, lembrando a cascata <code>não gravar &gt; gravar &gt; indiferente</code>.</li>
+    <li><strong>Vigie a cota de gravações.</strong> A limpeza é automática e por espaço: se as gravações antigas importam, baixe e arquive antes de a cota apertar.</li>
     <li><strong>Ajuste os limites com folga.</strong> Chamadas simultâneas, duração máxima e tempo em automação são salvaguardas; suba conforme a operação cresce, sem desligá-las.</li>
-    <li><strong>Padronize a política de gravação.</strong> Escolha o padrão em Geral e use regras específicas só onde precisar — lembrando a cascata <code>não gravar &gt; gravar &gt; indiferente</code>.</li>
-    <li><strong>Vigie a cota de gravações.</strong> A limpeza é automática e por espaço: se as gravações antigas importam, baixe/arquive antes de a cota apertar.</li>
-    <li><strong>Use a API para levar dados ao BI</strong>, respeitando os limites (31 dias, 500 linhas/página, 60 downloads/min) e ampliando um dia a janela por causa do fuso UTC.</li>
-    <li><strong>Antes de acionar o suporte</strong>, reúna o código de erro exato (o campo costuma identificar a causa), o ramal/tronco envolvido e o horário da ocorrência.</li>
-    <li><strong>Configure de trás para a frente.</strong> Ramais, troncos, rotas de saída, grupos, filas, URA e assistente — e só no fim as rotas de entrada, que só aceitam apontar para destinos existentes.</li>
-    <li><strong>Desconfie do aviso verde.</strong> Em filas, URAs e WhatsApp, a tela pode confirmar sucesso e a central recusar o cadastro; a prova é o destino aparecer na lista da rota de entrada (e uma ligação de teste).</li>
-    <li><strong>Um número por peça.</strong> Ramais (4 dígitos), grupos, filas e URAs compartilham o mesmo espaço de numeração: um número repetido falha em silêncio.</li>
+    <li><strong>Migre dados por arquivo, não à mão.</strong> Importar/exportar aceita até 1.000 linhas por operação, exige a chave de API global e recusa colunas <code>tenant*</code>.</li>
+    <li><strong>Na API, destino é o número discável, não o id.</strong> Passe sempre por <code>telephony_list_destinations</code> antes de criar rotas ou definir destino de falha.</li>
+    <li><strong>Trate a senha do ramal como segredo de uso único.</strong> Ela só é devolvida na criação; depois, a leitura é auditada e a regeneração derruba o registro do aparelho atual.</li>
+    <li><strong>Investigue por medição.</strong> Diante de falha, siga os roteiros de diagnóstico (tronco, entrada, saída, ramal) em vez de deduzir a causa pela tela; para BI, respeite os limites de 31 dias, 500 linhas por página e 60 downloads por minuto.</li>
+    <li><strong>Antes de acionar o suporte</strong>, reúna o código de erro exato, o ramal ou tronco envolvido e o horário da ocorrência.</li>
   </ol>
 
   <div class="pagenav">
@@ -470,9 +1675,6 @@
   </div>
 </main>
 
-<footer class="footer">
-  <p>Manual Omnichannel — <strong>AtenderBem / Habilis</strong>. Uso interno e educativo.</p>
-</footer>
 <script src="assets/search-index.js" defer></script>
 <script src="assets/site.js" defer></script>
 </body>

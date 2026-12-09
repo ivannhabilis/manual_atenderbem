@@ -5403,14 +5403,6 @@ window.MANUAL_INDEX = [
     "a": "simplepbx-telefonia-simplificada"
    },
    {
-    "h": "SimplePBX — Guia de Configuração",
-    "a": "simplepbx-guia-de-configuracao"
-   },
-   {
-    "h": "SimplePBX — API de Telefonia (PABX)",
-    "a": "simplepbx-api-de-telefonia-pabx"
-   },
-   {
     "h": "Chat Interno",
     "a": "chat-interno"
    },
@@ -6765,362 +6757,6 @@ window.MANUAL_INDEX = [
   ]
  },
  {
-  "t": "SimplePBX",
-  "u": "pabx-simplepbx-api.html",
-  "s": [
-   {
-    "h": "O que é e quando usar",
-    "a": "o-que-e"
-   },
-   {
-    "h": "Antes de começar: status, versão e recursos",
-    "a": "antes-de-comecar"
-   },
-   {
-    "h": "Mapa das entidades e identificadores",
-    "a": "mapa"
-   },
-   {
-    "h": "Ramais",
-    "a": "ramais"
-   },
-   {
-    "h": "Troncos SIP",
-    "a": "troncos"
-   },
-   {
-    "h": "Rotas de entrada e de saída",
-    "a": "rotas"
-   },
-   {
-    "h": "Rotas de entrada",
-    "a": "rota-entrada"
-   },
-   {
-    "h": "Rotas de saída",
-    "a": "rota-saida"
-   },
-   {
-    "h": "Grupos de toque",
-    "a": "grupos"
-   },
-   {
-    "h": "Filas de telefonia e URAs",
-    "a": "filas-uras"
-   },
-   {
-    "h": "Filas de telefonia (type 0)",
-    "a": "filas"
-   },
-   {
-    "h": "URAs de telefonia (type 22)",
-    "a": "uras"
-   },
-   {
-    "h": "Gravação, histórico e transcrição",
-    "a": "gravacao"
-   },
-   {
-    "h": "Diagnósticos por medição",
-    "a": "diagnostico"
-   },
-   {
-    "h": "Receita completa: colocar uma operadora para funcionar",
-    "a": "receita"
-   },
-   {
-    "h": "Chamadas originadas por fluxo e assistente de voz",
-    "a": "startcall"
-   },
-   {
-    "h": "Elemento startCall (type 142)",
-    "a": "el-startcall"
-   },
-   {
-    "h": "Assistente de IA que atende ligações",
-    "a": "assistente-voz-realtime"
-   },
-   {
-    "h": "O que não é alcançável pela API",
-    "a": "limites"
-   },
-   {
-    "h": "Erros comuns e o que fazer",
-    "a": "erros"
-   },
-   {
-    "h": "Boas práticas",
-    "a": "boas-praticas"
-   }
-  ]
- },
- {
-  "t": "SimplePBX: Guia de Configuração",
-  "u": "pabx-simplepbx-configuracao.html",
-  "s": [
-   {
-    "h": "Antes de começar",
-    "a": "antes-de-comecar"
-   },
-   {
-    "h": "A ordem obrigatória de configuração",
-    "a": "ordem"
-   },
-   {
-    "h": "O exemplo usado neste guia",
-    "a": "exemplo"
-   },
-   {
-    "h": "O caminho de uma ligação",
-    "a": "caminho-da-chamada"
-   },
-   {
-    "h": "SimplePBX e PABX Fácil: correspondência",
-    "a": "correspondencia"
-   },
-   {
-    "h": "Etapa 1 &mdash; Geral: as regras da casa",
-    "a": "etapa-geral"
-   },
-   {
-    "h": "Aba Geral: idioma e política de gravação",
-    "a": "geral-aba-geral"
-   },
-   {
-    "h": "Aba Limites: salvaguardas",
-    "a": "geral-limites"
-   },
-   {
-    "h": "Aba IPs confiáveis",
-    "a": "geral-ips"
-   },
-   {
-    "h": "Etapa 2 &mdash; Ramais",
-    "a": "etapa-ramais"
-   },
-   {
-    "h": "A lista de ramais",
-    "a": "ramais-lista"
-   },
-   {
-    "h": "Cadastro campo a campo",
-    "a": "ramais-cadastro"
-   },
-   {
-    "h": "O outro caminho: associar pela tela Usuários",
-    "a": "ramais-usuarios"
-   },
-   {
-    "h": "Exemplo: os dois ramais da recepção",
-    "a": "ramais-exemplo"
-   },
-   {
-    "h": "Cuidados com ramais",
-    "a": "ramais-cuidados"
-   },
-   {
-    "h": "Etapa 3 &mdash; Troncos",
-    "a": "etapa-troncos"
-   },
-   {
-    "h": "A lista de troncos",
-    "a": "troncos-lista"
-   },
-   {
-    "h": "Cadastro campo a campo",
-    "a": "troncos-campos"
-   },
-   {
-    "h": "Exemplo: tronco de operadora",
-    "a": "troncos-exemplo"
-   },
-   {
-    "h": "Tronco do WhatsApp Cloud API",
-    "a": "troncos-whatsapp"
-   },
-   {
-    "h": "Cuidados com troncos",
-    "a": "troncos-cuidados"
-   },
-   {
-    "h": "Etapa 4 &mdash; Rotas de saída",
-    "a": "etapa-rotas-saida"
-   },
-   {
-    "h": "A lista e os campos",
-    "a": "saida-lista"
-   },
-   {
-    "h": "A gramática do padrão de discagem",
-    "a": "padrao-discagem"
-   },
-   {
-    "h": "Visão avançada",
-    "a": "saida-visao-avancada"
-   },
-   {
-    "h": "Exemplo: fixo e celular",
-    "a": "saida-exemplo"
-   },
-   {
-    "h": "Cuidados com rotas de saída",
-    "a": "saida-cuidados"
-   },
-   {
-    "h": "Etapa 5 &mdash; Grupos de toque",
-    "a": "etapa-grupos"
-   },
-   {
-    "h": "Cadastro campo a campo",
-    "a": "grupos-campos"
-   },
-   {
-    "h": "Exemplo: grupo 5000 Recepção",
-    "a": "grupos-exemplo"
-   },
-   {
-    "h": "Cuidados com grupos de toque",
-    "a": "grupos-cuidados"
-   },
-   {
-    "h": "Etapa 6 &mdash; Filas de atendimento de voz",
-    "a": "etapa-filas"
-   },
-   {
-    "h": "Criar a fila",
-    "a": "filas-cadastro"
-   },
-   {
-    "h": "Aba Configurações",
-    "a": "filas-config"
-   },
-   {
-    "h": "Exemplo: Agendamentos (4001) e Financeiro (4002)",
-    "a": "filas-exemplo"
-   },
-   {
-    "h": "Vincular o atendente e entrar na fila",
-    "a": "filas-vinculo"
-   },
-   {
-    "h": "Cuidados com filas",
-    "a": "filas-cuidados"
-   },
-   {
-    "h": "Etapa 7 &mdash; URA telefônica (duas peças)",
-    "a": "etapa-ura"
-   },
-   {
-    "h": "Passo 1: o áudio na galeria",
-    "a": "ura-audio"
-   },
-   {
-    "h": "Passo 2: o fluxo no editor visual",
-    "a": "ura-fluxo"
-   },
-   {
-    "h": "Passo 3: a fila de URA",
-    "a": "ura-fila"
-   },
-   {
-    "h": "Cuidados com URAs",
-    "a": "ura-cuidados"
-   },
-   {
-    "h": "Etapa 8 &mdash; Assistente de IA por voz",
-    "a": "etapa-assistente"
-   },
-   {
-    "h": "Antes: a chave de IA",
-    "a": "assistente-chave"
-   },
-   {
-    "h": "A lista de assistentes",
-    "a": "assistente-lista"
-   },
-   {
-    "h": "O editor, campo a campo",
-    "a": "assistente-editor"
-   },
-   {
-    "h": "Exemplo: Sofia",
-    "a": "assistente-exemplo"
-   },
-   {
-    "h": "Cuidados com assistentes",
-    "a": "assistente-cuidados"
-   },
-   {
-    "h": "Etapa 9 &mdash; Conectar o assistente à telefonia",
-    "a": "etapa-conectar-assistente"
-   },
-   {
-    "h": "Montagem, passo a passo",
-    "a": "conectar-montagem"
-   },
-   {
-    "h": "Teste",
-    "a": "conectar-teste"
-   },
-   {
-    "h": "Cuidados ao conectar",
-    "a": "conectar-cuidados"
-   },
-   {
-    "h": "Etapa 10 &mdash; Rotas de entrada",
-    "a": "etapa-rotas-entrada"
-   },
-   {
-    "h": "A lista",
-    "a": "entrada-lista"
-   },
-   {
-    "h": "Cadastro campo a campo",
-    "a": "entrada-campos"
-   },
-   {
-    "h": "Exemplo: o número principal",
-    "a": "entrada-exemplo"
-   },
-   {
-    "h": "Cuidados com rotas de entrada",
-    "a": "entrada-cuidados"
-   },
-   {
-    "h": "Etapa 11 &mdash; Chamadas de voz do WhatsApp",
-    "a": "etapa-whatsapp"
-   },
-   {
-    "h": "Habilitar, passo a passo",
-    "a": "whatsapp-passos"
-   },
-   {
-    "h": "Conferência obrigatória",
-    "a": "whatsapp-conferencia"
-   },
-   {
-    "h": "Cuidados",
-    "a": "whatsapp-cuidados"
-   },
-   {
-    "h": "Etapa 12 &mdash; Gravações e Debug SIP",
-    "a": "etapa-gravacoes"
-   },
-   {
-    "h": "Conferência final",
-    "a": "checklist"
-   },
-   {
-    "h": "Erros comuns ao configurar",
-    "a": "erros-comuns"
-   },
-   {
-    "h": "Origem do material",
-    "a": "origem"
-   }
-  ]
- },
- {
   "t": "SimplePBX: Telefonia Simplificada",
   "u": "pabx-simplepbx.html",
   "s": [
@@ -7137,92 +6773,172 @@ window.MANUAL_INDEX = [
     "a": "status"
    },
    {
-    "h": "Geral: gravação, limites e IPs confiáveis",
-    "a": "geral"
+    "h": "SimplePBX x PABX dedicado",
+    "a": "comparativo"
    },
    {
-    "h": "Política de gravação padrão",
-    "a": "politica-gravacao"
+    "h": "O caminho de uma ligação",
+    "a": "caminho-da-chamada"
    },
    {
-    "h": "Limites (salvaguardas)",
-    "a": "limites"
+    "h": "SimplePBX e PABX Fácil: correspondência",
+    "a": "correspondencia"
    },
    {
-    "h": "IPs confiáveis",
-    "a": "ips-confiaveis"
+    "h": "Antes de começar",
+    "a": "antes-de-comecar"
    },
    {
-    "h": "Ramais",
-    "a": "ramais"
+    "h": "A ordem obrigatória de configuração",
+    "a": "ordem"
    },
    {
-    "h": "Troncos",
-    "a": "troncos"
+    "h": "O exemplo usado neste guia",
+    "a": "exemplo"
    },
    {
-    "h": "Rotas de entrada e de saída",
-    "a": "rotas"
+    "h": "Trilha de configuração em doze etapas",
+    "a": "trilha"
    },
    {
-    "h": "Rotas de entrada",
-    "a": "rota-entrada"
+    "h": "Etapa 1 &mdash; Geral: as regras da casa",
+    "a": "etapa-geral"
    },
    {
-    "h": "Rotas de saída",
-    "a": "rota-saida"
+    "h": "Etapa 2 &mdash; Ramais",
+    "a": "etapa-ramais"
    },
    {
-    "h": "Grupos de Toque",
-    "a": "grupos-toque"
+    "h": "Etapa 3 &mdash; Troncos",
+    "a": "etapa-troncos"
    },
    {
-    "h": "URA, assistente de voz e chamadas do WhatsApp",
-    "a": "ura-assistente-whatsapp"
+    "h": "Etapa 4 &mdash; Rotas de saída",
+    "a": "etapa-rotas-saida"
    },
    {
-    "h": "URA: fluxo + fila de URA",
-    "a": "ura-duas-pecas"
+    "h": "Etapa 5 &mdash; Grupos de toque",
+    "a": "etapa-grupos"
    },
    {
-    "h": "Assistente de IA por voz",
-    "a": "assistente-voz"
+    "h": "Etapa 6 &mdash; Filas de atendimento de voz",
+    "a": "etapa-filas"
    },
    {
-    "h": "Chamadas de voz do WhatsApp Cloud API",
-    "a": "whatsapp-voz"
+    "h": "Etapa 7 &mdash; URA telefônica (duas peças)",
+    "a": "etapa-ura"
    },
    {
-    "h": "Gravações",
-    "a": "gravacoes"
+    "h": "Etapa 8 &mdash; Assistente de IA por voz",
+    "a": "etapa-assistente"
    },
    {
-    "h": "Relatório de chamadas (CDR e Gravações)",
+    "h": "Etapa 9 &mdash; Conectar o assistente à telefonia",
+    "a": "etapa-conectar-assistente"
+   },
+   {
+    "h": "Etapa 10 &mdash; Rotas de entrada",
+    "a": "etapa-rotas-entrada"
+   },
+   {
+    "h": "Etapa 11 &mdash; Chamadas de voz do WhatsApp",
+    "a": "etapa-whatsapp"
+   },
+   {
+    "h": "Etapa 12 &mdash; Gravações e Debug SIP",
+    "a": "etapa-gravacoes"
+   },
+   {
+    "h": "Conferência final",
+    "a": "checklist"
+   },
+   {
+    "h": "Relatório de chamadas (CDR)",
     "a": "cdr"
-   },
-   {
-    "h": "Debug SIP",
-    "a": "debug-sip"
    },
    {
     "h": "Importar, exportar e API interna",
     "a": "import-export"
    },
    {
+    "h": "Diagnóstico: sintomas e códigos",
+    "a": "diagnostico-geral"
+   },
+   {
+    "h": "Sintomas ao configurar",
+    "a": "erros-comuns"
+   },
+   {
+    "h": "Códigos e mensagens",
+    "a": "codigos-erro"
+   },
+   {
     "h": "API de telefonia",
-    "a": "api-telefonia"
+    "a": "api"
+   },
+   {
+    "h": "O que a API cobre",
+    "a": "api-o-que-e"
+   },
+   {
+    "h": "As três operações públicas",
+    "a": "api-operacoes"
    },
    {
     "h": "Limites da API",
     "a": "api-limites"
    },
    {
-    "h": "SimplePBX x PABX dedicado",
-    "a": "comparativo"
+    "h": "Antes de começar: status, versão e recursos",
+    "a": "api-antes-de-comecar"
    },
    {
-    "h": "Diagnóstico por código de erro",
-    "a": "diagnostico"
+    "h": "Mapa das entidades e identificadores",
+    "a": "api-mapa"
+   },
+   {
+    "h": "Ramais (API)",
+    "a": "api-ramais"
+   },
+   {
+    "h": "Troncos SIP (API)",
+    "a": "api-troncos"
+   },
+   {
+    "h": "Rotas de entrada e de saída (API)",
+    "a": "api-rotas"
+   },
+   {
+    "h": "Grupos de toque (API)",
+    "a": "api-grupos"
+   },
+   {
+    "h": "Filas de telefonia e URAs (API)",
+    "a": "api-filas-uras"
+   },
+   {
+    "h": "Gravação, histórico e transcrição",
+    "a": "api-gravacao"
+   },
+   {
+    "h": "Diagnósticos por medição",
+    "a": "api-diagnostico"
+   },
+   {
+    "h": "Receita completa: colocar uma operadora para funcionar",
+    "a": "api-receita"
+   },
+   {
+    "h": "Chamadas originadas por fluxo e assistente de voz",
+    "a": "api-startcall"
+   },
+   {
+    "h": "O que não é alcançável pela API",
+    "a": "api-nao-alcancavel"
+   },
+   {
+    "h": "Erros da API, um a um",
+    "a": "api-erros"
    },
    {
     "h": "Boas práticas",

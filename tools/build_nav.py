@@ -73,8 +73,6 @@ GROUPS = [
     ("Telefonia (PABX)", [
         ("pabx.html", "PABX Fácil e Telefonia VoIP"),
         ("pabx-simplepbx.html", "SimplePBX (Telefonia Simplificada)"),
-        ("pabx-simplepbx-configuracao.html", "SimplePBX — Guia de Configuração"),
-        ("pabx-simplepbx-api.html", "SimplePBX — API de Telefonia (PABX)"),
         ("pabx-troncos.html", "Troncos SIP"),
         ("pabx-rotas.html", "Rotas de Entrada/Saída"),
         ("pabx-ramais.html", "Ramais"),
@@ -270,6 +268,11 @@ def main():
         with open(full, encoding="utf-8") as fh:
             html = fh.read()
         original = html
+
+        # páginas de redirecionamento (URLs antigas mantidas vivas): não recebem
+        # cabeçalho, índice nem entram na busca — o destino é quem é indexado
+        if 'http-equiv="refresh"' in html:
+            continue
 
         # 1. cabeçalho padronizado
         header = build_header(relpath)
