@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>URA telefônica: estudo de caso — material de exemplo</title>
+<meta name="description" content="Estudo de caso completo de URA telefônica: horário, protocolo, assistente de IA, menu DTMF, consulta a API externa, CRM, tarefa, ticket, notificação e transferência — com fluxograma, fluxo importável, checklist de implantação e FAQ.">
+<style>/* ============================================================
+   Manual Omnichannel — AtenderBem / Habilis
+   Estilo moderno, limpo e responsivo (blog de documentação)
+   ============================================================ */
+
+:root {
+  --roxo: #6c3fb5;
+  --roxo-escuro: #4a2a82;
+  --roxo-claro: #f1ebfa;
+  --azul: #2563eb;
+  --verde: #16a34a;
+  --vermelho: #dc2626;
+  --amarelo: #d97706;
+  --cinza-900: #1f2430;
+  --cinza-700: #3b4252;
+  --cinza-500: #525966;
+  --cinza-300: #d1d5db;
+  --cinza-100: #f3f4f6;
+  --branco: #ffffff;
+  --fundo: #f7f7fb;
+  --sombra: 0 1px 3px rgba(0,0,0,.08), 0 8px 24px rgba(0,0,0,.06);
+  --raio: 14px;
+  --max: 1080px;
+  --fonte: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  /* Escala de espaçamento (múltiplos de 4) — usar para manter o ritmo vertical consistente */
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px; --sp-6: 32px; --sp-7: 48px;
+}
+
+* { box-sizing: border-box; }
+
+html { font-size: 100%; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--fonte);
+  color: var(--cinza-900);
+  background: var(--fundo);
+  line-height: 1.65;
+  font-size: 1.03rem; /* 16.5px em rem — respeita o tamanho de fonte definido pelo usuário (zoom/texto grande) */
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+a { color: var(--roxo); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ---------- Barra de topo ---------- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--roxo-escuro);
+  color: var(--branco);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 22px;
+  height: 60px;
+  box-shadow: 0 2px 10px rgba(0,0,0,.18);
+}
+.topbar .brand {
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: .3px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.topbar .brand .dot {
+  width: 12px; height: 12px; border-radius: 50%;
+  background: #c9a4ff; display: inline-block;
+}
+.topbar nav {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.topbar nav::-webkit-scrollbar { display: none; }
+.topbar nav a {
+  color: #e7def7;
+  font-size: .9rem;
+  font-weight: 600;
+  padding: 8px 12px;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+.topbar nav a:hover { background: rgba(255,255,255,.12); text-decoration: none; }
+.topbar nav a.active { background: var(--branco); color: var(--roxo-escuro); }
+
+/* ---------- Container ---------- */
+.container {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ---------- Hero (index) ---------- */
+.hero {
+  background: linear-gradient(135deg, var(--roxo-escuro), var(--roxo));
+  color: var(--branco);
+  padding: 64px 20px 72px;
+  text-align: center;
+}
+.hero h1 { font-size: clamp(1.9rem, 4vw, 3rem); margin: 0 0 14px; font-weight: 800; }
+.hero p { font-size: clamp(1rem, 2vw, 1.25rem); margin: 0 auto; max-width: 680px; opacity: .95; }
+.hero .pill {
+  display: inline-block;
+  margin-top: 22px;
+  background: rgba(255,255,255,.15);
+  border: 1px solid rgba(255,255,255,.3);
+  padding: 6px 16px;
+  border-radius: 999px;
+  font-size: .85rem;
+  font-weight: 600;
+}
+
+/* ---------- Cartões de artigos (index) ---------- */
+.section { padding: 48px 0; }
+.section h2 { font-size: 1.6rem; margin: 0 0 6px; }
+.section .lead { color: var(--cinza-500); margin: 0 0 28px; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 22px;
+}
+.card {
+  background: var(--branco);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform .18s ease, box-shadow .18s ease;
+  border: 1px solid var(--cinza-100);
+}
+.card:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(0,0,0,.12); }
+.card .thumb {
+  background: var(--roxo-claro);
+  aspect-ratio: 16 / 9;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2.4rem;
+  color: var(--roxo);
+  overflow: hidden;
+}
+.card .thumb img { width: 100%; height: 100%; object-fit: cover; }
+.card .body { padding: 18px 18px 20px; display: flex; flex-direction: column; flex: 1; }
+.card .body h3 { margin: 0 0 8px; font-size: 1.12rem; }
+.card .body p { margin: 0 0 16px; color: var(--cinza-500); font-size: .93rem; flex: 1; }
+.card .body .tag {
+  align-self: flex-start;
+  background: var(--roxo-claro);
+  color: var(--roxo-escuro);
+  font-size: .72rem; font-weight: 700;
+  padding: 3px 10px; border-radius: 999px;
+  text-transform: uppercase; letter-spacing: .4px;
+}
+.card .body .more {
+  margin-top: 12px; font-weight: 700; font-size: .9rem;
+}
+
+/* ---------- Conteúdo de artigo ---------- */
+.article { padding: 44px 0 64px; }
+.breadcrumb { font-size: .85rem; color: var(--cinza-500); margin-bottom: 18px; }
+.breadcrumb a { color: var(--cinza-500); }
+.breadcrumb a:hover { color: var(--roxo); }
+
+.article h1 { font-size: clamp(1.7rem, 3.5vw, 2.4rem); margin: 0 0 6px; }
+.article .subtitle { color: var(--cinza-500); font-size: 1.05rem; margin: 0 0 26px; }
+
+.article h2 {
+  font-size: 1.45rem; margin: 40px 0 12px;
+  padding-bottom: 8px; border-bottom: 2px solid var(--roxo-claro);
+}
+.article h3 { font-size: 1.15rem; margin: 28px 0 8px; color: var(--roxo-escuro); }
+.article h4 { font-size: 1.02rem; margin: 22px 0 6px; color: var(--roxo-escuro); }
+.article p { margin: 12px 0; }
+.article ul, .article ol { margin: 12px 0; padding-left: 22px; }
+.article li { margin: 6px 0; }
+
+.callout {
+  border-left: 4px solid var(--roxo);
+  background: var(--roxo-claro);
+  padding: 14px 18px;
+  border-radius: 0 10px 10px 0;
+  margin: 22px 0;
+  font-size: .95rem;
+}
+.callout.info { border-color: var(--azul); background: #eaf1ff; }
+.callout.warn { border-color: var(--amarelo); background: #fef3e2; }
+.callout.tip  { border-color: var(--verde); background: #e9f8ee; }
+
+.badge {
+  display: inline-block;
+  font-size: .68em;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  padding: 1px 7px;
+  border-radius: 10px;
+  background: #fef3e2;
+  color: #9a5b06;
+  border: 1px solid #f5c98a;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+/* ---------- Blocos de FAQ (seções internas e páginas de FAQ) ---------- */
+.faq {
+  background: var(--branco);
+  border: 1px solid var(--cinza-100);
+  border-left: 4px solid var(--roxo);
+  border-radius: 10px;
+  padding: 16px 18px 4px;
+  margin: 18px 0;
+  box-shadow: var(--sombra);
+}
+.faq h3 { margin: 6px 0 8px; }
+.faq p  { margin: 0 0 14px; }
+.faq p:last-child { margin-bottom: 14px; }
+
+.figure {
+  margin: 26px 0;
+  background: var(--branco);
+  border: 1px solid var(--cinza-100);
+  border-radius: var(--raio);
+  overflow: hidden;
+  box-shadow: var(--sombra);
+}
+
+/* Blocos de código: rolagem horizontal própria (evita estourar o layout da página) */
+.article pre { overflow-x: auto; max-width: 100%; }
+.article pre.flow {
+  background: #0f172a; color: #e2e8f0; border: 1px solid #1e293b; border-radius: 8px;
+  padding: 14px 16px; font-size: 12.5px; line-height: 1.55; white-space: pre; tab-size: 2;
+}
+.article pre.flow::before {
+  content: "fluxo (linguagem de automação)"; display: block; color: #7dd3fc;
+  font-size: 11px; letter-spacing: .04em; text-transform: uppercase; margin-bottom: 8px;
+}
+.article pre.code {
+  background: #0f172a; color: #e2e8f0; border: 1px solid #1e293b; border-radius: 8px;
+  padding: 14px 16px; font-size: 12.5px; line-height: 1.55; white-space: pre; tab-size: 2;
+}
+.badge { display: inline-block; background: #eef2ff; color: #3730a3; border-radius: 10px;
+  padding: 1px 8px; font-size: 12px; vertical-align: middle; }
+.article pre code { font-family: Consolas, "Liberation Mono", Courier, monospace; }
+.article p code, .article li code, .article td code { overflow-wrap: anywhere; }
+.figure img { width: 100%; display: block; }
+.figure figcaption {
+  padding: 10px 14px; font-size: .85rem; color: var(--cinza-500);
+  border-top: 1px solid var(--cinza-100);
+}
+
+/* Tabelas */
+.table-wrap {
+  width: 100%; max-width: 100%; min-width: 0;
+  overflow-x: auto; margin: 22px 0; border-radius: var(--raio); box-shadow: var(--sombra);
+}
+table.doc {
+  width: 100%; border-collapse: collapse; background: var(--branco); min-width: 520px;
+}
+table.doc th, table.doc td {
+  text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--cinza-100); font-size: .92rem;
+}
+table.doc th { background: var(--roxo-escuro); color: var(--branco); font-weight: 700; }
+table.doc tr:nth-child(even) td { background: var(--cinza-100); }
+
+/* Etapas / passo-a-passo */
+.steps { counter-reset: step; list-style: none; padding: 0; margin: 22px 0; }
+.steps li {
+  position: relative; padding: 12px 16px 12px 56px; margin: 10px 0;
+  background: var(--branco); border: 1px solid var(--cinza-100);
+  border-radius: 10px; box-shadow: var(--sombra);
+}
+.steps li::before {
+  counter-increment: step; content: counter(step);
+  position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+  width: 30px; height: 30px; border-radius: 50%;
+  background: var(--roxo); color: #fff; font-weight: 800;
+  display: flex; align-items: center; justify-content: center;
+}
+
+/* Lista de recursos / menu */
+.menulist { list-style: none; padding: 0; margin: 18px 0; }
+.menulist li {
+  padding: 10px 14px; border: 1px solid var(--cinza-100); border-radius: 10px;
+  margin: 8px 0; background: var(--branco); display: flex; gap: 12px; align-items: flex-start;
+}
+.menulist .ico { font-size: 1.3rem; line-height: 1.2; }
+.menulist b { color: var(--roxo-escuro); }
+
+/* Navegação entre páginas */
+.pagenav {
+  display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  margin: 48px 0 0;
+}
+.pagenav a {
+  flex: 1 1 200px; background: var(--branco); border: 1px solid var(--cinza-100);
+  border-radius: 12px; padding: 14px 16px; box-shadow: var(--sombra); font-weight: 600;
+}
+.pagenav a span { display: block; font-size: .78rem; color: var(--cinza-500); font-weight: 500; }
+.pagenav a.next { text-align: right; }
+
+/* Rodapé */
+.footer {
+  background: var(--cinza-900); color: #cbd2e0; padding: 36px 20px; text-align: center;
+  font-size: .88rem; margin-top: 20px;
+}
+.footer a { color: #c9b3f5; }
+
+/* ============================================================
+   Cabeçalho organizado: mega-menu por tema + busca de assunto
+   ============================================================ */
+.topbar { gap: 10px; overflow: visible; }
+.topbar .brand { flex: 0 0 auto; }
+.topbar .brand a { color: inherit; text-decoration: none; }
+
+.topbar .navmenu {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px;
+  row-gap: 2px;
+  overflow: visible;
+}
+.topbar .navmenu a.navlink,
+.topbar .navmenu .navbtn {
+  color: #e7def7;
+  font: inherit;
+  font-size: .9rem;
+  font-weight: 600;
+  padding: 8px 11px;
+  border-radius: 8px;
+  white-space: nowrap;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+}
+.topbar .navmenu a.navlink:hover,
+.topbar .navmenu .navbtn:hover,
+.topbar .navmenu .navgroup:focus-within .navbtn { background: rgba(255,255,255,.12); }
+.topbar .navmenu a.navlink.active { background: var(--branco); color: var(--roxo-escuro); }
+
+.navgroup { position: relative; }
+.navgroup .caret { font-size: .58rem; opacity: .85; transition: transform .15s ease; }
+.navgroup:hover .caret, .navgroup:focus-within .caret { transform: rotate(180deg); }
+
+/* Especificidade alta (.topbar .navmenu ...) para vencer a regra legada
+   ".topbar nav a" (0,1,2), que pintava os links do dropdown de lilás claro. */
+.topbar .navmenu .navdropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  min-width: 280px;
+  background: var(--branco);
+  border-radius: 12px;
+  box-shadow: var(--sombra);
+  padding: 8px;
+  display: none;
+  z-index: 60;
+  border: 1px solid var(--cinza-300);
+}
+/* Ponte invisível: cobre o vão entre o botão e o painel para o :hover não se perder. */
+.topbar .navmenu .navdropdown::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: -16px; height: 16px;
+}
+.navgroup:hover .navdropdown,
+.navgroup:focus-within .navdropdown { display: block; }
+
+.topbar .navmenu .navdropdown .grp-title {
+  font-size: .7rem; text-transform: uppercase; letter-spacing: .5px;
+  color: var(--cinza-500); padding: 8px 12px 4px;
+}
+.topbar .navmenu .navdropdown a {
+  display: block; padding: 9px 12px; border-radius: 8px;
+  color: var(--cinza-900); font-size: .92rem; font-weight: 600;
+}
+.topbar .navmenu .navdropdown a:hover {
+  background: var(--roxo-claro); color: var(--roxo-escuro); text-decoration: none;
+}
+.topbar .navmenu .navdropdown a.active {
+  background: var(--roxo-claro); color: var(--roxo-escuro);
+}
+
+/* Botão de busca no cabeçalho */
+.topbar .searchbtn {
+  flex: 0 0 auto;
+  background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,255,255,.22);
+  color: #fff;
+  border-radius: 9px;
+  padding: 7px 12px;
+  font: inherit;
+  font-size: .88rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.topbar .searchbtn:hover { background: rgba(255,255,255,.22); }
+.topbar .hamburger {
+  display: none;
+  flex: 0 0 auto;
+  background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,255,255,.22);
+  color: #fff; border-radius: 9px; padding: 6px 10px; cursor: pointer; font-size: 1.05rem;
+}
+
+/* Overlay de busca */
+.search-overlay {
+  position: fixed; inset: 0; z-index: 80;
+  background: rgba(17,20,28,.55);
+  display: none;
+  padding: 84px 16px 16px;
+}
+.search-overlay.open { display: block; }
+.search-panel {
+  max-width: 720px; margin: 0 auto; background: var(--branco);
+  border-radius: 14px; box-shadow: var(--sombra); overflow: hidden;
+  border: 1px solid var(--cinza-100);
+}
+.search-panel input {
+  width: 100%; border: 0; outline: 0; padding: 18px 20px;
+  font: inherit; font-size: 1.05rem; border-bottom: 1px solid var(--cinza-100);
+}
+.search-results { max-height: 62vh; overflow-y: auto; }
+.search-results .sr-empty { padding: 16px 20px; color: var(--cinza-500); font-size: .92rem; }
+.search-results a.sr-item {
+  display: block; padding: 12px 20px; border-bottom: 1px solid var(--cinza-100);
+  color: var(--cinza-900);
+}
+.search-results a.sr-item:hover { background: var(--roxo-claro); text-decoration: none; }
+.search-results .sr-page { font-weight: 700; font-size: .95rem; }
+.search-results .sr-sec { font-size: .82rem; color: var(--roxo); }
+.search-results .sr-sec.none { color: var(--cinza-500); }
+
+/* Tabela de conteúdo (índice do capítulo) */
+.toc {
+  background: var(--branco); border: 1px solid var(--cinza-100);
+  border-radius: var(--raio); padding: 16px 20px; margin: 24px 0; box-shadow: var(--sombra);
+}
+.toc h3 { margin: 0 0 8px; }
+.toc ol { margin: 0; padding-left: 20px; list-style: none; }
+.toc a { font-weight: 600; }
+.toc li.toc-h3 { list-style: none; margin-left: 16px; }
+
+/* âncoras de título não ficarem sob a barra fixa */
+.article h2[id], .article h3[id], .article h4[id] { scroll-margin-top: 78px; }
+
+/* Responsivo */
+@media (max-width: 900px) {
+  .topbar .hamburger { display: inline-flex; }
+  .topbar .searchbtn .lbl { display: none; }
+  .topbar .navmenu { display: none; }
+  body.nav-open .navmenu {
+    display: flex; flex-direction: column; align-items: stretch;
+    position: fixed; inset: 60px 0 0 0; background: var(--fundo);
+    padding: 14px; overflow-y: auto; gap: 4px; z-index: 70;
+  }
+  body.nav-open .navmenu a.navlink,
+  body.nav-open .navmenu .navbtn { color: var(--cinza-900); justify-content: space-between; font-size: .98rem; min-height: 44px; }
+  body.nav-open .navmenu .navdropdown a { min-height: 40px; }
+  body.nav-open .navmenu a.navlink.active { background: var(--roxo-claro); color: var(--roxo-escuro); }
+  body.nav-open .navgroup .navdropdown {
+    display: block; position: static; box-shadow: none; border: 0;
+    padding: 0 0 6px 10px; min-width: 0;
+  }
+  body.nav-open .navmenu .navdropdown::before { display: none; }
+  body.nav-open .navmenu .caret { display: none; }
+}
+
+/* ---------- Foco visível (acessibilidade / navegação por teclado) ---------- */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--azul);
+  outline-offset: 2px;
+}
+.topbar a:focus-visible,
+.topbar button:focus-visible,
+.footer a:focus-visible {
+  outline-color: var(--branco);
+}
+.search-panel input:focus-visible { outline: none; }
+
+/* ---------- Movimento reduzido (respeita a preferência do sistema) ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+  }
+  .card:hover { transform: none; }
+}
+
+@media (max-width: 640px) {
+  html, body { overflow-x: hidden; }
+  body { font-size: 1rem; }
+  .hero { padding: 44px 16px 52px; }
+  .topbar { padding: 0 12px; height: 54px; }
+  .topbar nav a { padding: 7px 9px; font-size: .82rem; }
+  .grid { grid-template-columns: 1fr; }
+  .article { padding: 30px 0 48px; }
+  /* Tabelas antigas sem .table-wrap precisam caber no viewport;
+     as tabelas envolvidas mantêm 520px e rolam dentro do wrapper. */
+  table.doc { min-width: 0; }
+  .article > table.doc, .article li > table.doc {
+    display: block; width: 100%; max-width: 100%; overflow-x: auto;
+  }
+  .table-wrap table.doc { min-width: 520px; }
+}
+
+/* Índice em duas colunas no material avulso */
+@media (min-width: 900px){
+  .toc ol { columns: 2; column-gap: 34px; }
+  .toc li { break-inside: avoid; margin-bottom: 2px; }
+  .toc a { font-size: .95rem; }
+}
+</style>
+</head>
+<body>
+<main class="container article">
+  <div class="callout info"><strong>Material de exemplo para parceiros.</strong> Versão avulsa do capítulo &ldquo;URA telefônica: estudo de caso&rdquo; do Manual Omnichannel. Funciona offline; os links de importação apontam para o repositório do manual.</div>
+
+  <h1>URA telefônica: estudo de caso completo</h1>
+  <p class="subtitle">Uma URA que atende de verdade: confere o horário, gera protocolo, consulta uma API externa, oferece menu por teclado, chama o assistente de IA, cria oportunidade no CRM, tarefa, ticket e notificação — e só então transfere a ligação. O fluxo inteiro está explicado e disponível para importar.</p>
+
+  <!-- AUTO-TOC -->
+  <nav class="toc" aria-label="Índice do capítulo">
+    <h3>Neste capítulo</h3>
+    <ol>
+      <li><a href="#desenho">O desenho da URA</a></li>
+      <li><a href="#mapa-recursos">Mapa de recursos do exemplo</a></li>
+      <li><a href="#preparar">O que precisa existir antes</a></li>
+      <li><a href="#trilha">A trilha, bloco por bloco</a></li>
+      <li><a href="#variaveis">As variáveis que o fluxo cria e usa</a></li>
+      <li><a href="#teste">Como testar de ponta a ponta</a></li>
+      <li><a href="#implantar">Checklist de implantação</a></li>
+      <li><a href="#adaptar">Como adaptar para outro negócio</a></li>
+      <li><a href="#limites">Limites e cuidados</a></li>
+      <li><a href="#faq">Perguntas frequentes</a></li>
+    </ol>
+  </nav>
+  <!-- /AUTO-TOC -->
+
+  <div class="callout info">
+    <strong>Para que serve este capítulo.</strong> A trilha de configuração do SimplePBX ensina a montar cada peça. Aqui a peça é o <em>atendimento</em>: um fluxo de URA telefônica que usa o máximo de recursos do sistema e serve de modelo para qualquer segmento. O exemplo é uma clínica odontológica fictícia; a última seção mostra como trocar o roteiro para pizzaria ou provedor de internet sem refazer a estrutura.
+  </div>
+
+  <div class="callout tip">
+    <strong>Dois arquivos, duas formas de usar.</strong> O fluxo completo está em <a href="https://raw.githubusercontent.com/ivannhabilis/manual_atenderbem/main/automacoes/ura-clinica-sorriso.ivr"><code>automacoes/ura-clinica-sorriso.ivr</code></a> (importar pelo botão <em>Importar</em> da tela de fluxo) e em <a href="https://raw.githubusercontent.com/ivannhabilis/manual_atenderbem/main/automacoes/ura-clinica-sorriso.txt"><code>automacoes/ura-clinica-sorriso.txt</code></a> (a mesma trilha em linguagem de fluxo, para ler e para criar por API).
+  </div>
+
+  <h2 id="desenho">O desenho da URA</h2>
+  <p>A chamada entra pelo tronco, a rota de entrada a entrega na fila de URA e o fluxo assume. O caminho da esquerda é o fora do horário; o da direita é o atendimento normal, com o menu em laço de duas voltas.</p>
+
+  <figure class="figure">
+    <svg viewBox="0 0 960 780" role="img" aria-labelledby="uraTitle uraDesc" style="width:100%;height:auto;display:block;padding:10px;">
+      <title id="uraTitle">Fluxograma da URA telefônica da clínica</title>
+      <desc id="uraDesc">A ligação chega pelo tronco e é entregue ao fluxo. O horário de funcionamento separa o atendimento: fora do horário, o cliente ouve o aviso, pode digitar 1 para abrir um ticket de retorno ou 2 para encerrar. Dentro do horário, o fluxo gera o protocolo, toca as boas-vindas, consulta uma API externa pelo DDD e usa a resposta na saudação, e cada dígito leva a um destino diferente: agendamento com CRM e assistente de IA, remarcação com CRM, tarefa e notificação, convênios para o grupo de toque, urgência para o ramal do plantão e recepção para a fila.</desc>
+      <defs>
+        <marker id="seta" markerWidth="10" markerHeight="10" refX="8.5" refY="3" orient="auto" markerUnits="strokeWidth">
+          <path d="M0,0 L8.5,3 L0,6 z" fill="#6b7280"/>
+        </marker>
+        <style>
+          .bx{fill:#ffffff;stroke:#6c3fb5;stroke-width:1.6}
+          .bx-plataforma{fill:#f1ebfa;stroke:#6c3fb5;stroke-width:1.8}
+          .bx-excecao{fill:#f3f4f6;stroke:#9ca3af;stroke-width:1.6}
+          .bx-ok{fill:#eefaf3;stroke:#06a05a;stroke-width:1.6}
+          .t{fill:#1f2430;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:13.5px;font-weight:700;text-anchor:middle}
+          .s{fill:#6b7280;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:11px;text-anchor:middle}
+          .lb{fill:#4a2a82;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:10.5px;font-weight:700;text-anchor:middle}
+          .ar{fill:none;stroke:#6b7280;stroke-width:1.6;marker-end:url(#seta)}
+          .ar-tracejado{fill:none;stroke:#9ca3af;stroke-width:1.4;stroke-dasharray:5 4;marker-end:url(#seta)}
+        </style>
+      </defs>
+
+      <rect class="bx" x="330" y="8" width="300" height="46" rx="8"/>
+      <text class="t" x="480" y="28">CLIENTE DISCA</text>
+      <text class="s" x="480" y="45">WhatsApp com voz ou operadora</text>
+
+      <rect class="bx" x="330" y="76" width="300" height="46" rx="8"/>
+      <text class="t" x="480" y="96">TRONCO + ROTA DE ENTRADA</text>
+      <text class="s" x="480" y="113">o DID entrega a chamada à fila de URA</text>
+
+      <rect class="bx-plataforma" x="330" y="144" width="300" height="52" rx="8"/>
+      <text class="t" x="480" y="165">HORÁRIO DE FUNCIONAMENTO</text>
+      <text class="s" x="480" y="183">businesshoursCheck · seg. a sex., 8h às 18h</text>
+
+      <rect class="bx-excecao" x="10" y="144" width="252" height="52" rx="8"/>
+      <text class="t" x="136" y="165">FORA DO HORÁRIO</text>
+      <text class="s" x="136" y="183">aviso em voz + menu 1/2</text>
+
+      <rect class="bx" x="10" y="228" width="252" height="116" rx="8"/>
+      <text class="t" x="136" y="248">1 · RETORNO</text>
+      <text class="s" x="136" y="266">addTicket + protocolo</text>
+      <text class="s" x="136" y="282">a recepção liga no dia útil</text>
+      <line x1="26" y1="298" x2="246" y2="298" stroke="#d1d5db" stroke-width="1"/>
+      <text class="t" x="136" y="318">2 · ENCERRA</text>
+      <text class="s" x="136" y="335">callTerminate</text>
+
+      <rect class="bx-plataforma" x="330" y="232" width="300" height="48" rx="8"/>
+      <text class="t" x="480" y="251">PROTOCOLO</text>
+      <text class="s" x="480" y="268">protocol · {{call_protocol}}</text>
+
+      <rect class="bx-plataforma" x="330" y="306" width="300" height="48" rx="8"/>
+      <text class="t" x="480" y="325">BOAS-VINDAS EM VOZ</text>
+      <text class="s" x="480" y="342">aiTts → callPlayAudio</text>
+
+      <rect class="bx-plataforma" x="300" y="380" width="360" height="58" rx="8"/>
+      <text class="t" x="480" y="400">CONSULTA EXTERNA (API)</text>
+      <text class="s" x="480" y="417">jscode extrai o DDD → request na API</text>
+      <text class="s" x="480" y="432">→ devolve UF e cidade para a saudação</text>
+
+      <rect class="bx-plataforma" x="330" y="464" width="300" height="52" rx="8"/>
+      <text class="t" x="480" y="485">MENU DTMF · laço de 2 voltas</text>
+      <text class="s" x="480" y="503">callWaitClientReply · timeout de 8 s</text>
+
+      <rect class="bx-ok" x="8" y="560" width="176" height="92" rx="8"/>
+      <text class="t" x="96" y="581">1 · AGENDAR</text>
+      <text class="s" x="96" y="598">CRM (oportunidade)</text>
+      <text class="s" x="96" y="613">assistente de IA</text>
+      <text class="s" x="96" y="630">→ fila 5500</text>
+
+      <rect class="bx-ok" x="197" y="560" width="176" height="92" rx="8"/>
+      <text class="t" x="285" y="581">2 · REMARCAR</text>
+      <text class="s" x="285" y="598">CRM + tarefa</text>
+      <text class="s" x="285" y="613">alerta + notificação</text>
+      <text class="s" x="285" y="630">→ encerra com protocolo</text>
+
+      <rect class="bx-ok" x="386" y="560" width="176" height="92" rx="8"/>
+      <text class="t" x="474" y="581">3 · CONVÊNIOS</text>
+      <text class="s" x="474" y="598">resposta em voz</text>
+      <text class="s" x="474" y="630">→ grupo de toque 5599</text>
+
+      <rect class="bx-ok" x="575" y="560" width="176" height="92" rx="8"/>
+      <text class="t" x="663" y="581">4 · URGÊNCIA</text>
+      <text class="s" x="663" y="598">resposta em voz</text>
+      <text class="s" x="663" y="630">→ ramal 5501 (plantão)</text>
+
+      <rect class="bx-ok" x="764" y="560" width="176" height="92" rx="8"/>
+      <text class="t" x="852" y="581">5 · RECEPÇÃO</text>
+      <text class="s" x="852" y="598">resposta em voz</text>
+      <text class="s" x="852" y="630">→ fila 5500</text>
+
+      <rect class="bx-excecao" x="330" y="700" width="300" height="46" rx="8"/>
+      <text class="t" x="480" y="719">SEM OPÇÃO APÓS 2 VOLTAS</text>
+      <text class="s" x="480" y="736">transferência para a fila 5500</text>
+
+      <path class="ar" d="M480,54 L480,76"/>
+      <path class="ar" d="M480,122 L480,144"/>
+      <path class="ar-tracejado" d="M330,170 L262,170"/>
+      <text class="lb" x="296" y="163">fechado</text>
+      <path class="ar" d="M136,196 L136,228"/>
+      <path class="ar" d="M480,196 L480,232"/>
+      <path class="ar" d="M480,280 L480,306"/>
+      <path class="ar" d="M480,354 L480,380"/>
+      <path class="ar" d="M480,438 L480,464"/>
+      <path class="ar" d="M420,516 L96,560"/>
+      <path class="ar" d="M450,516 L285,560"/>
+      <path class="ar" d="M474,516 L474,560"/>
+      <path class="ar" d="M510,516 L663,560"/>
+      <path class="ar" d="M540,516 L852,560"/>
+      <path class="ar-tracejado" d="M632,500 L952,500 L952,723 L634,723"/>
+      <text class="lb" x="806" y="492">sem dígito</text>
+    </svg>
+    <figcaption>Do tronco ao destino, com o fora do horário à esquerda e o atendimento normal à direita. O laço do menu dá duas voltas; quem não digita nada cai na fila da recepção em vez de ser desligado.</figcaption>
+  </figure>
+
+  <h3 id="arvore">A árvore de teclas</h3>
+  <div class="table-wrap"><table class="doc">
+    <thead><tr><th>Tecla</th><th>O cliente pede</th><th>O que o fluxo faz</th><th>Recursos usados</th></tr></thead>
+    <tbody>
+      <tr><td><code>1</code></td><td>Agendar consulta</td><td>Cria a oportunidade na etapa <em>Agendamento</em> e entrega a conversa ao assistente de IA; se ele transferir, a chamada vai para a fila da recepção.</td><td>addOpportunity, aiAssistant, callTransfer</td></tr>
+      <tr><td><code>2</code></td><td>Remarcar ou cancelar</td><td>Cria a oportunidade na etapa <em>Retenção</em>, deixa um alerta na tela do atendente, abre uma tarefa de retorno, notifica o responsável e encerra informando o protocolo.</td><td>addOpportunity, sendAlert, createTask, sendNotification, callTerminate</td></tr>
+      <tr><td><code>3</code></td><td>Convênios e valores</td><td>Responde em voz e transfere para o grupo de toque da equipe.</td><td>aiTts, callPlayAudio, callTransfer</td></tr>
+      <tr><td><code>4</code></td><td>Urgência, com dor</td><td>Avisa que vai transferir para o plantão e chama o ramal do consultório.</td><td>aiTts, callPlayAudio, callTransfer</td></tr>
+      <tr><td><code>5</code></td><td>Falar com a recepção</td><td>Transfere direto para a fila.</td><td>aiTts, callPlayAudio, callTransfer</td></tr>
+      <tr><td>nenhuma</td><td>—</td><td>Repete o menu uma vez; na segunda volta sem dígito, cai na recepção.</td><td>loop, callWaitClientReply, newVar</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="mapa-recursos">Mapa de recursos do exemplo</h2>
+  <p>Cada elemento existe no fluxo por um motivo didático. Esta tabela é o atalho para quem vai montar o próprio roteiro: escolha o recurso, veja onde ele aparece e copie a configuração.</p>
+  <div class="table-wrap"><table class="doc">
+    <thead><tr><th>Recurso</th><th>Elemento</th><th>O que o exemplo demonstra</th></tr></thead>
+    <tbody>
+      <tr><td>Horário de funcionamento</td><td><code>businesshoursCheck</code></td><td>Dois roteiros no mesmo fluxo: atendimento normal e retorno fora do horário.</td></tr>
+      <tr><td>Protocolo</td><td><code>protocol</code></td><td>Número único citado em todas as falas e gravado no ticket, na oportunidade e na tarefa.</td></tr>
+      <tr><td>Voz sintetizada</td><td><code>aiTts</code></td><td>Texto do fluxo virando áudio, com variáveis dentro da fala.</td></tr>
+      <tr><td>Reprodução de áudio</td><td><code>callPlayAudio</code></td><td>Áudio interrompido pela tecla, sem obrigar o cliente a ouvir o menu inteiro.</td></tr>
+      <tr><td>Menu por teclado</td><td><code>callWaitClientReply</code></td><td>Captura do dígito e ramificação por tecla, com tempo limite.</td></tr>
+      <tr><td>Ramificação</td><td><code>varCondition</code></td><td>Um ramo por tecla e um <code>else</code> que devolve ao menu em vez de encerrar.</td></tr>
+      <tr><td>Repetição</td><td><code>loop</code></td><td>Menu com duas voltas e saída humana garantida ao final.</td></tr>
+      <tr><td>Cálculo e leitura de dados</td><td><code>jscode</code></td><td>Extrair o DDD do número e ler o retorno da API sem depender de template.</td></tr>
+      <tr><td>Integração HTTP</td><td><code>request</code></td><td>Consulta externa com tempo limite e uso do resultado na fala seguinte.</td></tr>
+      <tr><td>CRM</td><td><code>addOpportunity</code></td><td>Registrar a intenção antes de transferir, com protocolo e telefone.</td></tr>
+      <tr><td>Tarefa</td><td><code>createTask</code></td><td>Retorno agendado para o dia seguinte, ligado à oportunidade criada.</td></tr>
+      <tr><td>Ticket</td><td><code>addTicket</code></td><td>Fora do horário, o pedido vira ticket no motivo configurado.</td></tr>
+      <tr><td>Aviso interno</td><td><code>sendAlert</code> e <code>sendNotification</code></td><td>Contexto na tela do atendente e alerta para o responsável.</td></tr>
+      <tr><td>Assistente de IA</td><td><code>aiAssistant</code></td><td>Conversa por voz que coleta, confirma e devolve a chamada para a fila.</td></tr>
+      <tr><td>Transferência e encerramento</td><td><code>callTransfer</code> e <code>callTerminate</code></td><td>Destino interno por ramo, com motivo distinto em cada encerramento.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="preparar">O que precisa existir antes</h2>
+  <p>A URA só aponta para o que já existe. Neste exemplo usamos os objetos abaixo — no seu cliente, os equivalentes dele.</p>
+  <div class="table-wrap"><table class="doc">
+    <thead><tr><th>Peça</th><th>Neste exemplo</th><th>Para que a URA usa</th></tr></thead>
+    <tbody>
+      <tr><td>Horário de funcionamento</td><td><em>Comercial</em> — segunda a sexta, 8h às 18h</td><td>Decidir entre o roteiro de fora do horário e o atendimento normal.</td></tr>
+      <tr><td>Fila de telefonia</td><td>5500 — recepção</td><td>Destino dos ramos 1 e 5, e da queda por falta de opção.</td></tr>
+      <tr><td>Ramal</td><td>5501 — consultório de plantão</td><td>Destino do ramo de urgência.</td></tr>
+      <tr><td>Grupo de toque</td><td>5599 — equipe</td><td>Destino do ramo de convênios.</td></tr>
+      <tr><td>Assistente de IA</td><td>Sofia &mdash; voz em tempo real, com abertura falada e teto de 5 min por chamada</td><td>Conduzir a conversa do ramo de agendamento até a transferência.</td></tr>
+      <tr><td>Funil do CRM</td><td>funil de demonstração com as etapas <em>Agendamento</em> e <em>Retenção</em>, e com os grupos de acesso definidos</td><td>Registrar a intenção do cliente antes de transferir ou encerrar.</td></tr>
+      <tr><td>Motivo de ticket</td><td><em>URA — Retorno de ligação</em></td><td>Abrir o ticket do fora do horário na fila certa.</td></tr>
+      <tr><td>Usuário responsável</td><td>o atendente que recebe tarefa e notificação</td><td>Responsável pela tarefa de retorno e destinatário do alerta.</td></tr>
+      <tr><td>Chave de IA</td><td>OpenAI, em Configurações &rsaquo; Geral &rsaquo; aba IA</td><td>Gerar as vozes (<code>aiTts</code>) e alimentar o assistente.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout warn">
+    <strong>Funil criado por API nasce sem acesso.</strong> Funil sem grupo vinculado não aparece para ninguém no CRM — nem para o administrador que o criou. Defina os grupos de acesso na aba de permissões do funil antes de testar; é a causa mais comum de &ldquo;a oportunidade não foi criada&rdquo; quando, na verdade, ela existe e está invisível.
+  </div>
+
+  <div class="callout warn">
+    <strong>Horário: confira antes de culpar o fluxo.</strong> Se a URA cair sempre no aviso de fora do horário, o teste está sendo feito fora da janela configurada — não é defeito. Use <code>businesshours_check</code> informando a data e a hora para simular o gate sem esperar o relógio.
+  </div>
+
+  <h3 id="assistente">O assistente de voz do exemplo</h3>
+  <p>O assistente da clínica roda em <strong>modo voz</strong> (modelo realtime), com quatro decisões que fazem diferença no telefone:</p>
+  <div class="table-wrap"><table class="doc">
+    <thead><tr><th>Ajuste</th><th>Valor no exemplo</th><th>Por quê</th></tr></thead>
+    <tbody>
+      <tr><td>Prompt</td><td>proativo, frases curtas, uma pergunta por vez</td><td>Voz não tolera texto longo; o cliente precisa saber o próximo passo a cada frase.</td></tr>
+      <tr><td>Abertura falada</td><td>ligada, com saudação fixa</td><td>O cliente ouve voz humana imediatamente, sem silêncio depois da transferência.</td></tr>
+      <tr><td>Duração máxima</td><td>300 segundos</td><td>Modelo realtime é cobrado por tempo de sessão; o teto transfere a ligação em vez de estourar o custo.</td></tr>
+      <tr><td>Marcador de saída</td><td><code>transferencia_solicitada</code></td><td>É o que aciona a porta <code>transfer</code> do elemento e leva a chamada para a fila.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout warn">
+    <strong>O prompt não pode prometer o que o telefone não faz.</strong> Não informe preço, agenda nem percentual de convênio: o assistente não tem esses dados e, se improvisar, o cliente chega à recepção com a informação errada. No exemplo ele coleta, confirma e transfere.
+  </div>
+
+  <h2 id="trilha">A trilha, bloco por bloco</h2>
+  <p>São 51 elementos. A leitura abaixo segue a ordem de execução; cada bloco traz o que o elemento faz, a configuração usada e a armadilha correspondente.</p>
+
+  <h3 id="entrada">1. Entrada: protocolo e horário</h3>
+  <ol class="steps">
+    <li><strong><code>protocol</code> com <code>type=0</code>.</strong> Gera o protocolo do atendimento na primeira posição do fluxo — antes de qualquer decisão. Assim, mesmo a ligação que cai no aviso de fora do horário tem número para o cliente citar. O valor fica em <code>{{call_protocol}}</code> e é reutilizado na voz, no ticket, na oportunidade, na tarefa e no alerta.</li>
+    <li><strong><code>businesshoursCheck</code> com <code>configId</code> do horário.</strong> Elemento de duas saídas: a seta normal segue quando está aberto; o bloco <code>{ closed -&gt; destino }</code> segue quando está fechado. Ele também publica <code>bh_is_open</code>, <code>bh_reason</code>, <code>bh_next_open_date</code> e <code>bh_minutes_to_close</code>, que podem ser usados nas mensagens.</li>
+  </ol>
+  <div class="callout tip">
+    <strong>Ordem importa.</strong> Se o protocolo viesse depois do horário, o ramo fechado não teria protocolo para oferecer. Regra prática: tudo o que os dois caminhos usam fica antes da primeira bifurcação.
+  </div>
+
+  <h3 id="fora">2. Fora do horário: aviso, retorno e encerramento</h3>
+  <ol class="steps">
+    <li><strong><code>aiTts</code> → <code>callPlayAudio</code>.</strong> O modelo de voz do exemplo é o atual da OpenAI (<code>gpt-4o-mini-tts</code>). O texto é convertido em áudio e o áudio é tocado na chamada. O <code>aiTts</code> devolve o identificador do arquivo em uma variável (<code>resultVariableName</code>), e o <code>callPlayAudio</code> consome essa variável em <code>fileId</code>. É o par que dá voz ao fluxo sem gravar áudio nenhum.</li>
+    <li><strong><code>callWaitClientReply</code> com <code>timeout=8</code>.</strong> Aguarda o dígito. Os dígitos recebidos ficam em <code>{{call_digits}}</code>.</li>
+    <li><strong><code>varCondition</code> em <code>{{call_digits}}</code>.</strong> Um ramo para <code>1</code>; o <code>else</code> encerra com uma despedida.</li>
+    <li><strong>Ramo <code>1</code>: <code>addTicket</code>.</strong> Cria o ticket com assunto e descrição que citam o protocolo e o número de origem. O motivo escolhido define a fila de destino do ticket — motivo sem fila válida não cria nada, e o erro aparece na depuração.</li>
+  </ol>
+
+  <h3 id="abertura">3. Abertura: boas-vindas com protocolo</h3>
+  <p>Três elementos em sequência: <code>aiTts</code> com o texto de boas-vindas citando <code>{{call_protocol}}</code>, <code>callPlayAudio</code> e a primeira interação. O tempo do TTS depende do provedor; textos de até duas frases mantêm a ligação fluida.</p>
+
+  <h3 id="api">4. Consulta externa: de onde vem a ligação</h3>
+  <p>Este é o bloco que ensina a integrar. São três elementos:</p>
+  <ol class="steps">
+    <li><strong><code>jscode</code> — preparar o dado.</strong> Pega o número de origem (<code>{{call_src}}</code>), remove o que não é dígito, descarta o código do país quando presente e guarda os dois primeiros dígitos em <code>vars.ddd</code>. Sem regex, para não depender de escape dentro da linguagem de fluxo.</li>
+    <li><strong><code>request</code> — chamar a API.</strong> <code>method="get"</code>, <code>dataType="json"</code>, <code>timeout=8000</code> e a URL com a variável no caminho. O elemento cria três variáveis com o prefixo escolhido: <code>req_ddd_httpStatus</code>, <code>req_ddd_rawBody</code> e <code>req_ddd_parsedBody</code>.</li>
+    <li><strong><code>jscode</code> — ler o retorno com segurança.</strong> Confere se o corpo virou objeto e guarda a UF e a primeira cidade do retorno. Se a API falhar, os campos ficam vazios e a ligação continua — nada quebra.</li>
+  </ol>
+  <pre class="code"><code>// URL usada no exemplo (pública, sem chave)
+https://brasilapi.com.br/api/ddd/v1/{{ddd}}
+
+// retorno (resumido)
+{ "state": "SP", "cities": ["São Paulo", "Osasco", "..."] }</code></pre>
+  <p>Para apontar para a sua API (a &ldquo;fooAPI&rdquo;), troque a URL e, se precisar de POST, use <code>dataType="json"</code> com <code>data</code>:</p>
+  <pre class="code"><code>a_req: request varPrefix="req_api" dataType="json" method="post" timeout=8000
+  url="https://api.suaempresa.com.br/v1/cobertura"
+  data={"telefone": "{{call_src}}", "protocolo": "{{call_protocol}}"}
+  headers={"Authorization": "Bearer {{api_token}}", "X-Origem": "ura"}</code></pre>
+  <div class="callout warn">
+    <strong>Nunca deixe o fluxo depender da API.</strong> Toda chamada externa pode falhar ou demorar: informe <code>timeout</code>, trate o caso de <code>httpStatus</code> diferente de 200 e siga o atendimento. Uma URA que para porque o terceiro caiu é pior do que uma URA que responde &ldquo;não consegui consultar agora&rdquo;. Segredos (token, chave) vão em variável global da fila e são lidos por <code>globalVars</code>, nunca no código do elemento.
+  </div>
+
+  <h3 id="menu">5. Menu em laço</h3>
+  <ol class="steps">
+    <li><strong><code>loop</code> com <code>mode="repeat"</code> e <code>count="2"</code>.</strong> O corpo do laço começa na saudação do menu e termina voltando ao próprio laço. Se o cliente escolher um ramo, a ligação sai do laço pela transferência ou pelo encerramento; se não digitar nada, a volta seguinte repete o menu.</li>
+    <li><strong><code>callPlayAudio</code> com <code>stopOnUserInput=true</code>.</strong> O cliente pode digitar antes de o áudio terminar — quem atende é a tecla, não o fim da gravação.</li>
+    <li><strong><code>callWaitClientReply</code> com <code>timeout=8</code> seguido de <code>jscode</code>.</strong> O código guarda <em>o último dígito</em> em <code>vars.opcao</code>. Esse detalhe evita o defeito mais comum de URA: se <code>call_digits</code> acumular dígitos de menus anteriores, comparar o valor inteiro nunca casa. Trabalhar com o último dígito torna o menu previsível em qualquer versão.</li>
+    <li><strong><code>varCondition</code> com cinco ramos e um <code>else</code>.</strong> O <code>else</code> devolve o fluxo ao laço, sem encerrar a ligação.</li>
+  </ol>
+
+  <h3 id="ramos">6. Os cinco ramos</h3>
+  <div class="table-wrap"><table class="doc">
+    <thead><tr><th>Ramo</th><th>Configuração que faz diferença</th><th>Armadilha</th></tr></thead>
+    <tbody>
+      <tr><td><strong>1 · Agendar</strong></td><td><code>addOpportunity</code> com <code>pipelineId</code> e <code>stageId</code> numéricos (não aceitam variável), título citando o protocolo e telefone vindo de <code>{{call_src}}</code>; depois <code>aiAssistant</code> com a porta <code>transfer</code> apontando para a transferência.</td><td>O assistente só existe dentro da URA: sem a porta de transferência, a conversa termina no <code>nextElementId</code> e o cliente fica sem destino.</td></tr>
+      <tr><td><strong>2 · Remarcar</strong></td><td><code>addOpportunity</code> na etapa de retenção, <code>sendAlert</code> para o atendente, <code>createTask</code> com <code>action=1</code> (ligação), <code>dueDate=1</code> (amanhã) e <code>opportunityId="{{opp_ret_id}}"</code>, e <code>sendNotification</code> com <code>type=2</code> (alerta).</td><td><code>responsiblesIds</code> não aceita variável; quando o responsável vem de variável, use <code>selectionMode=0</code> com <code>responsibleId</code>.</td></tr>
+      <tr><td><strong>3 · Convênios</strong></td><td>Resposta em voz e <code>callTransfer</code> para o grupo de toque.</td><td>Grupo precisa de pelo menos um membro; sem membro, a chamada não toca em lugar nenhum.</td></tr>
+      <tr><td><strong>4 · Urgência</strong></td><td>Resposta em voz e <code>callTransfer</code> para o ramal do plantão.</td><td>Ramal interno tem quatro dígitos; a transferência para número externo é recusada pelo PABX por segurança.</td></tr>
+      <tr><td><strong>5 · Recepção</strong></td><td>Resposta curta e <code>callTransfer</code> para a fila.</td><td>Fila sem atendente logado não atende; a chamada aparece no CDR e não completa.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 id="saidas">7. Saídas: transferência, encerramento e tempo esgotado</h3>
+  <ul>
+    <li><strong><code>callTransfer</code></strong> recebe o número interno discável — ramal, fila, grupo ou URA. É o ponto final de todo ramo que entrega a ligação a uma pessoa.</li>
+    <li><strong><code>callTerminate</code></strong> encerra com um motivo, que aparece na depuração e ajuda a separar &ldquo;cliente desligou&rdquo; de &ldquo;fluxo encerrou&rdquo;. Use motivos distintos por ramo.</li>
+    <li><strong><code>timeout</code> do cabeçalho</strong> (900 s, neste exemplo) é o teto da chamada dentro da URA: ao estourar, a ligação é encerrada pelo próprio sistema. É proteção contra chamada presa, não uma etapa do roteiro — por isso o exemplo não tem elemento de despedida no estouro.</li>
+  </ul>
+
+  <h2 id="variaveis">As variáveis que o fluxo cria e usa</h2>
+  <div class="table-wrap"><table class="doc">
+    <thead><tr><th>Variável</th><th>Origem</th><th>Uso no exemplo</th></tr></thead>
+    <tbody>
+      <tr><td><code>call_protocol</code></td><td><code>protocol</code></td><td>Protocolo na voz, no ticket, na oportunidade, na tarefa e no alerta.</td></tr>
+      <tr><td><code>call_src</code></td><td>Sistema</td><td>Número de origem; base do DDD e do telefone da oportunidade.</td></tr>
+      <tr><td><code>call_digits</code></td><td><code>callWaitClientReply</code></td><td>Dígitos recebidos no último aguardo.</td></tr>
+      <tr><td><code>ddd</code></td><td><code>jscode</code></td><td>Dois primeiros dígitos do número, sem DDI.</td></tr>
+      <tr><td><code>req_ddd_httpStatus</code><br><code>req_ddd_parsedBody</code></td><td><code>request</code></td><td>Status da consulta e corpo já convertido em objeto.</td></tr>
+      <tr><td><code>cidade</code>, <code>uf</code>, <code>regiao</code></td><td><code>jscode</code></td><td>Texto da saudação com a região identificada (ou &ldquo;sua região&rdquo;).</td></tr>
+      <tr><td><code>opcao</code></td><td><code>jscode</code></td><td>Último dígito digitado — o valor que o menu compara.</td></tr>
+      <tr><td><code>tentativa</code>, <code>indice</code></td><td><code>loop</code></td><td>Volta atual e índice do laço do menu.</td></tr>
+      <tr><td><code>opp_agenda</code>, <code>opp_ret</code></td><td><code>addOpportunity</code></td><td>Objeto da oportunidade criada; <code>opp_ret_id</code> alimenta a tarefa.</td></tr>
+      <tr><td><code>ticket_retorno</code></td><td><code>addTicket</code></td><td>Dados do ticket aberto no fora do horário.</td></tr>
+      <tr><td><code>bh_is_open</code>, <code>bh_reason</code>, <code>bh_next_open_date</code></td><td><code>businesshoursCheck</code></td><td>Resultado do gate de horário e próximos horários.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="teste">Como testar de ponta a ponta</h2>
+  <p>Para ouvir a URA sem mudar a rota do número, disque o número interno da URA (no exemplo, <code>5590</code>) a partir de um ramal com webphone aberto. Quando quiser que ela atenda as ligações externas, aponte a rota de entrada do DID para esse número.</p>
+  <ol class="steps">
+    <li><strong>Dentro do horário.</strong> Ligue e confirme a voz de boas-vindas com o protocolo e com o DDD e a UF lidos na API.</li>
+    <li><strong>Tecla 1.</strong> A oportunidade aparece na etapa <em>Agendamento</em> do funil; o assistente assume a conversa; ao transferir, a chamada entra na fila 5500.</li>
+    <li><strong>Tecla 2.</strong> Oportunidade na etapa <em>Retenção</em>, alerta na tela do atendente, tarefa para o dia seguinte e notificação; a ligação encerra com o protocolo na voz.</li>
+    <li><strong>Tecla 3.</strong> O grupo 5599 toca; se ninguém atender, vale o destino &ldquo;se ninguém atender&rdquo; configurado no grupo.</li>
+    <li><strong>Tecla 4.</strong> O ramal 5501 toca.</li>
+    <li><strong>Tecla 5.</strong> A chamada entra na fila 5500 — com atendente logado, toca; sem atendente, o CDR registra a entrada e a chamada não completa.</li>
+    <li><strong>Sem digitar nada.</strong> O menu repete uma vez e, na segunda volta, cai na fila 5500.</li>
+    <li><strong>Fora do horário.</strong> Use a simulação de horário com uma data à noite ou no fim de semana: a URA deve oferecer o retorno, criar o ticket no motivo configurado e encerrar.</li>
+  </ol>
+  <div class="callout tip">
+    <strong>Onde olhar quando algo não acontece.</strong> A depuração do fluxo mostra o caminho elemento por elemento, com as variáveis de cada passo. No PABX, <a href="https://raw.githack.com/ivannhabilis/manual_atenderbem/main/pabx-simplepbx.html#cdr">CDR</a> e <a href="https://raw.githack.com/ivannhabilis/manual_atenderbem/main/pabx-simplepbx.html#etapa-gravacoes">Debug SIP</a> dizem se a chamada entrou. Fluxo que não executa nada costuma ser cabeçalho com permissão desligada ou destino sem atendente — não é o menu.
+  </div>
+
+  <h2 id="implantar">Checklist de implantação</h2>
+  <p>A ordem abaixo é a que evita retrabalho, porque cada peça só aceita apontar para algo que já existe.</p>
+  <ol class="steps">
+    <li><strong>Horário de funcionamento.</strong> Crie a configuração com os dias, os períodos e a mensagem de fechamento. Guarde o id.</li>
+    <li><strong>Destinos.</strong> Garanta o ramal do plantão, a fila da recepção e o grupo de toque, todos com número discável e com gente que atende.</li>
+    <li><strong>Fila de telefonia.</strong> Estratégia <code>ringall</code> quando todos devem tocar juntos; <code>rrmemory</code> distribui um por vez. Defina tempo de toque e espera máxima — é a espera máxima que encerra a chamada de quem ninguém atendeu.</li>
+    <li><strong>Membros da fila.</strong> Ramal como <em>membro fixo</em> toca sem depender de login; o vínculo do usuário à fila é outra coisa e não substitui o membro fixo.</li>
+    <li><strong>Assistente de voz.</strong> Prompt curto, abertura falada, teto de duração e marcador de saída que dispara a transferência.</li>
+    <li><strong>Funil e etapas do CRM.</strong> Crie as etapas e <strong>defina os grupos com acesso ao funil</strong> — funil criado por API nasce sem grupo e fica invisível para todos.</li>
+    <li><strong>Motivo de ticket.</strong> O motivo define a fila do ticket; sem fila válida, o ticket não nasce.</li>
+    <li><strong>Usuário responsável.</strong> Anote o id do atendente que recebe tarefa, alerta e notificação.</li>
+    <li><strong>Chave de IA.</strong> Sem ela o <code>aiTts</code> devolve arquivo vazio, a URA fica muda e o cliente não tem menu para digitar.</li>
+    <li><strong>Importar o fluxo</strong> e trocar os identificadores que não aceitam variável: horário, funil, etapas, motivo, assistente e usuário.</li>
+    <li><strong>Testar na ordem:</strong> ramal a ramal (interno), depois URA pelo número interno, depois a chamada externa com transferência.</li>
+    <li><strong>Ler a depuração</strong> de cada execução antes de considerar pronto: elemento, resultado, alerta e variável criada.</li>
+  </ol>
+
+  <h2 id="adaptar">Como adaptar para outro negócio</h2>
+  <p>A estrutura não muda: o que muda é o texto, o número de ramos e o destino. O mapa abaixo mostra o que trocar.</p>
+  <div class="table-wrap"><table class="doc">
+    <thead><tr><th>Peça do fluxo</th><th>Clínica</th><th>Pizzaria</th><th>Provedor de internet</th></tr></thead>
+    <tbody>
+      <tr><td>Menu</td><td>Agendar, remarcar, convênios, urgência, recepção</td><td>Pedido, cardápio, status do pedido, endereço</td><td>Suporte, financeiro, vendas, cancelamento, atendente</td></tr>
+      <tr><td>Consulta externa</td><td>DDD → unidade/região</td><td>DDD → área de entrega e taxa</td><td>DDD → cobertura; CPF → contrato e faturas</td></tr>
+      <tr><td>CRM</td><td>Oportunidade de agendamento e de retenção</td><td>Oportunidade de pedido</td><td>Oportunidade de venda/upgrade e de retenção</td></tr>
+      <tr><td>Tarefa e notificação</td><td>Retorno de remarcação</td><td>Confirmação de pedido</td><td>Retorno de cancelamento e visita técnica</td></tr>
+      <tr><td>Ticket</td><td>Retorno fora do horário</td><td>Pedido fora do horário</td><td>Chamado de suporte fora do horário</td></tr>
+      <tr><td>IA</td><td>Triagem e agendamento</td><td>Anotação do pedido</td><td>Diagnóstico guiado de conexão</td></tr>
+    </tbody>
+  </table></div>
+  <p>Para a pizzaria, corte os ramos que não fazem sentido e mantenha horário, protocolo, menu, API e transferência. Para o provedor, acrescente um segundo nível de menu (suporte &rsaquo; sem conexão / lentidão / troca de senha) antes da transferência — o mesmo desenho de laço, repetido um nível abaixo.</p>
+
+  <h2 id="limites">Limites e cuidados</h2>
+  <ul>
+    <li><strong>Voz sintetizada custa por uso.</strong> Cada <code>aiTts</code> gera um áudio novo. Em produção, considere áudio fixo na galeria para as mensagens que nunca mudam (abertura, menu, despedida) e TTS só onde há variável — protocolo, região, nome.</li>
+    <li><strong>Transferência é sempre interna.</strong> O PABX recusa transferir chamada de cliente para número externo, mesmo com zero na frente. Para devolver a ligação ao cliente existe o elemento <code>startCall</code>, que exige tronco de saída — no WhatsApp com voz não há saída, é mão única.</li>
+    <li><strong>Assistente de IA em voz depende de chave válida</strong> e de modelo realtime. Sem chave, ele atende mudo; a aba <em>Testar</em> é texto e não valida a voz.</li>
+    <li><strong>Sem CPF na URA.</strong> Dado pessoal digitado no teclado é frágil e desnecessário para triagem. Identifique por número de origem e deixe a confirmação de dados para o atendente.</li>
+    <li><strong>Laço tem teto.</strong> O <code>maxIterations</code> do laço é a proteção contra loop infinito; deixe o <code>else</code> sempre apontando para uma saída humana, não para o início do fluxo.</li>
+    <li><strong>Código no <code>jscode</code> roda em sandbox</strong>, sem rede e sem disco, com 1,5 s de execução. Não coloque segredo no código: use variável global da fila.</li>
+  </ul>
+
+  <h2 id="faq">Perguntas frequentes</h2>
+
+  <div class="faq">
+    <h3 id="preciso-de-um-numero-novo-para-a-ura">Preciso de um número novo para a URA?</h3>
+    <p>Não. A URA é uma fila de telefonia do tipo URA, com número discável de 3 a 8 dígitos, e recebe chamadas por uma rota de entrada. O mesmo DID que aponta para a recepção pode apontar para a URA — nesse caso o menu é a primeira coisa que o cliente ouve.</p>
+  </div>
+
+  <div class="faq">
+    <h3 id="por-que-o-protocolo-e-gerado-antes-do-horario-de-funcionamento">Por que o protocolo é gerado antes do horário de funcionamento?</h3>
+    <p>Porque os dois caminhos usam o número: o atendimento normal cita o protocolo na saudação e o ramo de fora do horário usa o mesmo protocolo no ticket de retorno. Gerar depois da bifurcação deixaria um dos caminhos sem protocolo.</p>
+  </div>
+
+  <div class="faq">
+    <h3 id="a-ura-fala-sempre-com-a-mesma-voz">A URA fala sempre com a mesma voz?</h3>
+    <p>A voz é escolhida em cada elemento <code>aiTts</code> (provedor, modelo e voz). Mantenha a mesma combinação em todos os elementos do fluxo — trocar a voz no meio do atendimento soa como outra empresa. A abertura, o menu e as despedidas podem usar áudio fixo da galeria, o que também reduz custo.</p>
+  </div>
+
+  <div class="faq">
+    <h3 id="o-cliente-pode-digitar-antes-de-o-menu-terminar">O cliente pode digitar antes de o menu terminar?</h3>
+    <p>Sim, quando o <code>callPlayAudio</code> está com <code>stopOnUserInput=true</code>. É o ajuste que evita a reclamação mais comum de URA: cliente que já sabe a tecla e é obrigado a ouvir o menu inteiro.</p>
+  </div>
+
+  <div class="faq">
+    <h3 id="por-que-comparar-so-o-ultimo-digito-em-vez-de-call-digits">Por que comparar só o último dígito em vez de <code>{{call_digits}}</code>?</h3>
+    <p>Porque o conteúdo de <code>call_digits</code> pode carregar mais de um dígito, dependendo do que foi digitado antes. Comparar o último dígito normaliza o menu e evita o defeito silencioso de ramo que nunca casa. Se você precisa do valor inteiro (por exemplo, um código de convênio), use um aguardo dedicado e valide o tamanho antes de comparar.</p>
+  </div>
+
+  <div class="faq">
+    <h3 id="a-consulta-externa-pode-usar-post-com-token">A consulta externa pode usar POST com token?</h3>
+    <p>Pode. Use <code>dataType="json"</code>, <code>method="post"</code>, <code>data</code> com os campos e <code>headers</code> com a autorização. O token deve estar em variável global da fila e ser lido com <code>globalVars</code> — nunca escrito no código do elemento.</p>
+  </div>
+
+  <div class="faq">
+    <h3 id="o-que-acontece-se-a-api-externa-estiver-fora-do-ar">O que acontece se a API externa estiver fora do ar?</h3>
+    <p>O <code>request</code> estoura o <code>timeout</code>, grava o status da falha e o fluxo continua. No exemplo, um segundo <code>jscode</code> detecta o corpo vazio e usa o texto neutro &ldquo;sua região&rdquo;. A ligação segue para o menu — a URA nunca depende do terceiro para atender.</p>
+  </div>
+
+  <div class="faq">
+    <h3 id="por-que-a-oportunidade-e-criada-antes-da-transferencia">Por que a oportunidade é criada antes da transferência?</h3>
+    <p>Para o atendente receber a chamada com o contexto pronto. Criar depois faria o registro nascer sem vínculo com o atendimento e sem o protocolo que o cliente ouviu. A oportunidade é associada ao contato atual quando existe.</p>
+  </div>
+
+  <div class="faq">
+    <h3 id="a-tarefa-de-retorno-precisa-de-oportunidade">A tarefa de retorno precisa de oportunidade?</h3>
+    <p>Não, mas ajuda. No exemplo a tarefa aponta para a oportunidade criada no mesmo ramo, usando a variável de resultado (<code>{{opp_ret_id}}</code>). Sem oportunidade, informe <code>0</code> em <code>opportunityId</code>.</p>
+  </div>
+
+  <div class="faq">
+    <h3 id="o-ticket-do-fora-do-horario-vai-para-qual-fila">O ticket do fora do horário vai para qual fila?</h3>
+    <p>Para a fila definida no motivo do ticket. O elemento não escolhe fila: ele herda a cadeia de escalonamento do motivo. Motivo sem fila válida faz o ticket não ser criado — confira o motivo antes de testar.</p>
+  </div>
+
+  <div class="faq">
+    <h3 id="por-que-a-ura-nao-transfere-para-o-celular-do-dentista">Por que a URA não transfere para o celular do dentista?</h3>
+    <p>Porque o PABX recusa transferir chamada de cliente externo para número externo, inclusive com zero na frente. O destino da transferência é sempre interno: ramal, fila, grupo de toque ou outra URA. Para falar com alguém fora, use ramal registrado em aparelho ou softphone.</p>
+  </div>
+
+
+  <div class="faq">
+    <h3 id="a-chamada-foi-transferida-mas-nao-tocou-em-ninguem-o-que-olhar">A chamada foi transferida mas não tocou em ninguém. O que olhar?</h3>
+    <p>Três coisas, nesta ordem. Primeiro a estratégia da fila: em <code>rrmemory</code> ela toca um integrante por vez e gira — parece que só um ramal existe. Em <code>ringall</code> todos tocam juntos. Segundo, o tempo de espera máxima: quando ele estoura, a chamada é encerrada mesmo com gente disponível. Terceiro, o softphone do outro lado: registro ativo e aplicativo em modo de alerta, sem não perturbe. No CDR, duas pernas com o mesmo horário indicam toque simultâneo; pernas de 15 ou 20 segundos em sequência indicam rodízio.</p>
+  </div>
+
+  <div class="faq">
+    <h3 id="a-oportunidade-foi-criada-mas-ninguem-a-encontra-no-crm-por-que">A oportunidade foi criada, mas ninguém a encontra no CRM. Por quê?</h3>
+    <p>Funil criado por API nasce sem grupos de acesso e fica invisível para todos, inclusive para o administrador. Confira os grupos na aba de permissões do funil. E lembre que o elemento não atribui responsável: a oportunidade aparece na etapa, mas não em &ldquo;minhas oportunidades&rdquo;.</p>
+  </div>
+
+  <div class="faq">
+    <h3 id="como-reproduzo-esse-fluxo-na-minha-instancia">Como reproduzo esse fluxo na minha instância?</h3>
+    <p>Baixe o <code>.ivr</code> e use <em>Importar</em> na tela de fluxo, ou envie o <code>.txt</code> pela API. Depois troque: o horário de funcionamento, os números de destino (ramal, fila, grupo), o funil e as etapas do CRM, o motivo do ticket, o usuário responsável e o assistente de IA. Os identificadores numéricos de funil, etapa e motivo são os únicos que não aceitam variável — por isso precisam ser trocados à mão.</p>
+  </div>
+
+  <div class="faq">
+    <h3 id="como-faco-o-oposto-uma-ura-so-para-fora-do-horario">Como faço o oposto: uma URA só para fora do horário?</h3>
+    <p>Inverta o gate: use <code>businesshoursCheck</code> com o ramo aberto indo direto para a transferência e o ramo fechado com o roteiro de ticket. Em muitos clientes é exatamente isso que se quer — a URA só existe quando não há ninguém para atender.</p>
+  </div>
+
+</main>
+<footer class="footer">
+  <p>Manual Omnichannel — <strong>AtenderBem / Habilis</strong>. Uso interno e educativo.</p>
+</footer>
+</body>
+</html>

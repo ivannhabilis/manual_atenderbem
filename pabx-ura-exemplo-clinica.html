@@ -152,6 +152,7 @@
     <ol>
       <li><a href="#desenho">O desenho da URA</a></li>
       <li class="toc-h3"><a href="#arvore">A árvore de teclas</a></li>
+      <li><a href="#mapa-recursos">Mapa de recursos do exemplo</a></li>
       <li><a href="#preparar">O que precisa existir antes</a></li>
       <li class="toc-h3"><a href="#assistente">O assistente de voz do exemplo</a></li>
       <li><a href="#trilha">A trilha, bloco por bloco</a></li>
@@ -164,6 +165,7 @@
       <li class="toc-h3"><a href="#saidas">7. Saídas: transferência, encerramento e tempo esgotado</a></li>
       <li><a href="#variaveis">As variáveis que o fluxo cria e usa</a></li>
       <li><a href="#teste">Como testar de ponta a ponta</a></li>
+      <li><a href="#implantar">Checklist de implantação</a></li>
       <li><a href="#adaptar">Como adaptar para outro negócio</a></li>
       <li><a href="#limites">Limites e cuidados</a></li>
       <li><a href="#faq">Perguntas frequentes</a></li>
@@ -178,6 +180,8 @@
       <li class="toc-h3"><a href="#a-tarefa-de-retorno-precisa-de-oportunidade">A tarefa de retorno precisa de oportunidade?</a></li>
       <li class="toc-h3"><a href="#o-ticket-do-fora-do-horario-vai-para-qual-fila">O ticket do fora do horário vai para qual fila?</a></li>
       <li class="toc-h3"><a href="#por-que-a-ura-nao-transfere-para-o-celular-do-dentista">Por que a URA não transfere para o celular do dentista?</a></li>
+      <li class="toc-h3"><a href="#a-chamada-foi-transferida-mas-nao-tocou-em-ninguem-o-que-olhar">A chamada foi transferida mas não tocou em ninguém. O que olhar?</a></li>
+      <li class="toc-h3"><a href="#a-oportunidade-foi-criada-mas-ninguem-a-encontra-no-crm-por-que">A oportunidade foi criada, mas ninguém a encontra no CRM. Por quê?</a></li>
       <li class="toc-h3"><a href="#como-reproduzo-esse-fluxo-na-minha-instancia">Como reproduzo esse fluxo na minha instância?</a></li>
       <li class="toc-h3"><a href="#como-faco-o-oposto-uma-ura-so-para-fora-do-horario">Como faço o oposto: uma URA só para fora do horário?</a></li>
     </ol>
@@ -321,6 +325,29 @@
     </tbody>
   </table></div>
 
+  <h2 id="mapa-recursos">Mapa de recursos do exemplo</h2>
+  <p>Cada elemento existe no fluxo por um motivo didático. Esta tabela é o atalho para quem vai montar o próprio roteiro: escolha o recurso, veja onde ele aparece e copie a configuração.</p>
+  <div class="table-wrap"><table class="doc">
+    <thead><tr><th>Recurso</th><th>Elemento</th><th>O que o exemplo demonstra</th></tr></thead>
+    <tbody>
+      <tr><td>Horário de funcionamento</td><td><code>businesshoursCheck</code></td><td>Dois roteiros no mesmo fluxo: atendimento normal e retorno fora do horário.</td></tr>
+      <tr><td>Protocolo</td><td><code>protocol</code></td><td>Número único citado em todas as falas e gravado no ticket, na oportunidade e na tarefa.</td></tr>
+      <tr><td>Voz sintetizada</td><td><code>aiTts</code></td><td>Texto do fluxo virando áudio, com variáveis dentro da fala.</td></tr>
+      <tr><td>Reprodução de áudio</td><td><code>callPlayAudio</code></td><td>Áudio interrompido pela tecla, sem obrigar o cliente a ouvir o menu inteiro.</td></tr>
+      <tr><td>Menu por teclado</td><td><code>callWaitClientReply</code></td><td>Captura do dígito e ramificação por tecla, com tempo limite.</td></tr>
+      <tr><td>Ramificação</td><td><code>varCondition</code></td><td>Um ramo por tecla e um <code>else</code> que devolve ao menu em vez de encerrar.</td></tr>
+      <tr><td>Repetição</td><td><code>loop</code></td><td>Menu com duas voltas e saída humana garantida ao final.</td></tr>
+      <tr><td>Cálculo e leitura de dados</td><td><code>jscode</code></td><td>Extrair o DDD do número e ler o retorno da API sem depender de template.</td></tr>
+      <tr><td>Integração HTTP</td><td><code>request</code></td><td>Consulta externa com tempo limite e uso do resultado na fala seguinte.</td></tr>
+      <tr><td>CRM</td><td><code>addOpportunity</code></td><td>Registrar a intenção antes de transferir, com protocolo e telefone.</td></tr>
+      <tr><td>Tarefa</td><td><code>createTask</code></td><td>Retorno agendado para o dia seguinte, ligado à oportunidade criada.</td></tr>
+      <tr><td>Ticket</td><td><code>addTicket</code></td><td>Fora do horário, o pedido vira ticket no motivo configurado.</td></tr>
+      <tr><td>Aviso interno</td><td><code>sendAlert</code> e <code>sendNotification</code></td><td>Contexto na tela do atendente e alerta para o responsável.</td></tr>
+      <tr><td>Assistente de IA</td><td><code>aiAssistant</code></td><td>Conversa por voz que coleta, confirma e devolve a chamada para a fila.</td></tr>
+      <tr><td>Transferência e encerramento</td><td><code>callTransfer</code> e <code>callTerminate</code></td><td>Destino interno por ramo, com motivo distinto em cada encerramento.</td></tr>
+    </tbody>
+  </table></div>
+
   <h2 id="preparar">O que precisa existir antes</h2>
   <p>A URA só aponta para o que já existe. Neste exemplo usamos os objetos abaixo — no seu cliente, os equivalentes dele.</p>
   <div class="table-wrap"><table class="doc">
@@ -374,7 +401,7 @@
 
   <h3 id="fora">2. Fora do horário: aviso, retorno e encerramento</h3>
   <ol class="steps">
-    <li><strong><code>aiTts</code> → <code>callPlayAudio</code>.</strong> O texto é convertido em áudio e o áudio é tocado na chamada. O <code>aiTts</code> devolve o identificador do arquivo em uma variável (<code>resultVariableName</code>), e o <code>callPlayAudio</code> consome essa variável em <code>fileId</code>. É o par que dá voz ao fluxo sem gravar áudio nenhum.</li>
+    <li><strong><code>aiTts</code> → <code>callPlayAudio</code>.</strong> O modelo de voz do exemplo é o atual da OpenAI (<code>gpt-4o-mini-tts</code>). O texto é convertido em áudio e o áudio é tocado na chamada. O <code>aiTts</code> devolve o identificador do arquivo em uma variável (<code>resultVariableName</code>), e o <code>callPlayAudio</code> consome essa variável em <code>fileId</code>. É o par que dá voz ao fluxo sem gravar áudio nenhum.</li>
     <li><strong><code>callWaitClientReply</code> com <code>timeout=8</code>.</strong> Aguarda o dígito. Os dígitos recebidos ficam em <code>{{call_digits}}</code>.</li>
     <li><strong><code>varCondition</code> em <code>{{call_digits}}</code>.</strong> Um ramo para <code>1</code>; o <code>else</code> encerra com uma despedida.</li>
     <li><strong>Ramo <code>1</code>: <code>addTicket</code>.</strong> Cria o ticket com assunto e descrição que citam o protocolo e o número de origem. O motivo escolhido define a fila de destino do ticket — motivo sem fila válida não cria nada, e o erro aparece na depuração.</li>
@@ -465,6 +492,23 @@ https://brasilapi.com.br/api/ddd/v1/{{ddd}}
     <strong>Onde olhar quando algo não acontece.</strong> A depuração do fluxo mostra o caminho elemento por elemento, com as variáveis de cada passo. No PABX, <a href="pabx-simplepbx.html#cdr">CDR</a> e <a href="pabx-simplepbx.html#etapa-gravacoes">Debug SIP</a> dizem se a chamada entrou. Fluxo que não executa nada costuma ser cabeçalho com permissão desligada ou destino sem atendente — não é o menu.
   </div>
 
+  <h2 id="implantar">Checklist de implantação</h2>
+  <p>A ordem abaixo é a que evita retrabalho, porque cada peça só aceita apontar para algo que já existe.</p>
+  <ol class="steps">
+    <li><strong>Horário de funcionamento.</strong> Crie a configuração com os dias, os períodos e a mensagem de fechamento. Guarde o id.</li>
+    <li><strong>Destinos.</strong> Garanta o ramal do plantão, a fila da recepção e o grupo de toque, todos com número discável e com gente que atende.</li>
+    <li><strong>Fila de telefonia.</strong> Estratégia <code>ringall</code> quando todos devem tocar juntos; <code>rrmemory</code> distribui um por vez. Defina tempo de toque e espera máxima — é a espera máxima que encerra a chamada de quem ninguém atendeu.</li>
+    <li><strong>Membros da fila.</strong> Ramal como <em>membro fixo</em> toca sem depender de login; o vínculo do usuário à fila é outra coisa e não substitui o membro fixo.</li>
+    <li><strong>Assistente de voz.</strong> Prompt curto, abertura falada, teto de duração e marcador de saída que dispara a transferência.</li>
+    <li><strong>Funil e etapas do CRM.</strong> Crie as etapas e <strong>defina os grupos com acesso ao funil</strong> — funil criado por API nasce sem grupo e fica invisível para todos.</li>
+    <li><strong>Motivo de ticket.</strong> O motivo define a fila do ticket; sem fila válida, o ticket não nasce.</li>
+    <li><strong>Usuário responsável.</strong> Anote o id do atendente que recebe tarefa, alerta e notificação.</li>
+    <li><strong>Chave de IA.</strong> Sem ela o <code>aiTts</code> devolve arquivo vazio, a URA fica muda e o cliente não tem menu para digitar.</li>
+    <li><strong>Importar o fluxo</strong> e trocar os identificadores que não aceitam variável: horário, funil, etapas, motivo, assistente e usuário.</li>
+    <li><strong>Testar na ordem:</strong> ramal a ramal (interno), depois URA pelo número interno, depois a chamada externa com transferência.</li>
+    <li><strong>Ler a depuração</strong> de cada execução antes de considerar pronto: elemento, resultado, alerta e variável criada.</li>
+  </ol>
+
   <h2 id="adaptar">Como adaptar para outro negócio</h2>
   <p>A estrutura não muda: o que muda é o texto, o número de ramos e o destino. O mapa abaixo mostra o que trocar.</p>
   <div class="table-wrap"><table class="doc">
@@ -547,6 +591,16 @@ https://brasilapi.com.br/api/ddd/v1/{{ddd}}
     <p>Porque o PABX recusa transferir chamada de cliente externo para número externo, inclusive com zero na frente. O destino da transferência é sempre interno: ramal, fila, grupo de toque ou outra URA. Para falar com alguém fora, use ramal registrado em aparelho ou softphone.</p>
   </div>
 
+
+  <div class="faq">
+    <h3 id="a-chamada-foi-transferida-mas-nao-tocou-em-ninguem-o-que-olhar">A chamada foi transferida mas não tocou em ninguém. O que olhar?</h3>
+    <p>Três coisas, nesta ordem. Primeiro a estratégia da fila: em <code>rrmemory</code> ela toca um integrante por vez e gira — parece que só um ramal existe. Em <code>ringall</code> todos tocam juntos. Segundo, o tempo de espera máxima: quando ele estoura, a chamada é encerrada mesmo com gente disponível. Terceiro, o softphone do outro lado: registro ativo e aplicativo em modo de alerta, sem não perturbe. No CDR, duas pernas com o mesmo horário indicam toque simultâneo; pernas de 15 ou 20 segundos em sequência indicam rodízio.</p>
+  </div>
+
+  <div class="faq">
+    <h3 id="a-oportunidade-foi-criada-mas-ninguem-a-encontra-no-crm-por-que">A oportunidade foi criada, mas ninguém a encontra no CRM. Por quê?</h3>
+    <p>Funil criado por API nasce sem grupos de acesso e fica invisível para todos, inclusive para o administrador. Confira os grupos na aba de permissões do funil. E lembre que o elemento não atribui responsável: a oportunidade aparece na etapa, mas não em &ldquo;minhas oportunidades&rdquo;.</p>
+  </div>
 
   <div class="faq">
     <h3 id="como-reproduzo-esse-fluxo-na-minha-instancia">Como reproduzo esse fluxo na minha instância?</h3>

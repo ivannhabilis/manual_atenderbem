@@ -40,6 +40,7 @@ Páginas:
 - `assets/simplepbx/` — capturas de tela do SimplePBX usadas no guia de configuração
 - `pabx-ura-exemplo-clinica.html` — estudo de caso de URA telefônica completa (clínica fictícia): horário, protocolo, assistente de IA, menu DTMF, consulta a API externa, CRM, tarefa, ticket, notificação e transferência; com fluxograma, explicação bloco por bloco, guia de adaptação e FAQ
 - `automacoes/ura-clinica-sorriso.ivr` e `.txt` — o fluxo do estudo de caso para importar (registro em base64) e para ler em linguagem de fluxo
+- `entrega/estudo-caso-ura-clinica.html` — versão avulsa do estudo de caso (arquivo único, CSS embutido, funciona offline) para distribuir a parceiros
 - `automacoes-elementos.html` — catálogo dos 153 elementos do editor de Fluxo de Automação e URA (o que fazem, campos, ramos, exemplos)
 - `automacoes-variaveis.html` — variáveis e expressões do fluxo: sintaxe, operadores, filtros e as 468 variáveis por categoria
 - `automacoes-exemplos.html` — exemplos prontos de fluxos (passo a passo, compilados pelo validador do sistema e com arquivo `.ivr` para importar)

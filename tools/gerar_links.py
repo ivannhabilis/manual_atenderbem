@@ -32,6 +32,9 @@ destaques = [
  ("Modelo .docx de exemplo (aviso com variáveis do atendimento)", "entrega/exemplos/modelo-aviso-atendimento.docx", True),
  ("Kit de extensão de exemplo (manifesto instalável)", "ext/kit-extensao-exemplo/manifest.json", False),
  ("Extensão de exemplo — Assistente de Vendas ERP (manifesto instalável)", "ext/exemplo-vendas/manifest.json", False),
+ ("Estudo de caso — URA telefônica completa (avulso, arquivo único)", "entrega/estudo-caso-ura-clinica.html", False),
+ ("Fluxo de exemplo da URA — importar na tela de fluxo (.ivr)", "automacoes/ura-clinica-sorriso.ivr", True),
+ ("Fluxo de exemplo da URA — linguagem de fluxo (.txt)", "automacoes/ura-clinica-sorriso.txt", True),
  ("Índice dos 57 fluxos de automação para importar", "automacoes/INDICE.txt", True),
 ]
 cats = [(t, [(lbl, href, False) for href, lbl in items]) for t, items in GROUPS]

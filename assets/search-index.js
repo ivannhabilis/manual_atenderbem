@@ -8255,6 +8255,10 @@ window.MANUAL_INDEX = [
     "a": "arvore"
    },
    {
+    "h": "Mapa de recursos do exemplo",
+    "a": "mapa-recursos"
+   },
+   {
     "h": "O que precisa existir antes",
     "a": "preparar"
    },
@@ -8301,6 +8305,10 @@ window.MANUAL_INDEX = [
    {
     "h": "Como testar de ponta a ponta",
     "a": "teste"
+   },
+   {
+    "h": "Checklist de implantação",
+    "a": "implantar"
    },
    {
     "h": "Como adaptar para outro negócio",
@@ -8357,6 +8365,14 @@ window.MANUAL_INDEX = [
    {
     "h": "Por que a URA não transfere para o celular do dentista?",
     "a": "por-que-a-ura-nao-transfere-para-o-celular-do-dentista"
+   },
+   {
+    "h": "A chamada foi transferida mas não tocou em ninguém. O que olhar?",
+    "a": "a-chamada-foi-transferida-mas-nao-tocou-em-ninguem-o-que-olhar"
+   },
+   {
+    "h": "A oportunidade foi criada, mas ninguém a encontra no CRM. Por quê?",
+    "a": "a-oportunidade-foi-criada-mas-ninguem-a-encontra-no-crm-por-que"
    },
    {
     "h": "Como reproduzo esse fluxo na minha instância?",
