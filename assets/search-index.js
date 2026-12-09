@@ -8359,6 +8359,10 @@ window.MANUAL_INDEX = [
     "a": "por-que-a-ura-nao-transfere-para-o-celular-do-dentista"
    },
    {
+    "h": "Por que a URA transfere quando o DDD é de outro estado?",
+    "a": "por-que-a-ura-transfere-quando-o-ddd-e-de-outro-estado"
+   },
+   {
     "h": "Como reproduzo esse fluxo na minha instância?",
     "a": "como-reproduzo-esse-fluxo-na-minha-instancia"
    },
