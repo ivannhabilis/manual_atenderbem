@@ -41,7 +41,7 @@ f_wait: callWaitClientReply timeout=8
   -> f_cond
 
 f_cond: varCondition value="{{call_digits}}" {
-  case f_ret conditionValue="1" conditionOperator="=" {
+  case f_ret conditionValue="1" conditionOperator="=" conditionArray=[] {
     f_js: jscode code="""
       const digitos = String(vars.call_digits || '').split('').filter(c => c >= '0' && c <= '9').join('');
       vars.opcao_fora = digitos ? digitos.charAt(digitos.length - 1) : '';
@@ -98,7 +98,7 @@ a_play_regiao: callPlayAudio fileId="{{tts_regiao}}"
   -> a_cond_uf
 
 a_cond_uf: varCondition value="{{uf}}" {
-  case a_uf_fora conditionValue="SP" conditionOperator="!=" {
+  case a_uf_fora conditionValue="SP" conditionOperator="!=" conditionArray=[] {
     a_uf_tts: aiTts provider="openai" model="tts-1" voice="alloy" text="O nosso atendimento telefônico cobre o estado de São Paulo. Vou transferir você para a recepção." resultVariableName="tts_cobertura"
       -> a_uf_play
     a_uf_play: callPlayAudio fileId="{{tts_cobertura}}"
@@ -125,16 +125,16 @@ a_loop: loop mode="repeat" count="2" itemVar="tentativa" indexVar="indice" {
     """
       -> a_cond
     a_cond: varCondition value="{{opcao}}" {
-      case a1 conditionValue="1" conditionOperator="=" {
+      case a1 conditionValue="1" conditionOperator="=" conditionArray=[] {
         a1_opp: addOpportunity pipelineId=61 stageId=131 resultVariableName="opp_agenda" opportunity.title.enabled=1 opportunity.title.content="Agendamento por telefone — {{call_protocol}}" opportunity.mainphone.enabled=1 opportunity.mainphone.content="{{call_src}}" opportunity.description.enabled=1 opportunity.description.content="Cliente pediu agendamento pela URA telefônica. Protocolo {{call_protocol}}." opportunity.associateToCurrentContact.enabled=1 opportunity.associateToCurrentContact.content=true
           -> a1_ia
-        a1_ia: aiAssistant assistantId="7" {
+        a1_ia: aiAssistant assistantId="28" {
           transfer -> a1_transf
         }
         a1_fim: callTerminate reason="IA encerrou o atendimento"
         a1_transf: callTransfer destinationNumber="5500"
       }
-      case a2 conditionValue="2" conditionOperator="=" {
+      case a2 conditionValue="2" conditionOperator="=" conditionArray=[] {
         a2_opp: addOpportunity pipelineId=61 stageId=132 resultVariableName="opp_ret" opportunity.title.enabled=1 opportunity.title.content="Remarcação ou cancelamento — {{call_protocol}}" opportunity.mainphone.enabled=1 opportunity.mainphone.content="{{call_src}}" opportunity.associateToCurrentContact.enabled=1 opportunity.associateToCurrentContact.content=true
           -> a2_alert
         a2_alert: sendAlert usersIds=["500"] text="Retenção: cliente pediu remarcação ou cancelamento pela URA. Protocolo {{call_protocol}}. Origem {{call_src}}."
@@ -149,21 +149,21 @@ a_loop: loop mode="repeat" count="2" itemVar="tentativa" indexVar="indice" {
           -> a2_fim
         a2_fim: callTerminate reason="Remarcação registrada"
       }
-      case a3 conditionValue="3" conditionOperator="=" {
+      case a3 conditionValue="3" conditionOperator="=" conditionArray=[] {
         a3_tts: aiTts provider="openai" model="tts-1" voice="alloy" text="Trabalhamos com os principais convênios odontológicos e também com atendimento particular. Os valores e as formas de pagamento são informados pela nossa equipe. Vou transferir você." resultVariableName="tts_convenio"
           -> a3_play
         a3_play: callPlayAudio fileId="{{tts_convenio}}"
           -> a3_transf
         a3_transf: callTransfer destinationNumber="5599"
       }
-      case a4 conditionValue="4" conditionOperator="=" {
+      case a4 conditionValue="4" conditionOperator="=" conditionArray=[] {
         a4_tts: aiTts provider="openai" model="tts-1" voice="alloy" text="Entendi que é uma urgência. Vou transferir você para o nosso plantão. Aguarde um instante." resultVariableName="tts_urgencia"
           -> a4_play
         a4_play: callPlayAudio fileId="{{tts_urgencia}}"
           -> a4_transf
         a4_transf: callTransfer destinationNumber="5501"
       }
-      case a5 conditionValue="5" conditionOperator="=" {
+      case a5 conditionValue="5" conditionOperator="=" conditionArray=[] {
         a5_tts: aiTts provider="openai" model="tts-1" voice="alloy" text="Vou transferir você para a nossa recepção." resultVariableName="tts_recepcao"
           -> a5_play
         a5_play: callPlayAudio fileId="{{tts_recepcao}}"

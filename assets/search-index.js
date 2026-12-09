@@ -8263,6 +8263,10 @@ window.MANUAL_INDEX = [
     "a": "preparar"
    },
    {
+    "h": "O assistente de voz do exemplo",
+    "a": "assistente"
+   },
+   {
     "h": "A trilha, bloco por bloco",
     "a": "trilha"
    },

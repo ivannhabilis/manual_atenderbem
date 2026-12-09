@@ -154,6 +154,7 @@
       <li><a href="#desenho">O desenho da URA</a></li>
       <li class="toc-h3"><a href="#arvore">A árvore de teclas</a></li>
       <li><a href="#preparar">O que precisa existir antes</a></li>
+      <li class="toc-h3"><a href="#assistente">O assistente de voz do exemplo</a></li>
       <li><a href="#trilha">A trilha, bloco por bloco</a></li>
       <li class="toc-h3"><a href="#entrada">1. Entrada: protocolo e horário</a></li>
       <li class="toc-h3"><a href="#fora">2. Fora do horário: aviso, retorno e encerramento</a></li>
@@ -343,7 +344,7 @@
       <tr><td>Fila de telefonia</td><td>5500 — recepção</td><td>Destino dos ramos 1 e 5, e da queda por falta de opção.</td></tr>
       <tr><td>Ramal</td><td>5501 — consultório de plantão</td><td>Destino do ramo de urgência.</td></tr>
       <tr><td>Grupo de toque</td><td>5599 — equipe</td><td>Destino do ramo de convênios.</td></tr>
-      <tr><td>Assistente de IA</td><td>assistente de voz (modelo realtime)</td><td>Conduzir a conversa do ramo de agendamento até a transferência.</td></tr>
+      <tr><td>Assistente de IA</td><td>Sofia &mdash; voz em tempo real, com abertura falada e teto de 5 min por chamada</td><td>Conduzir a conversa do ramo de agendamento até a transferência.</td></tr>
       <tr><td>Funil do CRM</td><td>funil de demonstração com as etapas <em>Agendamento</em> e <em>Retenção</em></td><td>Registrar a intenção do cliente antes de transferir ou encerrar.</td></tr>
       <tr><td>Motivo de ticket</td><td><em>URA — Retorno de ligação</em></td><td>Abrir o ticket do fora do horário na fila certa.</td></tr>
       <tr><td>Usuário responsável</td><td>o atendente que recebe tarefa e notificação</td><td>Responsável pela tarefa de retorno e destinatário do alerta.</td></tr>
@@ -352,6 +353,21 @@
   </table></div>
   <div class="callout warn">
     <strong>Horário: confira antes de culpar o fluxo.</strong> Se a URA cair sempre no aviso de fora do horário, o teste está sendo feito fora da janela configurada — não é defeito. Use <code>businesshours_check</code> informando a data e a hora para simular o gate sem esperar o relógio.
+  </div>
+
+  <h3 id="assistente">O assistente de voz do exemplo</h3>
+  <p>O assistente da clínica roda em <strong>modo voz</strong> (modelo realtime), com quatro decisões que fazem diferença no telefone:</p>
+  <div class="table-wrap"><table class="doc">
+    <thead><tr><th>Ajuste</th><th>Valor no exemplo</th><th>Por quê</th></tr></thead>
+    <tbody>
+      <tr><td>Prompt</td><td>proativo, frases curtas, uma pergunta por vez</td><td>Voz não tolera texto longo; o cliente precisa saber o próximo passo a cada frase.</td></tr>
+      <tr><td>Abertura falada</td><td>ligada, com saudação fixa</td><td>O cliente ouve voz humana imediatamente, sem silêncio depois da transferência.</td></tr>
+      <tr><td>Duração máxima</td><td>300 segundos</td><td>Modelo realtime é cobrado por tempo de sessão; o teto transfere a ligação em vez de estourar o custo.</td></tr>
+      <tr><td>Marcador de saída</td><td><code>transferencia_solicitada</code></td><td>É o que aciona a porta <code>transfer</code> do elemento e leva a chamada para a fila.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout warn">
+    <strong>O prompt não pode prometer o que o telefone não faz.</strong> Não informe preço, agenda nem percentual de convênio: o assistente não tem esses dados e, se improvisar, o cliente chega à recepção com a informação errada. No exemplo ele coleta, confirma e transfere.
   </div>
 
   <h2 id="trilha">A trilha, bloco por bloco</h2>
