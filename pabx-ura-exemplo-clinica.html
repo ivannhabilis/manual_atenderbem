@@ -331,12 +331,16 @@
       <tr><td>Ramal</td><td>5501 — consultório de plantão</td><td>Destino do ramo de urgência.</td></tr>
       <tr><td>Grupo de toque</td><td>5599 — equipe</td><td>Destino do ramo de convênios.</td></tr>
       <tr><td>Assistente de IA</td><td>Sofia &mdash; voz em tempo real, com abertura falada e teto de 5 min por chamada</td><td>Conduzir a conversa do ramo de agendamento até a transferência.</td></tr>
-      <tr><td>Funil do CRM</td><td>funil de demonstração com as etapas <em>Agendamento</em> e <em>Retenção</em></td><td>Registrar a intenção do cliente antes de transferir ou encerrar.</td></tr>
+      <tr><td>Funil do CRM</td><td>funil de demonstração com as etapas <em>Agendamento</em> e <em>Retenção</em>, e com os grupos de acesso definidos</td><td>Registrar a intenção do cliente antes de transferir ou encerrar.</td></tr>
       <tr><td>Motivo de ticket</td><td><em>URA — Retorno de ligação</em></td><td>Abrir o ticket do fora do horário na fila certa.</td></tr>
       <tr><td>Usuário responsável</td><td>o atendente que recebe tarefa e notificação</td><td>Responsável pela tarefa de retorno e destinatário do alerta.</td></tr>
       <tr><td>Chave de IA</td><td>OpenAI, em Configurações &rsaquo; Geral &rsaquo; aba IA</td><td>Gerar as vozes (<code>aiTts</code>) e alimentar o assistente.</td></tr>
     </tbody>
   </table></div>
+  <div class="callout warn">
+    <strong>Funil criado por API nasce sem acesso.</strong> Funil sem grupo vinculado não aparece para ninguém no CRM — nem para o administrador que o criou. Defina os grupos de acesso na aba de permissões do funil antes de testar; é a causa mais comum de &ldquo;a oportunidade não foi criada&rdquo; quando, na verdade, ela existe e está invisível.
+  </div>
+
   <div class="callout warn">
     <strong>Horário: confira antes de culpar o fluxo.</strong> Se a URA cair sempre no aviso de fora do horário, o teste está sendo feito fora da janela configurada — não é defeito. Use <code>businesshours_check</code> informando a data e a hora para simular o gate sem esperar o relógio.
   </div>
