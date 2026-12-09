@@ -61,21 +61,7 @@ a_tts_regiao: aiTts provider="openai" model="tts-1" voice="alloy" text="Identifi
   -> a_play_regiao
 
 a_play_regiao: callPlayAudio fileId="{{tts_regiao}}"
-  -> a_cond_uf
-
-a_cond_uf: varCondition value="{{uf}}" {
-  case a_uf_fora conditionValue="SP" conditionOperator="!=" conditionArray=[] {
-    a_uf_tts: aiTts provider="openai" model="tts-1" voice="alloy" text="O nosso atendimento telefônico cobre o estado de São Paulo. Vou transferir você para a recepção." resultVariableName="tts_cobertura"
-      -> a_uf_play
-    a_uf_play: callPlayAudio fileId="{{tts_cobertura}}"
-      -> a_uf_transf
-    a_uf_transf: callTransfer destinationNumber="5500"
-  }
-  else {
-    a_uf_ok: newVar variableName="cobertura" value="dentro"
-      -> a_loop
-  }
-}
+  -> a_loop
 
 a_loop: loop mode="repeat" count="2" itemVar="tentativa" indexVar="indice" {
   body {

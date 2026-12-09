@@ -178,7 +178,6 @@
       <li class="toc-h3"><a href="#a-tarefa-de-retorno-precisa-de-oportunidade">A tarefa de retorno precisa de oportunidade?</a></li>
       <li class="toc-h3"><a href="#o-ticket-do-fora-do-horario-vai-para-qual-fila">O ticket do fora do horário vai para qual fila?</a></li>
       <li class="toc-h3"><a href="#por-que-a-ura-nao-transfere-para-o-celular-do-dentista">Por que a URA não transfere para o celular do dentista?</a></li>
-      <li class="toc-h3"><a href="#por-que-a-ura-transfere-quando-o-ddd-e-de-outro-estado">Por que a URA transfere quando o DDD é de outro estado?</a></li>
       <li class="toc-h3"><a href="#como-reproduzo-esse-fluxo-na-minha-instancia">Como reproduzo esse fluxo na minha instância?</a></li>
       <li class="toc-h3"><a href="#como-faco-o-oposto-uma-ura-so-para-fora-do-horario">Como faço o oposto: uma URA só para fora do horário?</a></li>
     </ol>
@@ -199,7 +198,7 @@
   <figure class="figure">
     <svg viewBox="0 0 960 780" role="img" aria-labelledby="uraTitle uraDesc" style="width:100%;height:auto;display:block;padding:10px;">
       <title id="uraTitle">Fluxograma da URA telefônica da clínica</title>
-      <desc id="uraDesc">A ligação chega pelo tronco e é entregue ao fluxo. O horário de funcionamento separa o atendimento: fora do horário, o cliente ouve o aviso, pode digitar 1 para abrir um ticket de retorno ou 2 para encerrar. Dentro do horário, o fluxo gera o protocolo, toca as boas-vindas, consulta uma API externa pelo DDD para saber a unidade federativa e, se ela estiver fora da área de cobertura, transfere direto para a recepção; dentro da cobertura, apresenta o menu, e cada dígito leva a um destino diferente: agendamento com CRM e assistente de IA, remarcação com CRM, tarefa e notificação, convênios para o grupo de toque, urgência para o ramal do plantão e recepção para a fila.</desc>
+      <desc id="uraDesc">A ligação chega pelo tronco e é entregue ao fluxo. O horário de funcionamento separa o atendimento: fora do horário, o cliente ouve o aviso, pode digitar 1 para abrir um ticket de retorno ou 2 para encerrar. Dentro do horário, o fluxo gera o protocolo, toca as boas-vindas, consulta uma API externa pelo DDD e usa a resposta na saudação, e cada dígito leva a um destino diferente: agendamento com CRM e assistente de IA, remarcação com CRM, tarefa e notificação, convênios para o grupo de toque, urgência para o ramal do plantão e recepção para a fila.</desc>
       <defs>
         <marker id="seta" markerWidth="10" markerHeight="10" refX="8.5" refY="3" orient="auto" markerUnits="strokeWidth">
           <path d="M0,0 L8.5,3 L0,6 z" fill="#6b7280"/>
@@ -252,7 +251,7 @@
       <rect class="bx-plataforma" x="300" y="380" width="360" height="58" rx="8"/>
       <text class="t" x="480" y="400">CONSULTA EXTERNA (API)</text>
       <text class="s" x="480" y="417">jscode extrai o DDD → request na API</text>
-      <text class="s" x="480" y="432">→ UF fora de São Paulo transfere à recepção</text>
+      <text class="s" x="480" y="432">→ devolve UF e cidade para a saudação</text>
 
       <rect class="bx-plataforma" x="330" y="464" width="300" height="52" rx="8"/>
       <text class="t" x="480" y="485">MENU DTMF · laço de 2 voltas</text>
@@ -358,7 +357,7 @@
   </div>
 
   <h2 id="trilha">A trilha, bloco por bloco</h2>
-  <p>São 56 elementos. A leitura abaixo segue a ordem de execução; cada bloco traz o que o elemento faz, a configuração usada e a armadilha correspondente.</p>
+  <p>São 51 elementos. A leitura abaixo segue a ordem de execução; cada bloco traz o que o elemento faz, a configuração usada e a armadilha correspondente.</p>
 
   <h3 id="entrada">1. Entrada: protocolo e horário</h3>
   <ol class="steps">
@@ -381,12 +380,11 @@
   <p>Três elementos em sequência: <code>aiTts</code> com o texto de boas-vindas citando <code>{{call_protocol}}</code>, <code>callPlayAudio</code> e a primeira interação. O tempo do TTS depende do provedor; textos de até duas frases mantêm a ligação fluida.</p>
 
   <h3 id="api">4. Consulta externa: de onde vem a ligação</h3>
-  <p>Este é o bloco que ensina a integrar. São quatro elementos:</p>
+  <p>Este é o bloco que ensina a integrar. São três elementos:</p>
   <ol class="steps">
     <li><strong><code>jscode</code> — preparar o dado.</strong> Pega o número de origem (<code>{{call_src}}</code>), remove o que não é dígito, descarta o código do país quando presente e guarda os dois primeiros dígitos em <code>vars.ddd</code>. Sem regex, para não depender de escape dentro da linguagem de fluxo.</li>
     <li><strong><code>request</code> — chamar a API.</strong> <code>method="get"</code>, <code>dataType="json"</code>, <code>timeout=8000</code> e a URL com a variável no caminho. O elemento cria três variáveis com o prefixo escolhido: <code>req_ddd_httpStatus</code>, <code>req_ddd_rawBody</code> e <code>req_ddd_parsedBody</code>.</li>
     <li><strong><code>jscode</code> — ler o retorno com segurança.</strong> Confere se o corpo virou objeto e guarda a UF e a primeira cidade do retorno. Se a API falhar, os campos ficam vazios e a ligação continua — nada quebra.</li>
-    <li><strong><code>varCondition</code> — usar o dado para decidir.</strong> Se a UF vier preenchida e diferente de <code>SP</code> (a área de cobertura do exemplo), o cliente ouve o aviso e a chamada vai para a recepção. Se vier <code>SP</code>, ou se a consulta falhou, o fluxo segue para o menu. É o que separa consulta decorativa de integração de verdade: o retorno da API muda o caminho da ligação.</li>
   </ol>
   <pre class="code"><code>// URL usada no exemplo (pública, sem chave)
 https://brasilapi.com.br/api/ddd/v1/{{ddd}}
@@ -438,8 +436,7 @@ https://brasilapi.com.br/api/ddd/v1/{{ddd}}
       <tr><td><code>call_digits</code></td><td><code>callWaitClientReply</code></td><td>Dígitos recebidos no último aguardo.</td></tr>
       <tr><td><code>ddd</code></td><td><code>jscode</code></td><td>Dois primeiros dígitos do número, sem DDI.</td></tr>
       <tr><td><code>req_ddd_httpStatus</code><br><code>req_ddd_parsedBody</code></td><td><code>request</code></td><td>Status da consulta e corpo já convertido em objeto.</td></tr>
-      <tr><td><code>cidade</code>, <code>uf</code></td><td><code>jscode</code></td><td>Primeira cidade e UF devolvidas pela API; a UF decide a cobertura.</td></tr>
-      <tr><td><code>cobertura</code></td><td><code>newVar</code></td><td>&ldquo;dentro&rdquo; quando a UF está na área atendida — registro para o atendente.</td></tr>
+      <tr><td><code>cidade</code>, <code>uf</code>, <code>regiao</code></td><td><code>jscode</code></td><td>Texto da saudação com a região identificada (ou &ldquo;sua região&rdquo;).</td></tr>
       <tr><td><code>opcao</code></td><td><code>jscode</code></td><td>Último dígito digitado — o valor que o menu compara.</td></tr>
       <tr><td><code>tentativa</code>, <code>indice</code></td><td><code>loop</code></td><td>Volta atual e índice do laço do menu.</td></tr>
       <tr><td><code>opp_agenda</code>, <code>opp_ret</code></td><td><code>addOpportunity</code></td><td>Objeto da oportunidade criada; <code>opp_ret_id</code> alimenta a tarefa.</td></tr>
@@ -546,10 +543,6 @@ https://brasilapi.com.br/api/ddd/v1/{{ddd}}
     <p>Porque o PABX recusa transferir chamada de cliente externo para número externo, inclusive com zero na frente. O destino da transferência é sempre interno: ramal, fila, grupo de toque ou outra URA. Para falar com alguém fora, use ramal registrado em aparelho ou softphone.</p>
   </div>
 
-  <div class="faq">
-    <h3 id="por-que-a-ura-transfere-quando-o-ddd-e-de-outro-estado">Por que a URA transfere quando o DDD é de outro estado?</h3>
-    <p>Porque o exemplo trata cobertura como regra de negócio: a clínica só atende presencialmente em São Paulo. A consulta devolve a UF e o fluxo decide. Se o seu cliente atende todo o país, apague esse ramo; se atende por cidade, troque a comparação de UF pela lista de cidades devolvida pela API.</p>
-  </div>
 
   <div class="faq">
     <h3 id="como-reproduzo-esse-fluxo-na-minha-instancia">Como reproduzo esse fluxo na minha instância?</h3>
