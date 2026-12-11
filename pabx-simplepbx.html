@@ -721,6 +721,15 @@
     </tbody>
   </table></div>
 
+  <h4 id="saida-origens">Filtrar a rota por ramal de origem</h4>
+  <p>Por padrão, qualquer ramal que disque um número que caiba no padrão sai pela rota. Quando a operação precisa separar quem usa cada tronco &mdash; recepção num tronco, comercial em outro &mdash;, a rota aceita uma <strong>lista de origens</strong>: só os ramais dessa lista podem usá-la.</p>
+  <p>Cada origem é um <strong>ramal</strong> (só dígitos, ex.: <code>1001</code>) ou um <strong>padrão de ramais</strong> começando por <code>_</code> (ex.: <code>_20XX</code>, de 2000 a 2099). Cabem até 100 itens por rota. Lista vazia significa o de sempre: qualquer ramal.</p>
+  <p>Para <em>1001 e 1002 saírem pelo tronco A, e 2001 e 2002 pelo tronco B</em>, crie <strong>duas rotas com o mesmo padrão de discagem</strong>, uma com cada lista. Entre rotas do mesmo padrão o PABX segue a ordem da lista (menor prioridade primeiro) e usa a primeira cuja origem casa. Feche o grupo com uma rota <strong>sem</strong> filtro, no fim, para os demais ramais.</p>
+  <div class="callout warn">
+    <strong>Chamada sem ramal de origem só usa rota sem filtro.</strong> Discadora e campanhas, ligações abertas por automação ou assistente de voz e transferências feitas pelo sistema não têm ramal de origem &mdash; elas caem apenas nas rotas sem lista. Se todas as rotas do padrão tiverem filtro, esses caminhos ficam sem saída.
+  </div>
+  <p>Duas rotas sem filtro no mesmo padrão (e mesma tag) são recusadas &mdash; é a mensagem <em>Rota repetida</em>. Um item fora do formato devolve <em>Origem da rota recusada</em>. Em um PABX que ainda não confirmou o recurso, a tela avisa <em>Filtro de origem indisponível</em> e nada é alterado.</p>
+
   <h4 id="saida-exemplo">Exemplo: fixo e celular</h4>
   <ol class="steps">
     <li><strong>Saída Nacional</strong> (fixos). Descrição <em>Saída Nacional</em>. Padrão: sublinhado, duas casas de 1 a 9 (o DDD) e oito <code>X</code> &rarr; <code>_[1-9][1-9]XXXXXXXX</code>, dez dígitos. Se aparecer um aviso laranja, ele some quando o padrão fica completo.</li>
@@ -741,7 +750,8 @@
     <li><strong>Um tronco por rota, sem plano B.</strong> Se o tronco falhar, a ligação não desvia sozinha para outro.</li>
     <li><strong>Rota ativa não desliga nada.</strong> Para parar de usar, exclua.</li>
     <li><strong>Editar recria a rota.</strong> Se aparecer <em>Rota de saída perdida</em>, é só cadastrar de novo.</li>
-  </ul>
+      <li><strong>Filtro de origem não é permissão de discagem.</strong> Ele só escolhe por qual tronco o ramal sai; o que cada ramal pode discar continua vindo do padrão.</li>
+</ul>
 
 
 
