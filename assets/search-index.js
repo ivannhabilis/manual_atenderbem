@@ -8573,11 +8573,11 @@ window.MANUAL_INDEX = [
     "a": "var-general"
    },
    {
-    "h": "Contato 28",
+    "h": "Contato 29",
     "a": "var-contact"
    },
    {
-    "h": "Atendimento (chat) 57",
+    "h": "Atendimento (chat) 66",
     "a": "var-chat"
    },
    {
@@ -8597,7 +8597,7 @@ window.MANUAL_INDEX = [
     "a": "var-pbx"
    },
    {
-    "h": "Oportunidade (CRM) 64",
+    "h": "Oportunidade (CRM) 69",
     "a": "var-opportunity"
    },
    {

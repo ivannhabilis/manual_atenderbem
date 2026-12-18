@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Variáveis e Expressões do Fluxo — Manual Omnichannel</title>
-<meta name="description" content="Como escrever {{expressões}}: sintaxe, operadores, filtros e as 468 variáveis do sistema, por categoria.">
+<meta name="description" content="Como escrever {{expressões}}: sintaxe, operadores, filtros e as 455 variáveis do sistema, por categoria.">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -144,7 +144,7 @@
   <div class="breadcrumb"><a href="index.html">Início</a> &rsaquo; <a href="automacoes-elementos.html">Automações e URA</a> &rsaquo; Variáveis e Expressões do Fluxo</div>
 
   <h1>Variáveis e Expressões do Fluxo</h1>
-  <p class="subtitle">Como escrever {{expressões}}: sintaxe, operadores, filtros e as 468 variáveis do sistema, por categoria.</p>
+  <p class="subtitle">Como escrever {{expressões}}: sintaxe, operadores, filtros e as 455 variáveis do sistema, por categoria.</p>
 
   <!-- AUTO-TOC -->
   <nav class="toc" aria-label="Índice do capítulo">
@@ -158,13 +158,13 @@
       <li><a href="#6-armadilhas">6. Armadilhas</a></li>
       <li><a href="#7-catalogo-de-variaveis">7. Catálogo de variáveis por categoria</a></li>
       <li class="toc-h3"><a href="#var-general">Gerais (sempre disponíveis) 4</a></li>
-      <li class="toc-h3"><a href="#var-contact">Contato 28</a></li>
-      <li class="toc-h3"><a href="#var-chat">Atendimento (chat) 57</a></li>
+      <li class="toc-h3"><a href="#var-contact">Contato 29</a></li>
+      <li class="toc-h3"><a href="#var-chat">Atendimento (chat) 66</a></li>
       <li class="toc-h3"><a href="#var-message">Mensagem 25</a></li>
       <li class="toc-h3"><a href="#var-call">Chamada 29</a></li>
       <li class="toc-h3"><a href="#var-call_end">Fim de chamada 16</a></li>
       <li class="toc-h3"><a href="#var-pbx">PABX (telefonia) 18</a></li>
-      <li class="toc-h3"><a href="#var-opportunity">Oportunidade (CRM) 64</a></li>
+      <li class="toc-h3"><a href="#var-opportunity">Oportunidade (CRM) 69</a></li>
       <li class="toc-h3"><a href="#var-product">Produto 24</a></li>
       <li class="toc-h3"><a href="#var-task">Tarefa 18</a></li>
       <li class="toc-h3"><a href="#var-ticket">Ticket 36</a></li>
@@ -256,7 +256,7 @@
 <tr><td><code>general_now_date</code></td><td><code>date</code></td><td>Data e hora atual</td></tr>
 <tr><td><code>general_now_timestamp</code></td><td><code>number</code></td><td>Timestamp atual</td></tr>
 </tbody></table></div>
-<h3 id="var-contact">Contato <span class="badge">28</span></h3>
+<h3 id="var-contact">Contato <span class="badge">29</span></h3>
 <div class="table-wrap"><table class="doc"><thead><tr><th>Variável</th><th>Tipo</th><th>Descrição</th></tr></thead><tbody>
 <tr><td><code>contact_id</code></td><td><code>number</code></td><td>ID do contato</td></tr>
 <tr><td><code>contact_name</code></td><td><code>string</code></td><td>Nome</td></tr>
@@ -286,8 +286,9 @@
 <tr><td><code>contact_preferred_agent</code></td><td><code>number</code></td><td>ID agente preferencial</td></tr>
 <tr><td><code>contact_tags</code></td><td><code>string</code></td><td>Tags separadas por vírgula</td></tr>
 <tr><td><code>contact_extradata</code></td><td><code>object</code></td><td>Dados extras</td></tr>
+<tr><td><code>contact_company_id</code></td><td><code>number</code></td><td>ID da empresa principal do contato (0 = sem empresa)</td></tr>
 </tbody></table></div>
-<h3 id="var-chat">Atendimento (chat) <span class="badge">57</span></h3>
+<h3 id="var-chat">Atendimento (chat) <span class="badge">66</span></h3>
 <div class="table-wrap"><table class="doc"><thead><tr><th>Variável</th><th>Tipo</th><th>Descrição</th></tr></thead><tbody>
 <tr><td><code>chat_id</code></td><td><code>number</code></td><td>ID do atendimento</td></tr>
 <tr><td><code>chat_remote_id</code></td><td><code>string</code></td><td>ID no serviço de mensageria</td></tr>
@@ -346,6 +347,15 @@
 <tr><td><code>chat_cart_converted_count</code></td><td><code>number</code></td><td>Pedidos já fechados neste atendimento a partir do carrinho, 0 enquanto nenhum foi fechado</td></tr>
 <tr><td><code>chat_end_reason</code></td><td><code>string</code></td><td>Motivo fechamento</td></tr>
 <tr><td><code>chat_end_reason_obs</code></td><td><code>string</code></td><td>Observações fechamento</td></tr>
+<tr><td><code>chat_company_id</code></td><td><code>number</code></td><td>ID da empresa do atendimento (0 = sem empresa). Padrão = empresa principal do contato; pode ter sido escolhida pelo atendente ou pela abertura do atendimento</td></tr>
+<tr><td><code>chat_ivr_id</code></td><td><code>number</code></td><td>ID da URA em que o atendimento está agora (0 se não estiver em URA)</td></tr>
+<tr><td><code>chat_on_ivr</code></td><td><code>number</code></td><td>Está numa URA agora (0/1). Inclui o atendimento com assistente de IA; automação rodando sobre o atendimento não conta</td></tr>
+<tr><td><code>chat_on_assistant</code></td><td><code>number</code></td><td>Está sendo atendido por um assistente de IA agora (0/1); o ID está em chat_assistant_id. Com 1, chat_on_ivr também é 1 (o assistente roda dentro de uma URA)</td></tr>
+<tr><td><code>chat_pricetable_id</code></td><td><code>number</code></td><td>ID da tabela de preço do atendimento (0 = preços gerais). Somente leitura; muda com o elemento setPriceTable, pelo atendente ou pela integração</td></tr>
+<tr><td><code>chat_pricetable_code</code></td><td><code>string</code></td><td>Código da tabela de preço do atendimento (vazio = preços gerais)</td></tr>
+<tr><td><code>chat_pricetable_name</code></td><td><code>string</code></td><td>Nome da tabela de preço do atendimento (vazio = preços gerais)</td></tr>
+<tr><td><code>chat_pricetable_internalid</code></td><td><code>string</code></td><td>ID interno (ERP) da tabela de preço do atendimento (vazio quando não houver)</td></tr>
+<tr><td><code>chat_pricetable_currency</code></td><td><code>string</code></td><td>Moeda própria da tabela de preço do atendimento (ISO 4217; vazio = moeda do produto)</td></tr>
 </tbody></table></div>
 <h3 id="var-message">Mensagem <span class="badge">25</span></h3>
 <div class="table-wrap"><table class="doc"><thead><tr><th>Variável</th><th>Tipo</th><th>Descrição</th></tr></thead><tbody>
@@ -447,7 +457,7 @@
 <tr><td><code>pbx_extra_monthly_charge</code></td><td><code>number</code></td><td>Cobrança mensal extra</td></tr>
 <tr><td><code>pbx_monthly_cost</code></td><td><code>number</code></td><td>Custo mensal</td></tr>
 </tbody></table></div>
-<h3 id="var-opportunity">Oportunidade (CRM) <span class="badge">64</span></h3>
+<h3 id="var-opportunity">Oportunidade (CRM) <span class="badge">69</span></h3>
 <div class="table-wrap"><table class="doc"><thead><tr><th>Variável</th><th>Tipo</th><th>Descrição</th></tr></thead><tbody>
 <tr><td><code>opportunity_id</code></td><td><code>number</code></td><td>ID da oportunidade</td></tr>
 <tr><td><code>opportunity_title</code></td><td><code>string</code></td><td>Título</td></tr>
@@ -513,6 +523,11 @@
 <tr><td><code>opportunity_campaign_name</code></td><td><code>string</code></td><td>Nome da campanha de disparo que originou a oportunidade (vazio quando não houver)</td></tr>
 <tr><td><code>opportunity_freight</code></td><td><code>number</code></td><td>Valor do frete do carrinho</td></tr>
 <tr><td><code>opportunity_cart_locked</code></td><td><code>number</code></td><td>Carrinho bloqueado para edição pelos usuários (0/1). Definida pelos elementos lockOpportunityCart / unlockOpportunityCart. Quando 1, a lista de produtos e o frete ficam somente leitura na interface, mas os elementos de produto da URA/automação seguem alterando o carrinho normalmente. Bloquear também CONGELA os preços dos itens (desbloquear descongela) e, em fila de WebChat V2 com Carrinho sincronizado, IMPEDE o fechamento do pedido pelo cliente</td></tr>
+<tr><td><code>opportunity_pricetable_id</code></td><td><code>number</code></td><td>ID da tabela de preço da oportunidade (0 = preços gerais). Somente leitura; muda com o elemento setPriceTable ou pela tela</td></tr>
+<tr><td><code>opportunity_pricetable_code</code></td><td><code>string</code></td><td>Código da tabela de preço da oportunidade (vazio = preços gerais)</td></tr>
+<tr><td><code>opportunity_pricetable_name</code></td><td><code>string</code></td><td>Nome da tabela de preço da oportunidade (vazio = preços gerais)</td></tr>
+<tr><td><code>opportunity_pricetable_internalid</code></td><td><code>string</code></td><td>ID interno (ERP) da tabela de preço da oportunidade (vazio quando não houver)</td></tr>
+<tr><td><code>opportunity_pricetable_currency</code></td><td><code>string</code></td><td>Moeda própria da tabela de preço da oportunidade (ISO 4217; vazio = moeda do produto)</td></tr>
 </tbody></table></div>
 <h3 id="var-product">Produto <span class="badge">24</span></h3>
 <div class="table-wrap"><table class="doc"><thead><tr><th>Variável</th><th>Tipo</th><th>Descrição</th></tr></thead><tbody>
