@@ -102,6 +102,22 @@ python3 tools/build_nav.py
 
 Pasta `assets/`: folha de estilo (`style.css`) e imagens (capturas reais da plataforma).
 
+## Material em texto para assistentes de IA (ChatGPT / Codex)
+
+- `AGENTS.md` — guia do repositório para agentes de IA (o Codex lê automaticamente): mapa de assuntos, como responder pergunta do produto, regras editoriais e rotina de publicação.
+- `llms.txt` — índice no formato llms.txt (temas, capítulos, links e resumos).
+- `llms-full.txt` — os 79 capítulos em Markdown, num arquivo único.
+- `llm/NN-<tema>.md` — o mesmo conteúdo dividido pelos temas do menu, para anexar em Projetos/GPTs do ChatGPT.
+- `llm/INSTRUCOES-CHATGPT.md` — o que anexar e o texto de instruções pronto para colar no ChatGPT.
+
+Os três últimos são gerados por `tools/build_llms.py`. Depois de qualquer edição, a sequência é:
+
+```bash
+python3 tools/gerar_links.py
+python3 tools/build_nav.py
+python3 tools/build_llms.py
+```
+
 ## Idioma
 
 O conteúdo do manual está em **pt-BR**. A plataforma AtenderBem não possui
@@ -122,10 +138,11 @@ python3 -m http.server 8000
 
 ## Observações
 
-- Todo o conteúdo foi elaborado a partir da interface real da plataforma.
-  Nenhuma funcionalidade foi inventada.
 - As capturas de tela foram tiradas em um ambiente com dados de exemplo;
   seus números reais serão diferentes.
+- Novos capítulos seguem a convenção de `AGENTS.md` (título, subtítulo,
+  chamadas `.callout`, tabelas `table.doc` e figuras com legenda) e entram no
+  menu pela lista `GROUPS` de `tools/build_nav.py`.
 
 ## Publicação no GitHub Pages (opcional)
 

@@ -1,0 +1,136 @@
+# Manual Omnichannel — AtenderBem / Habilis
+
+> Documentação da plataforma de atendimento omnichannel **AtenderBem** (Habilis): filas e atendimento, WhatsApp e canais, IA e assistentes, automações e URA, CRM, catálogo e carrinho, tickets, telefonia (PABX/SimplePBX), relatórios, extensões e webapps. Texto em português do Brasil, escrito a partir da interface do produto. Cada capítulo corresponde a uma página do site [Manual Omnichannel](https://ivannhabilis.github.io/manual_atenderbem/) e a um arquivo de texto do repositório.
+
+## Como usar este índice
+
+O manual inteiro cabe em `llms-full.txt`. Quem preferir carregar por assunto usa os arquivos de `llm/`, um por tema do menu do site. As páginas HTML listadas em cada seção são as originais, com as capturas de tela.
+
+- Manual completo em um arquivo: https://ivannhabilis.github.io/manual_atenderbem/llms-full.txt
+- Guia do repositório para agentes de IA: https://ivannhabilis.github.io/manual_atenderbem/AGENTS.md
+- Catálogo de rotas do sistema: https://ivannhabilis.github.io/manual_atenderbem/PATHS.md
+- Fluxos de automação prontos para importar: https://ivannhabilis.github.io/manual_atenderbem/automacoes/INDICE.txt
+
+## Operação
+
+Arquivo em texto: https://ivannhabilis.github.io/manual_atenderbem/llm/01-operacao.md
+
+- [Dashboard e Indicadores (KPI)](https://ivannhabilis.github.io/manual_atenderbem/dashboard.html): O painel principal de atendimento. É a primeira tela após o login e também é acessado pelo endereço `/base/reports/kpidashboard`.
+- [Agent Dashboard (Painel de Agentes)](https://ivannhabilis.github.io/manual_atenderbem/agentes.html): Acompanhe, em tempo real, o status e os indicadores de cada atendente da sua equipe.
+- [Monitoramento de Produtividade](https://ivannhabilis.github.io/manual_atenderbem/produtividade.html): Configure os critérios de atividade, acompanhe equipe e agentes e relacione os sinais do Desktop ao tempo apontado em Tarefas.
+- [Tarefas (My tasks)](https://ivannhabilis.github.io/manual_atenderbem/tarefas.html): Crie e acompanhe suas tarefas pendentes e concluídas sem sair do painel de trabalho.
+- [Chat Interno](https://ivannhabilis.github.io/manual_atenderbem/chat-interno.html): Converse com a equipe sem expor o cliente. Troque mensagens, anexos e use atalhos de produtividade.
+- [Contatos e Empresas](https://ivannhabilis.github.io/manual_atenderbem/contatos.html): Consulte a base de clientes, alterne entre contatos e empresas e controle quem acessa cada contato.
+
+## Vendas & CRM
+
+Arquivo em texto: https://ivannhabilis.github.io/manual_atenderbem/llm/02-vendas-crm.md
+
+- [CRM e Funil de Vendas](https://ivannhabilis.github.io/manual_atenderbem/crm.html): Gerencie oportunidades de negócio, visualize o funil de vendas e acompanhe os valores envolvidos.
+- [Carrinho Sincronizado com CRM](https://ivannhabilis.github.io/manual_atenderbem/carrinho-sincronizado.html): O carrinho de produtos do cliente deixa de viver no navegador (ou só na ligação) e passa a ser a aba de produtos de uma oportunidade de CRM, sincronizada ao vivo nos dois sentidos.
+- [Tabelas de Preço](https://ivannhabilis.github.io/manual_atenderbem/tabelas-de-preco.html): Um mesmo produto pode ter preço, promoção, disponibilidade, estoque e texto de oferta diferentes por canal de venda — e a tabela certa acompanha o atendimento e a oportunidade até o pedido.
+- [Catálogo de Produtos](https://ivannhabilis.github.io/manual_atenderbem/base/config/cataloglist/index.html): Alimente o catálogo do sistema e do WhatsApp (Meta), conecte ao número e transforme o atendimento em uma máquina de vendas.
+- [Campos Adicionais de Produto](https://ivannhabilis.github.io/manual_atenderbem/catalogo-campos-adicionais.html): O cadastro de produto traz os campos de fábrica. Quando a operação precisa de mais — voltagem, garantia, composição, aplicação, apelido usado pelo cliente — o dado passa a existir aqui, e daqui chega ao formulário do painel, à…
+- [Documentos a partir de um Modelo](https://ivannhabilis.github.io/manual_atenderbem/documentos-a-partir-de-modelo.html): Crie um modelo do Word (.docx) com variáveis do atendimento e gere documentos em DOCX ou PDF — pelo CRM, por uma tarefa ou dentro de uma automação, inclusive disparando um aviso ao cliente.
+
+## Canais & WhatsApp
+
+Arquivo em texto: https://ivannhabilis.github.io/manual_atenderbem/llm/03-canais-whatsapp.md
+
+- [Canais WhatsApp e Meta](https://ivannhabilis.github.io/manual_atenderbem/canais-whatsapp-meta.html): Escolha a modalidade correta, prepare o portfólio empresarial, conecte a Cloud API e diagnostique templates, Flows, grupos e pendências da Meta sem expor credenciais.
+- [Uso e Custos da Conta WhatsApp (Meta)](https://ivannhabilis.github.io/manual_atenderbem/canais-whatsapp-uso-custos.html): O relatório por fila que mostra quanto a conta do WhatsApp Business consumiu, do que esse consumo era feito e por onde ele entrou. Serve para fechar o mês com número na mão, para achar a fila que está gastando demais e para…
+- [Campanhas de Disparo Ativo (WhatsApp Cloud API)](https://ivannhabilis.github.io/manual_atenderbem/campanhas.html): Como montar um disparo em massa por template aprovado, decidir quem recebe, em que ritmo e com qual liberação, e acompanhar o que aconteceu com cada mensagem até virar — ou não — oportunidade no CRM. O módulo ainda aparece…
+- [WebChat V2: identidade do visitante](https://ivannhabilis.github.io/manual_atenderbem/webchat-identidade.html): O identificador do visitante é público por natureza. Esta é a camada que impede alguém de usar o identificador de outra pessoa para abrir o atendimento e o histórico dela.
+
+## IA & Automação
+
+Arquivo em texto: https://ivannhabilis.github.io/manual_atenderbem/llm/04-ia-automacao.md
+
+- [Inteligência Artificial: IA Básica e IA Avançada](https://ivannhabilis.github.io/manual_atenderbem/ia.html): Configuração, operação, assistentes, conhecimento, funções, URAs, voz, consumo, segurança e diagnóstico no AtenderBem.
+- [Controle remoto da tela do cliente pelo assistente de IA](https://ivannhabilis.github.io/manual_atenderbem/ia-controle-remoto.html): O assistente pede licença ao cliente no meio da conversa e, aceito o pedido, vê a tela dele — e no modo completo clica, digita e rola por ele. É o recurso que transforma “não estou conseguindo” em uma orientação feita dentro da…
+- [Desempenho, versões e custos do assistente de IA](https://ivannhabilis.github.io/manual_atenderbem/ia-assistentes-desempenho-custos.html): Cada assistente tem um painel próprio com o que aconteceu nos atendimentos, um histórico do que mudou a cada salvamento e um relatório de custo por atendimento, por contexto e por modelo. Os três respondem perguntas diferentes —…
+- [Integrações e Automações Externas](https://ivannhabilis.github.io/manual_atenderbem/integracoes.html): Referência operacional para conectar canais, ERPs, formulários, planilhas e bases analíticas sem perder segurança, rastreabilidade e consistência dos dados.
+- [Automações e URA — Catálogo de Elementos](https://ivannhabilis.github.io/manual_atenderbem/automacoes-elementos.html): Os 153 elementos do editor de Fluxo de Automação e URA, com campos, ramos, variáveis e exemplos verificados.
+- [Variáveis e Expressões do Fluxo](https://ivannhabilis.github.io/manual_atenderbem/automacoes-variaveis.html): Como escrever {{expressões}}: sintaxe, operadores, filtros e as 455 variáveis do sistema, por categoria.
+- [Automações: Exemplos Prontos](https://ivannhabilis.github.io/manual_atenderbem/automacoes-exemplos.html): 57 fluxos completos, passo a passo, compilados pelo validador do sistema e com arquivo.ivr para importar.
+- [Mensagens e conteúdo](https://ivannhabilis.github.io/manual_atenderbem/automacoes-mensagens.html): O que o cliente vê: textos, perguntas, botões e listas. (15 elementos)
+- [Fluxo, lógica e gatilhos](https://ivannhabilis.github.io/manual_atenderbem/automacoes-fluxo-logica.html): Decidir, repetir, esperar, encerrar e disparar. (18 elementos)
+- [Atendimento, fila e bloqueios](https://ivannhabilis.github.io/manual_atenderbem/automacoes-atendimento.html): Abrir, localizar, distribuir, travar e liberar o atendimento. (17 elementos)
+- [Contatos e dados persistentes](https://ivannhabilis.github.io/manual_atenderbem/automacoes-contatos-dados.html): Cadastro do cliente e memória que sobrevive ao atendimento. (6 elementos)
+- [CRM, oportunidade e carrinho](https://ivannhabilis.github.io/manual_atenderbem/automacoes-crm-carrinho.html): Funil de vendas, produtos da oportunidade e carrinho sincronizado. (22 elementos)
+- [Catálogo, pedidos e estoque](https://ivannhabilis.github.io/manual_atenderbem/automacoes-catalogo-pedidos.html): Vitrine, pedido enviado ao cliente e baixa de estoque. (7 elementos)
+- [Tickets (mesa de ajuda)](https://ivannhabilis.github.io/manual_atenderbem/automacoes-tickets.html): Abrir, classificar, escalar e resolver tickets por fluxo. (14 elementos)
+- [IA e assistentes](https://ivannhabilis.github.io/manual_atenderbem/automacoes-ia-assistentes.html): Entregar o atendimento à IA, processar arquivos, gerar áudio e documentos. (13 elementos)
+- [Telefonia (URA telefônica)](https://ivannhabilis.github.io/manual_atenderbem/automacoes-telefonia.html): Elementos que só existem na telefonia: áudio, DTMF e desvio de chamada. (4 elementos)
+- [Pesquisas, formulários e WebChat](https://ivannhabilis.github.io/manual_atenderbem/automacoes-pesquisas-webchat.html): Formulários, pesquisas de satisfação e recursos do WebChat 2.0. (17 elementos)
+- [Integrações, webhooks e extensões](https://ivannhabilis.github.io/manual_atenderbem/automacoes-integracoes.html): Conversar com sistemas externos e com extensões instaladas. (5 elementos)
+- [Tarefas, instâncias e administração](https://ivannhabilis.github.io/manual_atenderbem/automacoes-admin.html): Tarefas internas e elementos exclusivos de revenda (parceiro). (12 elementos)
+
+## Suporte & Qualidade
+
+Arquivo em texto: https://ivannhabilis.github.io/manual_atenderbem/llm/05-suporte-qualidade.md
+
+- [Tickets (Mesa de Ajuda e Configurações)](https://ivannhabilis.github.io/manual_atenderbem/tickets.html): Guia operacional do quadro Kanban e manual técnico de parametrização de todos os 6 módulos administrativos de Tickets no AtenderBem.
+- [FAQ — Módulo de Tickets e Automações](https://ivannhabilis.github.io/manual_atenderbem/tickets-faq.html): As 32 dúvidas mais frequentes dos usuários sobre o módulo de Tickets, respondidas de forma objetiva.
+- [Pesquisas](https://ivannhabilis.github.io/manual_atenderbem/pesquisas.html): Criação, publicação, distribuição, coleta e análise de pesquisas de satisfação e formulários customizados.
+- [Suporte Visual Remoto](https://ivannhabilis.github.io/manual_atenderbem/suporte-visual-remoto.html): Apoio ao atendimento com inteligência visual e realidade aumentada: o cliente clica em um link e a câmera abre, sem instalar aplicativos. O agente enxerga o equipamento, desenha na tela do cliente e resolve à distância o que…
+- [Suporte Operacional](https://ivannhabilis.github.io/manual_atenderbem/suporte-operacional.html): Playbook prático para conduzir o atendimento do primeiro contato ao encerramento, com investigação objetiva, comunicação clara e equilíbrio emocional.
+
+## Telefonia (PABX)
+
+Arquivo em texto: https://ivannhabilis.github.io/manual_atenderbem/llm/06-telefonia-pabx.md
+
+- [Portal de Telefonia VoIP e PABX Fácil](https://ivannhabilis.github.io/manual_atenderbem/pabx.html): Guia mestre de arquitetura, operação e parametrização do servidor Asterisk / FreePBX integrado à plataforma AtenderBem.
+- [SimplePBX — Telefonia Simplificada](https://ivannhabilis.github.io/manual_atenderbem/pabx-simplepbx.html): A telefonia gerenciada dentro da própria plataforma: o desenho da chamada, a trilha de configuração em doze etapas, a referência de cada tela, o diagnóstico e a API — num capítulo só.
+- [URA telefônica: estudo de caso completo](https://ivannhabilis.github.io/manual_atenderbem/pabx-ura-exemplo-clinica.html): Uma URA que atende de verdade: confere o horário, gera protocolo, consulta uma API externa, oferece menu por teclado, chama o assistente de IA, cria oportunidade no CRM, tarefa, ticket e notificação — e só então transfere a…
+- [Guia Completo de Troncos SIP (Trunks)](https://ivannhabilis.github.io/manual_atenderbem/pabx-troncos.html): Aprenda a configurar Troncos SIP convencionais de operadoras VoIP e o Tronco PJSIP seguro (TLS/SRTP) para números oficiais da WhatsApp Cloud API (Meta).
+- [Rotas de Entrada (Inbound) e Saída (Outbound)](https://ivannhabilis.github.io/manual_atenderbem/pabx-rotas.html): Aprenda a controlar o tráfego de chamadas: para onde as ligações recebidas devem ir e como direcionar as ligações originadas pelos atendentes com o menor custo.
+- [Gestão de Ramais (Extensions) e Softphones](https://ivannhabilis.github.io/manual_atenderbem/pabx-ramais.html): Como criar e administrar ramais PJSIP, configurar telefones físicos/MicroSIP, habilitar gravação de chamadas e vincular o Webphone ao sistema AtenderBem.
+- [Filas de Atendimento (Queues)](https://ivannhabilis.github.io/manual_atenderbem/pabx-filas.html): Como criar e gerenciar filas de espera no FreePBX, configurar estratégias de distribuição entre atendentes, tempos de transbordo e música de espera.
+- [Gravações de Áudio, Anúncios e Menus de URA (IVR)](https://ivannhabilis.github.io/manual_atenderbem/pabx-ura-audios.html): Como fazer upload de áudios profissionais, criar mensagens informativas (Announcements) e estruturar menus vocais interativos de autoatendimento.
+- [Condições de Horário (Time Conditions & Time Groups)](https://ivannhabilis.github.io/manual_atenderbem/pabx-horarios.html): Como automatizar a abertura e o fechamento da central telefônica por dia e horário, tratar feriados e configurar códigos de sobreposição manual.
+- [Custom Destinations e Integração ARI Bridge com AtenderBem](https://ivannhabilis.github.io/manual_atenderbem/pabx-custom.html): Como conectar o motor de telefonia do Asterisk à inteligência de URA Avançada e fluxos de atendimento do AtenderBem via ARI (Asterisk REST Interface).
+- [Auditoria de Chamadas e Análise Profunda de CDR](https://ivannhabilis.github.io/manual_atenderbem/pabx-cdr-auditoria.html): Guia completo para decifrar os registros de CDR (Call Detail Record), identificar atendentes que recusam chamadas e executar consultas analíticas em SQL.
+- [Comandos CLI do Asterisk e Resolução de Problemas](https://ivannhabilis.github.io/manual_atenderbem/pabx-cli-troubleshooting.html): Guia completo de comandos de console traduzidos para diagnóstico avançado e resolução definitiva dos 5 problemas mais comuns em telefonia VoIP.
+
+## Relatórios & Gestão
+
+Arquivo em texto: https://ivannhabilis.github.io/manual_atenderbem/llm/07-relatorios-gestao.md
+
+- [Relatórios](https://ivannhabilis.github.io/manual_atenderbem/relatorios.html): Acesse o histórico detalhado da operação: chats, filas, pausas, gravações, produtividade e mais.
+- [Relatórios Personalizados (Custom Reports)](https://ivannhabilis.github.io/manual_atenderbem/relatorios-personalizados.html): Além dos relatórios prontos, a plataforma permite dashboards e relatórios customizados, acessíveis pelo menu "Service Interactions".
+- [Cubos, Medidas e Dimensões dos Relatórios](https://ivannhabilis.github.io/manual_atenderbem/relatorios-cubos.html): O catálogo completo das fontes de dados que alimentam os relatórios personalizados: 73 cubos, 804 medidas e 1.911 dimensões, com o nome técnico de cada campo.
+- [Datastore: banco de dados próprio da instância](https://ivannhabilis.github.io/manual_atenderbem/datastore.html): Um banco SQLite exclusivo da sua instância para guardar dados que o atendimento precisa consultar ou registrar — usado nos fluxos de URA e automação, nos relatórios personalizados, nos assistentes de IA e nas extensões.
+
+## Configurações & Admin
+
+Arquivo em texto: https://ivannhabilis.github.io/manual_atenderbem/llm/08-configuracoes-admin.md
+
+- [Configurações](https://ivannhabilis.github.io/manual_atenderbem/configuracoes.html): Área administrativa da plataforma: filas, usuários, pausas, campanhas, automações e mais.
+- [Extensões (Micro-Frontends & SDK)](https://ivannhabilis.github.io/manual_atenderbem/extensoes.html): Integração avançada, barramento de eventos em tempo real e SDK de desenvolvimento para acoplar aplicativos externos ao AtenderBem.
+- [Extensões: Criar, Publicar e Instalar](https://ivannhabilis.github.io/manual_atenderbem/extensoes-criar-publicar-instalar.html): O ciclo de vida completo das extensões em uma plataforma **whitelabel**: quem desenvolve, quem instala, como publicar, como distribuir para várias instâncias e como desfazer. Explicação com telas reais e o fluxo passo a passo.
+- [Extensões: Bastidores do Projeto](https://ivannhabilis.github.io/manual_atenderbem/extensoes-bastidores.html): Como este material foi produzido: as fontes de verdade, o método de investigação, o teste do ciclo de vida, as armadilhas encontradas e as regras de ouro. Serve como roteiro reaproveitável para entender e documentar qualquer…
+- [Extensões: Tour Guiado (Nível 2)](https://ivannhabilis.github.io/manual_atenderbem/extensoes-tour-guiado.html): Um tour que roda **dentro do próprio produto**: escurece a tela, destaca o elemento real e explica cada passo — do menu de configurações até os selos de versão da extensão. É o complemento prático do guia escrito.
+- [Webapps: páginas do fornecedor dentro do atendimento](https://ivannhabilis.github.io/manual_atenderbem/webapps.html): Uma página web completa, escrita por um parceiro, que o cliente abre por um botão na conversa e que enxerga os dados daquele atendimento por uma chave temporária. Este capítulo cobre o editor, o manifest, as permissões, a…
+- [Tour Guiado no Sistema Inteiro — Planejamento](https://ivannhabilis.github.io/manual_atenderbem/tour-guiado-planejamento.html): O tour guiado já funciona no módulo de Extensões. Este é o plano para levar o mesmo recurso às demais telas: quanto custa, em que ordem fazer, como dividir o trabalho e o que pode dar errado.
+- [Gerenciador e Automatizador de Backups](https://ivannhabilis.github.io/manual_atenderbem/backups.html): Guia operacional para proteger, consultar, validar e, quando suportado, restaurar históricos de atendimento.
+- [Mural de Novidades (comunicados)](https://ivannhabilis.github.io/manual_atenderbem/mural-de-novidades.html): O mural onde a instância publica avisos para a própria equipe — mudança de procedimento, manutenção programada, novo horário — e, quando o comunicado é público, também para quem conversa pelo Web Chat. Este capítulo mostra como…
+- [Novidades da Versão 14.2](https://ivannhabilis.github.io/manual_atenderbem/novidades-14-2.html): O que muda na versão **14.2** em relação à linha 14.1.x documentada nos capítulos de IA, Canais e Carrinho Sincronizado.
+- [Novidades das Versões 14.3 e 14.4](https://ivannhabilis.github.io/manual_atenderbem/novidades-14-4.html): O que as linhas **14.3** e **14.4** acrescentaram ao produto: autorar e instalar webapps, convidados no atendimento, campos próprios do catálogo, o banco SQLite da instância, tabelas de preço, identidade do WebChat e o assistente…
+- [Links de Compartilhamento (raw.githack)](https://ivannhabilis.github.io/manual_atenderbem/links-compartilhamento.html): Todos os endereços públicos do manual e dos materiais avulsos, organizados por assunto — para copiar e enviar a parceiros e clientes sem precisar procurar no histórico.
+
+## Base de Conhecimento
+
+Arquivo em texto: https://ivannhabilis.github.io/manual_atenderbem/llm/09-base-de-conhecimento.md
+
+- [Base de Conhecimento](https://ivannhabilis.github.io/manual_atenderbem/faq.html)
+- [Canais e Conexões](https://ivannhabilis.github.io/manual_atenderbem/faq-canais-conexoes.html): Conexão de filas do WhatsApp (oficial e não oficial), Instagram e Facebook Messenger, e-mail e campanhas — requisitos, reconexão, erros e diagnóstico.
+- [WhatsApp Business: Políticas, Limites e Cobrança](https://ivannhabilis.github.io/manual_atenderbem/faq-whatsapp-business.html): Políticas da Meta, limites de envio, formatos de mídia, categorias de template, cobrança, opt-in/opt-out e qualidade do número — com o que muda no atendimento.
+- [IA e Assistentes](https://ivannhabilis.github.io/manual_atenderbem/faq-ia-assistentes.html): IA básica e avançada, criação de assistentes, base de conhecimento, chaves e tokens, MCP, voz/realtime, transcrição, copiloto e diagnóstico — dúvidas frequentes.
+- [Automação, URA e Fluxos](https://ivannhabilis.github.io/manual_atenderbem/faq-automacao-fluxos.html): Tipos de fluxo, elementos do editor, variáveis, condições, laços, limites de execução, webhooks e diagnóstico — dúvidas frequentes.
+- [CRM, Contatos e Oportunidades](https://ivannhabilis.github.io/manual_atenderbem/faq-crm-contatos.html): Funis e estágios, oportunidades, atribuição de leads, origem e UTM, contatos e empresas, duplicados e importação — dúvidas frequentes.
+- [Catálogo, Carrinho e Vendas](https://ivannhabilis.github.io/manual_atenderbem/faq-catalogo-vendas.html): Cadastro e importação de produtos, campos e limites, carrinho sincronizado com o CRM, preço promocional, estoque e venda por catálogo — dúvidas frequentes.
+- [Tickets e SLA](https://ivannhabilis.github.io/manual_atenderbem/faq-tickets.html): Motivos, classificações e sub-motivos, grupos de serviço e níveis, SLA e distribuição, estágios, relatórios e auditoria de tickets — dúvidas frequentes.
+- [Relatórios, Painéis e Métricas](https://ivannhabilis.github.io/manual_atenderbem/faq-relatorios-metricas.html): Métricas de tempo (TMA, TMPR, TMR, TPR, ESR), relatórios de atendimento, painéis, exportação para Excel e relatórios personalizados — dúvidas frequentes.
+- [Telefonia e PABX](https://ivannhabilis.github.io/manual_atenderbem/faq-telefonia-pabx.html): Ramais, troncos SIP, rotas, filas de voz, URA telefônica, discadora, CDR e voz com IA — dúvidas frequentes e como resolver.
+- [Administração, Operação e Segurança](https://ivannhabilis.github.io/manual_atenderbem/faq-admin-operacao.html): Usuários e licenças, permissões, instâncias e white label, backups, log de auditoria, extensões, sessão e operação do atendimento — dúvidas frequentes.
