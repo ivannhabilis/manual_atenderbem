@@ -8,7 +8,7 @@ Este script reescreve a pagina inteira, sem o cabecalho: rode-o ANTES de
 de busca. Na ordem inversa a pagina fica sem menu. O conteudo gerado e
 idempotente, entao repetir a dupla nao cria diff."""
 import importlib.util, html, os
-BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BASE = "/home/hermes/manual-omnichannel"
 spec = importlib.util.spec_from_file_location("bn", f"{BASE}/tools/build_nav.py")
 bn = importlib.util.module_from_spec(spec); spec.loader.exec_module(bn)
 GROUPS = bn.GROUPS
@@ -36,10 +36,6 @@ destaques = [
  ("Fluxo de exemplo da URA — importar na tela de fluxo (.ivr)", "automacoes/ura-clinica-sorriso.ivr", True),
  ("Fluxo de exemplo da URA — linguagem de fluxo (.txt)", "automacoes/ura-clinica-sorriso.txt", True),
  ("Índice dos 57 fluxos de automação para importar", "automacoes/INDICE.txt", True),
- ("Manual em texto para ChatGPT / Codex — índice (llms.txt)", "llms.txt", True),
- ("Manual em texto para ChatGPT / Codex — arquivo único (llms-full.txt)", "llms-full.txt", True),
- ("Guia do repositório para agentes de IA (AGENTS.md)", "AGENTS.md", True),
- ("Como conectar o manual ao ChatGPT (instruções prontas)", "llm/INSTRUCOES-CHATGPT.md", True),
 ]
 cats = [(t, [(lbl, href, False) for href, lbl in items]) for t, items in GROUPS]
 
