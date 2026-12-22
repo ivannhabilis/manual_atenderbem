@@ -377,11 +377,12 @@
     <li>Acrescente ao prompt a regra de conduta: pedir acesso apenas quando o cliente relatar dificuldade visual, encerrar o acesso ao terminar, e não insistir depois de uma recusa.</li>
     <li>Salve e faça um atendimento de teste real em uma fila de WebChat 2.0 — a aba de teste do assistente não suporta o recurso.</li>
   </ol>
-  <p>Pela API, o conector vive no array <code>presets</code> do assistente. Cada item tem o <code>type</code> igual ao identificador do catálogo (<code>remote-control</code>), o <code>enabled</code> em 1 e os campos do modo no mesmo nível. O exemplo abaixo é o payload de atualização de um assistente com o conector em modo visualização:</p>
+  <p>Pela API, o conector vive no array <code>presets</code> do assistente. Cada item tem um <code>id</code> (UUID) próprio, o <code>type</code> igual ao identificador do catálogo (<code>remote-control</code>), o <code>enabled</code> em 1 e os campos do modo no mesmo nível. O exemplo abaixo é o payload de atualização de um assistente com o conector em modo visualização:</p>
   <pre><code>{
   "id": 42,
   "presets": [
     {
+      "id": "0b0c3a52-6f7d-4d59-9a8e-2f3b6c1d9e4a",
       "type": "remote-control",
       "name": "Acesso à tela do cliente",
       "description": "Use quando o cliente não conseguir concluir uma ação no site e precisar de ajuda para localizar um campo, um botão ou uma mensagem de erro.",
@@ -397,12 +398,14 @@
     }
   ]
 }</code></pre>
-  <p>Três cuidados ao editar por API:</p>
+  <p>Quatro cuidados ao editar por API:</p>
   <ul>
     <li>Leia o assistente antes de gravar. O item já existente tem um <code>id</code> (UUID da instância) próprio — reenviar sem ele cria um segundo conector, e <strong>só o primeiro conector habilitado deste tipo é usado</strong>.</li>
+    <li>Ao criar o conector por API, informe um <code>id</code> próprio (UUID) no item. Sem ele o conector fica salvo na configuração do assistente mas não é carregado: o atendimento termina sem nenhuma mensagem do assistente.</li>
     <li><code>progresslabel</code> é o texto que o cliente vê enquanto a ferramenta roda. Sem ele, aparece o rótulo padrão da ferramenta. É a diferença entre “Analisando a sua tela” e um rótulo técnico em inglês.</li>
     <li>Habilitar o conector sem <code>enabledTools</code> libera todas as ferramentas do modo. Para restringir, veja a seção seguinte.</li>
   </ul>
+  <p>Se o assistente for criado pela API, confira o campo <code>msgslimit</code> (Limite de mensagens) antes do teste: um assistente novo pode vir com zero e encerrar o primeiro atendimento com <code>limit_reached</code>.</p>
 
   <h2 id="9-geracoes-de-ferramentas-e-enabledtools">9. Gerações de ferramentas e o campo enabledTools</h2>
   <p>As ferramentas do conector cresceram em três levas: treze na primeira geração, as duas de abas na segunda e a da janela do chat na terceira. Como conector é configuração gravada em banco, o produto precisou de uma regra para que instalações antigas recebessem ferramentas novas <em>sem</em> que ninguém fosse obrigado a reeditar a lista.</p>
